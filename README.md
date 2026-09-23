@@ -15,13 +15,21 @@ The system is designed to support:
 ## Planned Architecture
 
 Dense Retrieval + BM25
+
         ↓
+        
 Reciprocal Rank Fusion
+
         ↓
+        
 Cross-Encoder Reranking
+
         ↓
+        
 LLM Answer Generation
+
         ↓
+
 Claim-Level Citation Verification
 
 ## Current Status
