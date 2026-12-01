@@ -1,0 +1,21 @@
+{
+  "version": "1",
+  "aliases": {
+    "học máy": "Machine Learning COMP3020",
+    "tín chỉ": "credits",
+    "môn tiên quyết": "prerequisites",
+    "tiên quyết": "prerequisites",
+    "đại số tuyến tính": "Linear Algebra MATH2050",
+    "thực tập": "Internship COMP4870",
+    "đồ án tốt nghiệp": "Capstone COMP4890",
+    "tốt nghiệp": "graduation",
+    "bao nhiêu": "how many",
+    "giờ": "hours",
+    "học kỳ": "semester",
+    "năm nhất": "year 1",
+    "mùa thu": "fall",
+    "giải tích": "Calculus",
+    "học phí": "tuition",
+    "tập trung": "concentration"
+  }
+}

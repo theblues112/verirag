@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+:root { font-family: Inter, system-ui, sans-serif; color: #173031; background: #f4f5ef; }
+body { margin: auto; max-width: 1180px; padding: clamp(20px, 5vw, 64px); }
+header { border-bottom: 1px solid #b9c6bd; padding-bottom: 18px; }
+.scope { font-size: .75rem; font-weight: 700; letter-spacing: .12em; color: #3b6961; }
+h1 { margin: .15em 0; font-size: clamp(3rem, 8vw, 5rem); letter-spacing: -.06em; }
+nav, .actions { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; }
+nav { margin: 1.2rem 0 2rem; }
+button { background: #164841; color: white; border: 1px solid #164841; border-radius: 5px; padding: .65rem .9rem; cursor: pointer; font: inherit; }
+button:disabled { opacity: .65; cursor: wait; }
+nav button[aria-pressed="false"], button.citation { background: white; color: #164841; }
+label { display: grid; gap: .4rem; margin: .5rem 0; font-weight: 650; }
+textarea, input, select { width: 100%; padding: .65rem; border: 1px solid #899e94; border-radius: 5px; color: inherit; font: inherit; background: white; }
+textarea { min-height: 112px; resize: vertical; }
+.actions label { margin: 0; }
+.output { margin-top: 1.5rem; display: grid; gap: .85rem; }
+.modes { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); align-items: start; }
+article { background: white; padding: 1rem; border: 1px solid #c8d1c8; border-radius: 8px; overflow-wrap: anywhere; }
+article article { margin-top: .6rem; }
+article h2, article h3 { margin-top: 0; }
+.answer { white-space: pre-wrap; }
+.meta { color: #365f55; font-size: .9rem; }
+.citations { display: flex; flex-wrap: wrap; gap: .35rem; }
+button.citation { font-size: .85rem; padding: .3rem .5rem; }
+dialog { width: min(90vw, 890px); max-height: 93vh; border: 1px solid #164841; }
+dialog .actions { justify-content: space-between; align-items: center; }
+dialog::backdrop { background: #133630aa; }
+dialog img { display: block; width: 100%; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: .55rem; text-align: left; border-bottom: 1px solid #c8d1c8; }
+[hidden] { display: none !important; }

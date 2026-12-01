@@ -1,0 +1,74 @@
+{"id": "verify_001", "claim": "COMP4870 requires 640 credits.", "evidence_ids": ["p010_comp4870"], "status": "CONTRADICTED", "type": "numeric", "language": "en", "split": "dev"}
+{"id": "verify_002", "claim": "Main Track Year 1 Fall: 14 credits.", "evidence_ids": ["p012_main_track_year_1_fall"], "status": "CONTRADICTED", "type": "numeric", "language": "en", "split": "dev"}
+{"id": "verify_003", "claim": "Machine Learning uses PyTorch assignments.", "evidence_ids": ["p033_description_comp3020"], "status": "INSUFFICIENT", "type": "semantic", "language": "en", "split": "dev"}
+{"id": "verify_004", "claim": "HASS1010 is unambiguously Philosophy.", "evidence_ids": ["p008_hass1010", "p022_description_hass1010"], "status": "CONFLICTING", "type": "semantic", "language": "en", "split": "dev"}
+{"id": "verify_005", "claim": "COMP3020 has 3 total credits.", "evidence_ids": ["p008_comp3020"], "status": "CONTRADICTED", "type": "numeric", "language": "en", "split": "dev"}
+{"id": "verify_006", "claim": "HASS1020 is Political Economy.", "evidence_ids": ["p008_hass1020", "p023_description_hass1020"], "status": "CONFLICTING", "type": "semantic", "language": "en", "split": "test"}
+{"id": "verify_007", "claim": "COMP3030 có 3 tín chỉ.", "evidence_ids": ["p009_comp3030"], "status": "CONFLICTING", "type": "numeric", "language": "vi", "split": "test"}
+{"id": "verify_008", "claim": "Calculus I is a prerequisite for Calculus II.", "evidence_ids": ["p028_description_math1020"], "status": "SUPPORTED", "type": "semantic", "language": "en", "split": "dev"}
+{"id": "verify_009", "claim": "Môn tiên quyết của Calculus II là Calculus I.", "evidence_ids": ["p028_description_math1020"], "status": "SUPPORTED", "type": "semantic", "language": "vi", "split": "dev"}
+{"id": "verify_010", "claim": "Calculus II has no prerequisite.", "evidence_ids": ["p028_description_math1020"], "status": "CONTRADICTED", "type": "semantic", "language": "en", "split": "dev"}
+{"id": "verify_011", "claim": "COMP2040 requires Computer Organization.", "evidence_ids": ["p032_description_comp2040"], "status": "SUPPORTED", "type": "semantic", "language": "en", "split": "test"}
+{"id": "verify_012", "claim": "Môn tiên quyết của COMP2040 là Computer Organization.", "evidence_ids": ["p032_description_comp2040"], "status": "SUPPORTED", "type": "semantic", "language": "vi", "split": "test"}
+{"id": "verify_013", "claim": "Software Construction has code COMP2030.", "evidence_ids": ["p008_comp2030"], "status": "CONFLICTING", "type": "semantic", "language": "en", "split": "dev"}
+{"id": "verify_014", "claim": "OASIS has code VCOR1012A/B.", "evidence_ids": ["p007_vcor1012a"], "status": "CONFLICTING", "type": "semantic", "language": "en", "split": "dev"}
+{"id": "verify_015", "claim": "The program takes four years full time.", "evidence_ids": ["p004_clause_5"], "status": "SUPPORTED", "type": "semantic", "language": "en", "split": "dev"}
+{"id": "verify_016", "claim": "The program takes three years full time.", "evidence_ids": ["p004_clause_5"], "status": "CONTRADICTED", "type": "semantic", "language": "en", "split": "dev"}
+{"id": "verify_017", "claim": "Students participate in at least three company field trips for CECS1090.", "evidence_ids": ["p010_cecs1090"], "status": "SUPPORTED", "type": "semantic", "language": "en", "split": "test"}
+{"id": "verify_018", "claim": "CECS1090 requires at least five company field trips.", "evidence_ids": ["p010_cecs1090"], "status": "CONTRADICTED", "type": "semantic", "language": "en", "split": "test"}
+{"id": "verify_019", "claim": "COMP3020 có 4 tín chỉ.", "evidence_ids": ["p008_comp2030"], "status": "INSUFFICIENT", "type": "numeric", "language": "vi", "split": "dev"}
+{"id": "verify_020", "claim": "MATH2050 có 4 tín chỉ.", "evidence_ids": ["p010_psyc1010"], "status": "INSUFFICIENT", "type": "numeric", "language": "vi", "split": "dev"}
+{"id": "verify_021", "claim": "COMP1010 requires Python 3.11.", "evidence_ids": ["p031_description_comp1010"], "status": "INSUFFICIENT", "type": "semantic", "language": "en", "split": "test"}
+{"id": "verify_022", "claim": "Main Track Year 1 Fall: 16 credits.", "evidence_ids": ["p013_pathway_track_year_1_fall"], "status": "INSUFFICIENT", "type": "numeric", "language": "en", "split": "dev"}
+{"id": "verify_023", "claim": "COMP3020 has 4 credits.", "evidence_ids": ["p008_comp3020"], "status": "SUPPORTED", "type": "numeric", "language": "en", "split": "dev"}
+{"id": "verify_024", "claim": "COMP3020 có 4 tín chỉ.", "evidence_ids": ["p008_comp3020"], "status": "SUPPORTED", "type": "numeric", "language": "vi", "split": "dev"}
+{"id": "verify_025", "claim": "COMP3020 has 5 total credits.", "evidence_ids": ["p008_comp3020"], "status": "CONTRADICTED", "type": "numeric", "language": "en", "split": "dev"}
+{"id": "verify_026", "claim": "COMP3020 has 4 credits.", "evidence_ids": ["p008_math2050"], "status": "INSUFFICIENT", "type": "numeric", "language": "en", "split": "dev"}
+{"id": "verify_027", "claim": "MATH2050 has 4 credits.", "evidence_ids": ["p008_math2050"], "status": "SUPPORTED", "type": "numeric", "language": "en", "split": "dev"}
+{"id": "verify_028", "claim": "MATH2050 có 4 tín chỉ.", "evidence_ids": ["p008_math2050"], "status": "SUPPORTED", "type": "numeric", "language": "vi", "split": "dev"}
+{"id": "verify_029", "claim": "MATH2050 has 5 total credits.", "evidence_ids": ["p008_math2050"], "status": "CONTRADICTED", "type": "numeric", "language": "en", "split": "dev"}
+{"id": "verify_030", "claim": "MATH2050 has 4 credits.", "evidence_ids": ["p008_comp3010"], "status": "INSUFFICIENT", "type": "numeric", "language": "en", "split": "dev"}
+{"id": "verify_031", "claim": "COMP3010 has 4 credits.", "evidence_ids": ["p008_comp3010"], "status": "SUPPORTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_032", "claim": "COMP3010 có 4 tín chỉ.", "evidence_ids": ["p008_comp3010"], "status": "SUPPORTED", "type": "numeric", "language": "vi", "split": "test"}
+{"id": "verify_033", "claim": "COMP3010 has 5 total credits.", "evidence_ids": ["p008_comp3010"], "status": "CONTRADICTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_034", "claim": "COMP3010 has 4 credits.", "evidence_ids": ["p008_comp2040"], "status": "INSUFFICIENT", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_035", "claim": "COMP2040 has 4 credits.", "evidence_ids": ["p008_comp2040"], "status": "SUPPORTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_036", "claim": "COMP2040 có 4 tín chỉ.", "evidence_ids": ["p008_comp2040"], "status": "SUPPORTED", "type": "numeric", "language": "vi", "split": "test"}
+{"id": "verify_037", "claim": "COMP2040 has 5 total credits.", "evidence_ids": ["p008_comp2040"], "status": "CONTRADICTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_038", "claim": "COMP2040 has 4 credits.", "evidence_ids": ["p009_comp3040"], "status": "INSUFFICIENT", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_039", "claim": "COMP3040 has 3 credits.", "evidence_ids": ["p009_comp3040"], "status": "SUPPORTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_040", "claim": "COMP3040 có 3 tín chỉ.", "evidence_ids": ["p009_comp3040"], "status": "SUPPORTED", "type": "numeric", "language": "vi", "split": "test"}
+{"id": "verify_041", "claim": "COMP3040 has 4 total credits.", "evidence_ids": ["p009_comp3040"], "status": "CONTRADICTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_042", "claim": "COMP3040 has 3 credits.", "evidence_ids": ["p009_comp4020"], "status": "INSUFFICIENT", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_043", "claim": "COMP4020 has 3 credits.", "evidence_ids": ["p009_comp4020"], "status": "SUPPORTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_044", "claim": "COMP4020 có 3 tín chỉ.", "evidence_ids": ["p009_comp4020"], "status": "SUPPORTED", "type": "numeric", "language": "vi", "split": "test"}
+{"id": "verify_045", "claim": "COMP4020 has 4 total credits.", "evidence_ids": ["p009_comp4020"], "status": "CONTRADICTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_046", "claim": "COMP4020 has 3 credits.", "evidence_ids": ["p007_lead1031"], "status": "INSUFFICIENT", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_047", "claim": "LEAD1031 has 2 credits.", "evidence_ids": ["p007_lead1031"], "status": "SUPPORTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_048", "claim": "LEAD1031 có 2 tín chỉ.", "evidence_ids": ["p007_lead1031"], "status": "SUPPORTED", "type": "numeric", "language": "vi", "split": "test"}
+{"id": "verify_049", "claim": "LEAD1031 has 3 total credits.", "evidence_ids": ["p007_lead1031"], "status": "CONTRADICTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_050", "claim": "LEAD1031 has 2 credits.", "evidence_ids": ["p007_entr1022"], "status": "INSUFFICIENT", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_051", "claim": "ENTR1022 has 2 credits.", "evidence_ids": ["p007_entr1022"], "status": "SUPPORTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_052", "claim": "ENTR1022 có 2 tín chỉ.", "evidence_ids": ["p007_entr1022"], "status": "SUPPORTED", "type": "numeric", "language": "vi", "split": "test"}
+{"id": "verify_053", "claim": "ENTR1022 has 3 total credits.", "evidence_ids": ["p007_entr1022"], "status": "CONTRADICTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_054", "claim": "ENTR1022 has 2 credits.", "evidence_ids": ["p007_law1010"], "status": "INSUFFICIENT", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_055", "claim": "LAW1010 has 2 credits.", "evidence_ids": ["p007_law1010"], "status": "SUPPORTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_056", "claim": "LAW1010 có 2 tín chỉ.", "evidence_ids": ["p007_law1010"], "status": "SUPPORTED", "type": "numeric", "language": "vi", "split": "test"}
+{"id": "verify_057", "claim": "LAW1010 has 3 total credits.", "evidence_ids": ["p007_law1010"], "status": "CONTRADICTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_058", "claim": "LAW1010 has 2 credits.", "evidence_ids": ["p010_psyc1010"], "status": "INSUFFICIENT", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_059", "claim": "PSYC1010 has 2 credits.", "evidence_ids": ["p010_psyc1010"], "status": "SUPPORTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_060", "claim": "PSYC1010 có 2 tín chỉ.", "evidence_ids": ["p010_psyc1010"], "status": "SUPPORTED", "type": "numeric", "language": "vi", "split": "test"}
+{"id": "verify_061", "claim": "PSYC1010 has 3 total credits.", "evidence_ids": ["p010_psyc1010"], "status": "CONTRADICTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_062", "claim": "PSYC1010 has 2 credits.", "evidence_ids": ["p012_main_track_year_2_fall"], "status": "INSUFFICIENT", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_063", "claim": "Main Track Year 2 Fall has 18 credits.", "evidence_ids": ["p012_main_track_year_2_fall"], "status": "SUPPORTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_064", "claim": "Main Track Year 2 Fall có 18 tín chỉ.", "evidence_ids": ["p012_main_track_year_2_fall"], "status": "SUPPORTED", "type": "numeric", "language": "vi", "split": "test"}
+{"id": "verify_065", "claim": "Main Track Year 2 Fall has 19 total credits.", "evidence_ids": ["p012_main_track_year_2_fall"], "status": "CONTRADICTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_066", "claim": "Main Track Year 2 Fall has 18 credits.", "evidence_ids": ["p013_pathway_track_year_4_fall"], "status": "INSUFFICIENT", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_067", "claim": "Pathway Track Year 4 Fall has 15 credits.", "evidence_ids": ["p013_pathway_track_year_4_fall"], "status": "SUPPORTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_068", "claim": "Pathway Track Year 4 Fall có 15 tín chỉ.", "evidence_ids": ["p013_pathway_track_year_4_fall"], "status": "SUPPORTED", "type": "numeric", "language": "vi", "split": "test"}
+{"id": "verify_069", "claim": "Pathway Track Year 4 Fall has 16 total credits.", "evidence_ids": ["p013_pathway_track_year_4_fall"], "status": "CONTRADICTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_070", "claim": "Pathway Track Year 4 Fall has 15 credits.", "evidence_ids": ["p010_comp4890"], "status": "INSUFFICIENT", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_071", "claim": "COMP4890 has 6 credits.", "evidence_ids": ["p010_comp4890"], "status": "SUPPORTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_072", "claim": "COMP4890 có 6 tín chỉ.", "evidence_ids": ["p010_comp4890"], "status": "SUPPORTED", "type": "numeric", "language": "vi", "split": "test"}
+{"id": "verify_073", "claim": "COMP4890 has 7 total credits.", "evidence_ids": ["p010_comp4890"], "status": "CONTRADICTED", "type": "numeric", "language": "en", "split": "test"}
+{"id": "verify_074", "claim": "COMP4890 has 6 credits.", "evidence_ids": ["p008_comp3020"], "status": "INSUFFICIENT", "type": "numeric", "language": "en", "split": "test"}

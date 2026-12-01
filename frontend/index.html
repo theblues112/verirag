@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VeriRAG</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <header>
+    <p class="scope">VINUNIVERSITY · BSCS 2024–2028</p>
+    <h1>VeriRAG</h1>
+    <p>Research prototype for the 2024–2025 curriculum. For official academic advice, contact VinUniversity.</p>
+  </header>
+  <nav aria-label="Labs">
+    <button data-panel="ask" aria-pressed="true">Ask</button>
+    <button data-panel="retrieve" aria-pressed="false">Retrieval Lab</button>
+    <button data-panel="verify" aria-pressed="false">Verification Lab</button>
+    <button data-panel="evaluation" aria-pressed="false">Evaluation</button>
+  </nav>
+  <main>
+    <section id="ask">
+      <form>
+        <label>Curriculum question<textarea name="question" maxlength="1200" required placeholder="Môn học máy có bao nhiêu tín chỉ?"></textarea></label>
+        <div class="actions">
+          <label>Answer language<select name="language"><option value="">Detect automatically</option><option value="en">English</option><option value="vi">Tiếng Việt</option></select></label>
+          <label>Retrieval mode<select name="mode"><option value="hybrid_rerank">Hybrid + reranker</option><option value="hybrid">Hybrid</option><option value="dense">Dense</option><option value="sparse">Sparse</option></select></label>
+          <button type="submit">Ask</button>
+        </div>
+      </form>
+      <div class="output" aria-live="polite"></div>
+    </section>
+    <section id="retrieve" hidden>
+      <form>
+        <label>Search question<textarea name="question" maxlength="1200" required></textarea></label>
+        <button type="submit">Compare modes</button>
+      </form>
+      <div class="output modes" aria-live="polite"></div>
+    </section>
+    <section id="verify" hidden>
+      <form>
+        <label>Claim<textarea name="claim" maxlength="800" required placeholder="COMP3020 has 4 credits."></textarea></label>
+        <label>Evidence IDs (optional, comma-separated)<input name="evidence_ids" placeholder="p008_comp3020"></label>
+        <button type="submit">Verify claim</button>
+      </form>
+      <div class="output" aria-live="polite"></div>
+    </section>
+    <section id="evaluation" hidden><div class="output" aria-live="polite"></div></section>
+  </main>
+  <dialog>
+    <div class="actions"><h2></h2><button type="button">Close</button></div>
+    <img alt="Curriculum source page">
+  </dialog>
+</body>
+</html>

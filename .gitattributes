@@ -1,0 +1,3 @@
+# Preserve byte-for-byte checksums for the frozen benchmark.
+data/benchmarks/*.json -text
+data/benchmarks/*.jsonl -text
