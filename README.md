@@ -46,6 +46,8 @@ BGE-M3, BGE-reranker-v2-m3 and mDeBERTa NLI are the default checkpoints. The exa
 
 ## Architecture and V1 migration
 
+V2.2 adds conservative multilingual normalization for scoped numerical claims. See the [verification design and offline replay](docs/verification-v22.md).
+
 The audited baseline was commit `c10313d`. All 18 original tests passed before migration. V1 already provided BM25, multilingual FAISS, RRF, reranking, typed generation, independent NLI, evaluation, and PDF navigation. Scope, schemas, ingestion, aliases, source lookup and factual rules depended on the academic corpus. Lifecycle, generic loaders and a cross-domain language-pair benchmark were absent.
 
 | V2 requirement | Migration and validation |
