@@ -1,0 +1,232 @@
+{
+  "description": "Sixty labelled queries in 20 information needs across all nine language pairs. Synthetic cases plus one licensed Vietnamese travel excerpt. Scope is frozen before evaluating.",
+  "cases": [
+    {
+      "domain": "finance",
+      "language": "en",
+      "text": "Operating margin is 18 percent in 2025.",
+      "answer": "18 percent",
+      "queries": {
+        "en": "What was the operating margin in 2025?",
+        "vi": "Biên lợi nhuận hoạt động năm 2025 là bao nhiêu?",
+        "mixed": "Operating margin của năm 2025 là bao nhiêu percent?"
+      }
+    },
+    {
+      "domain": "facilities",
+      "language": "en",
+      "text": "Reservoir depth is 12 m.",
+      "answer": "12 m",
+      "queries": {
+        "en": "How deep is the reservoir?",
+        "vi": "Hồ chứa sâu bao nhiêu mét?",
+        "mixed": "Độ sâu của reservoir là bao nhiêu?"
+      }
+    },
+    {
+      "domain": "retail",
+      "language": "en",
+      "text": "The returns window is 30 days.",
+      "answer": "30 days",
+      "queries": {
+        "en": "How long is the returns window?",
+        "vi": "Có thể trả hàng trong bao nhiêu ngày?",
+        "mixed": "Returns window của cửa hàng kéo dài bao nhiêu ngày?"
+      }
+    },
+    {
+      "domain": "museum",
+      "language": "en",
+      "text": "The ceramics workshop begins at noon.",
+      "answer": "noon",
+      "queries": {
+        "en": "When does the pottery workshop start?",
+        "vi": "Lớp làm gốm bắt đầu lúc nào?",
+        "mixed": "Ceramics workshop bắt đầu mấy giờ vậy?"
+      }
+    },
+    {
+      "domain": "hardware",
+      "language": "en",
+      "text": "The cooling fan speed is 1400 rpm at idle.",
+      "answer": "1400 rpm",
+      "queries": {
+        "en": "At what speed does the cooling fan turn at idle?",
+        "vi": "Khi chạy không tải, quạt tản nhiệt quay bao nhiêu vòng mỗi phút?",
+        "mixed": "Cooling fan chạy bao nhiêu rpm lúc idle?"
+      }
+    },
+    {
+      "domain": "publishing",
+      "language": "en",
+      "text": "The archive preserves radio programs on magnetic tape.",
+      "answer": "magnetic tape",
+      "queries": {
+        "en": "What medium holds the radio archive?",
+        "vi": "Các chương trình phát thanh được lưu trên vật liệu nào?",
+        "mixed": "Radio archive lưu chương trình bằng loại media nào?"
+      }
+    },
+    {
+      "domain": "horticulture",
+      "language": "en",
+      "text": "The recommended planting depth for tulip bulbs is 10 cm.",
+      "answer": "10 cm",
+      "queries": {
+        "en": "How deep should tulip bulbs be planted?",
+        "vi": "Nên trồng củ tulip sâu bao nhiêu?",
+        "mixed": "Planting depth phù hợp cho củ tulip là bao nhiêu?"
+      }
+    },
+    {
+      "domain": "logistics",
+      "language": "vi",
+      "text": "Bưu kiện gửi từ Đà Nẵng đến Huế được giao trong vòng hai ngày.",
+      "answer": "hai ngày",
+      "queries": {
+        "en": "How long does parcel delivery from Da Nang to Hue take?",
+        "vi": "Gửi bưu kiện từ Đà Nẵng đến Huế mất bao lâu?",
+        "mixed": "Parcel từ Đà Nẵng đi Huế mất bao lâu để deliver?"
+      }
+    },
+    {
+      "domain": "travel",
+      "language": "vi",
+      "text": "Huế nằm ở dải đất hẹp của miền Trung Việt Nam.",
+      "answer": "miền Trung Việt Nam",
+      "queries": {
+        "en": "In which region of Vietnam is Hue located?",
+        "vi": "Huế nằm ở vùng nào của Việt Nam?",
+        "mixed": "Huế thuộc region nào ở Việt Nam?"
+      },
+      "source": "https://vi.wikivoyage.org/wiki/Hu%E1%BA%BF",
+      "attribution": "Vietnamese Wikivoyage contributors, CC BY-SA 4.0. Unchanged excerpt."
+    },
+    {
+      "domain": "manufacturing",
+      "language": "vi",
+      "text": "Khối lượng của kiện hàng là 8 kg.",
+      "answer": "8 kg",
+      "queries": {
+        "en": "How much does the package weigh?",
+        "vi": "Kiện hàng nặng bao nhiêu?",
+        "mixed": "Package này nặng bao nhiêu kg?"
+      }
+    },
+    {
+      "domain": "administration",
+      "language": "vi",
+      "text": "Thư viện nghỉ vào thứ Hai hằng tuần.",
+      "answer": "thứ Hai",
+      "queries": {
+        "en": "On which day of the week is the library closed?",
+        "vi": "Thư viện đóng cửa vào ngày nào trong tuần?",
+        "mixed": "Library nghỉ vào ngày nào vậy?"
+      }
+    },
+    {
+      "domain": "agriculture",
+      "language": "vi",
+      "text": "Vụ thu hoạch cà phê ở trang trại bắt đầu vào tháng Mười Một.",
+      "answer": "tháng Mười Một",
+      "queries": {
+        "en": "When does the farm start the coffee harvest?",
+        "vi": "Trang trại bắt đầu thu hoạch cà phê vào tháng nào?",
+        "mixed": "Coffee harvest ở trang trại bắt đầu tháng mấy?"
+      }
+    },
+    {
+      "domain": "conservation",
+      "language": "vi",
+      "text": "Đội kiểm lâm theo dõi dấu chân của loài voọc ở khu rừng phía bắc.",
+      "answer": "dấu chân",
+      "queries": {
+        "en": "What do the rangers track in the northern forest?",
+        "vi": "Kiểm lâm theo dõi dấu hiệu gì ở khu rừng phía bắc?",
+        "mixed": "Rangers theo dõi dấu hiệu gì trong khu rừng phía bắc?"
+      }
+    },
+    {
+      "domain": "transit",
+      "language": "vi",
+      "text": "Xe buýt điện dừng ở bến cuối để sạc pin.",
+      "answer": "bến cuối",
+      "queries": {
+        "en": "Where does the electric bus recharge?",
+        "vi": "Xe buýt điện sạc pin ở đâu?",
+        "mixed": "Electric bus dừng sạc pin ở bến nào?"
+      }
+    },
+    {
+      "domain": "maintenance",
+      "language": "mixed",
+      "text": "Maintenance window của hệ thống lạnh bắt đầu lúc 6 giờ sáng vào thứ Bảy.",
+      "answer": "6 giờ sáng",
+      "queries": {
+        "en": "When does the cooling system maintenance begin on Saturday?",
+        "vi": "Thứ Bảy hệ thống lạnh bắt đầu bảo trì lúc mấy giờ?",
+        "mixed": "Maintenance window cho hệ thống lạnh thứ Bảy bắt đầu mấy giờ?"
+      }
+    },
+    {
+      "domain": "software",
+      "language": "mixed",
+      "text": "Retention period của audit logs là 90 ngày.",
+      "answer": "90 ngày",
+      "queries": {
+        "en": "How long are audit logs retained?",
+        "vi": "Nhật ký kiểm tra được giữ trong bao lâu?",
+        "mixed": "Audit logs có retention period bao nhiêu ngày?"
+      }
+    },
+    {
+      "domain": "events",
+      "language": "mixed",
+      "text": "Early-bird tickets cho buổi hòa nhạc hết hạn vào ngày 12 tháng Sáu.",
+      "answer": "ngày 12 tháng Sáu",
+      "queries": {
+        "en": "When do early-bird concert tickets expire?",
+        "vi": "Vé đặt sớm cho buổi hòa nhạc hết hạn ngày nào?",
+        "mixed": "Early-bird tickets hết hạn ngày nào?"
+      }
+    },
+    {
+      "domain": "procurement",
+      "language": "mixed",
+      "text": "Nhà cung cấp gửi replacement parts bằng đường sắt.",
+      "answer": "đường sắt",
+      "queries": {
+        "en": "How does the supplier ship replacement parts?",
+        "vi": "Nhà cung cấp gửi phụ tùng thay thế bằng phương tiện nào?",
+        "mixed": "Replacement parts được ship bằng gì?"
+      }
+    },
+    {
+      "domain": "telemetry",
+      "language": "mixed",
+      "text": "Sampling interval của cảm biến độ ẩm là 5 phút.",
+      "answer": "5 phút",
+      "queries": {
+        "en": "What is the humidity sensor sampling interval?",
+        "vi": "Cảm biến độ ẩm lấy mẫu bao lâu một lần?",
+        "mixed": "Humidity sensor có sampling interval mấy phút?"
+      }
+    },
+    {
+      "domain": "warehousing",
+      "language": "mixed",
+      "text": "Kho lạnh nhận frozen goods qua cửa số 4.",
+      "answer": "cửa số 4",
+      "queries": {
+        "en": "Which gate receives frozen goods at the cold store?",
+        "vi": "Kho lạnh nhận hàng đông lạnh qua cửa nào?",
+        "mixed": "Frozen goods vào kho lạnh qua gate số mấy?"
+      }
+    }
+  ],
+  "unanswerable": [
+    "What is the archive curator's phone number?",
+    "Chi phí bảo trì hàng năm là bao nhiêu?",
+    "Kho lạnh có backup generator model nào?"
+  ]
+}

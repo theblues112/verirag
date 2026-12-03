@@ -6,10 +6,10 @@ from importlib.metadata import version
 from time import perf_counter
 
 from src.evaluation.metrics import classification, latency, mean, retrieval_metrics
-from src.pipeline import Pipeline
-from src.retrieval import Unavailable, elapsed
-from src.schemas import MODES
-from src.storage import dump, read, rows, sha256
+from examples.curriculum.pipeline import Pipeline
+from examples.curriculum.retrieval import Unavailable, elapsed
+from examples.curriculum.schemas import MODES
+from examples.curriculum.storage import dump, read, rows, sha256
 
 STRATEGIES = ("none", "integrity", "nli", "rules", "combined")
 

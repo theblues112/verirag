@@ -1,0 +1,8 @@
+{
+  "description": "Original synthetic fixtures with independently authored English, Vietnamese and mixed-language text. Each row has three language variants for one information need.",
+  "cases": [
+    {"domain":"finance","language":"en","answer":"18 percent","text":"The operating margin increased to 18 percent in the second quarter.","queries":{"en":"What was the operating margin in the second quarter?","vi":"Biên lợi nhuận hoạt động trong quý hai là bao nhiêu?","mixed":"Operating margin quý hai là bao nhiêu percent?"}},
+    {"domain":"logistics","language":"vi","answer":"hai ngày","text":"Bưu kiện gửi từ Đà Nẵng đến Huế được giao trong vòng hai ngày.","queries":{"en":"How long does it take to deliver a parcel from Da Nang to Hue?","vi":"Gửi bưu kiện từ Đà Nẵng đến Huế mất bao lâu?","mixed":"Parcel từ Đà Nẵng đi Huế mất bao lâu để deliver?"}},
+    {"domain":"facilities","language":"mixed","answer":"6 giờ sáng","text":"Maintenance window của hệ thống lạnh bắt đầu lúc 6 giờ sáng vào thứ Bảy.","queries":{"en":"When does the cooling system maintenance begin on Saturday?","vi":"Thứ Bảy hệ thống lạnh bắt đầu bảo trì lúc mấy giờ?","mixed":"Maintenance window cho hệ thống lạnh thứ Bảy bắt đầu mấy giờ?"}}
+  ]
+}

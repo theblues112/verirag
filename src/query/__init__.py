@@ -1,41 +1,52 @@
-import json
 import re
 import unicodedata
-from pathlib import Path
-from typing import NamedTuple
+from dataclasses import dataclass
+from collections import Counter
 
-CODE = re.compile(r"\b[A-Z]{3,4}\d{4}[A-Z]?\b", re.I)
-TERMINOLOGY = json.loads(
-    (Path(__file__).resolve().parents[2] / "data/terminology.json").read_text(encoding="utf-8")
-)
-ALIASES = TERMINOLOGY["aliases"]
+from langdetect import DetectorFactory, LangDetectException, detect
 
-
-class Query(NamedTuple):
-    text: str
-    language: str
-    expanded: str
-    entities: tuple[str, ...]
-    intent: str
+DetectorFactory.seed = 0
+VI = set("của và có là bao nhiêu tăng giảm năm ngoái không trong một với cho từ được giá bản báo cáo những này trên theo đã cần gì tại nào số thời gian".split())
+EN = set("the is are was were how much many what when which for from with not revenue percent report total during year compared expenses policy must and of in to".split())
 
 
-def analyze(question, override=None):
-    original = unicodedata.normalize("NFC", " ".join(question.split()))
-    original = CODE.sub(lambda match: match[0].upper(), original)
-    lower = original.casefold()
-    found = [value for alias, value in ALIASES.items() if re.search(rf"\b{alias}\b", lower)]
-    vietnamese = bool(found or re.search(r"[ăâđêôơưạ-ỹ]", lower))
-    english = bool(re.search(r"\b(credits?|hours?|fall|what|how|track|prerequisites?)\b", lower))
-    if not vietnamese and not english and len(lower.split()) >= 4:
-        from langdetect import DetectorFactory, LangDetectException, detect
+def normalize(text):
+    return " ".join(unicodedata.normalize("NFC", text).split())
 
-        DetectorFactory.seed = 0
+
+def language(text):
+    words = re.findall(r"[^\W\d_]+", normalize(text).casefold())
+    vi = sum(word in VI or bool(re.search(r"[ăđơưạ-ỹ]", word)) for word in words)
+    en = sum(word in EN for word in words)
+    if en and vi:
+        return "mixed"
+    if vi:
+        return "vi"
+    if en:
+        return "en"
+    if len(words) >= 3:
         try:
-            vietnamese = detect(CODE.sub("", lower)) == "vi"
+            result = detect(" ".join(words))
+            return result if result in {"en", "vi"} else "unknown"
         except LangDetectException:
             pass
-    language = override or ("mixed" if vietnamese and english else "vi" if vietnamese else "en")
-    expanded = " ".join(dict.fromkeys([original, *found]))
-    entities = tuple(dict.fromkeys(code.upper() for code in CODE.findall(expanded)))
-    intent = next((key for key in ("prerequisites", "credits", "hours") if key in expanded.casefold()), "general")
-    return Query(original, language, expanded, entities, intent)
+    return "unknown"
+
+
+@dataclass(frozen=True)
+class Query:
+    original_query: str
+    text: str
+    language: str
+
+    def response_language(self, preference):
+        if preference != "auto":
+            return preference
+        labels = Counter(language(sentence) for sentence in re.split(r"[.!?]+", self.text) if sentence.strip())
+        if labels["en"] > labels["vi"] and labels["en"] >= labels["mixed"]:
+            return "en"
+        return "vi" if labels["vi"] or labels["mixed"] else "en"
+
+
+def analyze(text):
+    return Query(text, normalize(text), language(text))

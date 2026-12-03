@@ -9,22 +9,28 @@
 </head>
 <body>
   <header>
-    <p class="scope">VINUNIVERSITY · BSCS 2024–2028</p>
     <h1>VeriRAG</h1>
-    <p>Research prototype for the 2024–2025 curriculum. For official academic advice, contact VinUniversity.</p>
+    <p>Bilingual document search and citation verification.</p>
   </header>
+  <label>Collection<select id="collection"></select></label>
   <nav aria-label="Labs">
-    <button data-panel="ask" aria-pressed="true">Ask</button>
+    <button data-panel="knowledge" aria-pressed="true">Knowledge Base</button>
+    <button data-panel="ask" aria-pressed="false">Ask</button>
     <button data-panel="retrieve" aria-pressed="false">Retrieval Lab</button>
     <button data-panel="verify" aria-pressed="false">Verification Lab</button>
     <button data-panel="evaluation" aria-pressed="false">Evaluation</button>
   </nav>
   <main>
-    <section id="ask">
+    <section id="knowledge">
+      <form id="create"><label>Collection name<input name="name" maxlength="120" required></label><button>Create collection</button></form>
+      <form id="upload"><label>Document<input type="file" name="file" accept=".pdf,.docx,.txt,.md,.markdown" required></label><button>Upload</button></form>
+      <div class="output" aria-live="polite"></div>
+    </section>
+    <section id="ask" hidden>
       <form>
-        <label>Curriculum question<textarea name="question" maxlength="1200" required placeholder="Môn học máy có bao nhiêu tín chỉ?"></textarea></label>
+        <label>Question<textarea name="question" maxlength="1200" required></textarea></label>
         <div class="actions">
-          <label>Answer language<select name="language"><option value="">Detect automatically</option><option value="en">English</option><option value="vi">Tiếng Việt</option></select></label>
+          <label>Answer language<select name="response_language"><option value="auto">Detect automatically</option><option value="en">English</option><option value="vi">Tiếng Việt</option></select></label>
           <label>Retrieval mode<select name="mode"><option value="hybrid_rerank">Hybrid + reranker</option><option value="hybrid">Hybrid</option><option value="dense">Dense</option><option value="sparse">Sparse</option></select></label>
           <button type="submit">Ask</button>
         </div>
@@ -34,14 +40,14 @@
     <section id="retrieve" hidden>
       <form>
         <label>Search question<textarea name="question" maxlength="1200" required></textarea></label>
-        <button type="submit">Compare modes</button>
+        <label>Expansion<select name="expansion"><option value="off">Original query</option><option value="dictionary">Dictionary</option><option value="translation">Translation</option></select></label><button type="submit">Compare modes</button>
       </form>
       <div class="output modes" aria-live="polite"></div>
     </section>
     <section id="verify" hidden>
       <form>
-        <label>Claim<textarea name="claim" maxlength="800" required placeholder="COMP3020 has 4 credits."></textarea></label>
-        <label>Evidence IDs (optional, comma-separated)<input name="evidence_ids" placeholder="p008_comp3020"></label>
+        <label>Claim<textarea name="claim" maxlength="800" required></textarea></label>
+        <label>Evidence IDs (optional, comma-separated)<input name="evidence_ids"></label>
         <button type="submit">Verify claim</button>
       </form>
       <div class="output" aria-live="polite"></div>
@@ -50,7 +56,8 @@
   </main>
   <dialog>
     <div class="actions"><h2></h2><button type="button">Close</button></div>
-    <img alt="Curriculum source page">
+    <pre></pre>
+    <img alt="Source PDF page" hidden>
   </dialog>
 </body>
 </html>

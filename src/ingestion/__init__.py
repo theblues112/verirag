@@ -1,277 +1,187 @@
+import io
 import re
-from collections import defaultdict
+import zipfile
+from bisect import bisect_left, bisect_right
+from pathlib import PurePath
 
-import pdfplumber
 import pymupdf
+from docx import Document
+from docx.table import Table
+from lxml.etree import XMLSyntaxError
 
-from src.query import CODE
-from src.schemas import Evidence, Observation, Scope, SourceRef
-from src.storage import dump, sha256, write_rows
+from src.query import language, normalize
+from src.schemas import Block, Evidence
 
-DOCUMENT_ID = "bscs_2024_v1"
-COURSE_HEADING = re.compile(r"^([A-Z]{3,4}\d{4}[A-Z]?(?:[/+][\w/]+)*)\s+(.+)")
-NUMBER = re.compile(r"^(\d+(?:\.\d+)?)\s*(hrs?|hours?|credits?)?$", re.I)
-SEMESTER = re.compile(r"(?:Year\s+\d\s+(?:Fall|Spring)|Summer\s+\d)", re.I)
-
-
-def clean(text):
-    return " ".join((text or "").split())
+MAX_BYTES = 10 * 1024 * 1024
+MAX_TEXT = 2_000_000
 
 
-def slug(text):
-    return re.sub(r"[^a-z0-9]+", "_", text.casefold()).strip("_")
+class InvalidDocument(ValueError):
+    pass
 
 
-def page_lines(page):
-    for block in page.get_text("dict", sort=True)["blocks"]:
-        for line in block.get("lines", []):
-            spans = line["spans"]
-            text = "".join(span["text"] for span in spans).strip()
-            if text and not (text == str(page.number + 1) and
-                             (line["bbox"][1] < 70 or line["bbox"][3] > page.rect.height - 60)):
-                yield text, tuple(line["bbox"]), "Bold" in spans[0]["font"]
+def block(raw, kind, locator, section=None):
+    return Block(text=normalize(raw), raw_text=raw, content_type=kind, language=language(raw),
+                 source_locator=locator, section=section)
 
 
-def ref(page, bbox):
-    return SourceRef(page=page, bbox=bbox)
+def pdf_blocks(data):
+    warnings = []
+    with pymupdf.open(stream=data, filetype="pdf") as pdf:
+        if pdf.needs_pass:
+            raise InvalidDocument("Encrypted PDF")
+        if len(pdf) > 500:
+            raise InvalidDocument("PDF exceeds 500 pages")
+        blocks = []
+        for n, page in enumerate(pdf, 1):
+            entries = [item for item in page.get_text("blocks", sort=True) if item[6] == 0 and item[4].strip()]
+            if not entries:
+                warnings.append(f"Page {n} contains no extractable text")
+            page_blocks, rectangles = [], []
+            if entries and page.get_drawings():
+                try:
+                    for table in page.find_tables().tables:
+                        rows = table.extract()
+                        if len(rows) < 2 or not rows[0]:
+                            continue
+                        rectangles.append(pymupdf.Rect(table.bbox))
+                        headers = [value or "" for value in rows[0]]
+                        for i, (row, cells) in enumerate(zip(table.rows, rows)):
+                            values = [value or "" for value in cells]
+                            raw = " | ".join(values)
+                            item = block(raw, "table_row", {"kind": "pdf", "page": n, "bbox": list(row.bbox)})
+                            if i:
+                                item.text = normalize(" | ".join(f"{key}: {value}" for key, value in zip(headers, values)))
+                            page_blocks.append(item)
+                except (ValueError, RuntimeError, IndexError):
+                    page_blocks, rectangles = [], []
+                    warnings.append(f"Page {n} table structure was unavailable")
+            page_blocks.extend(block(item[4], "paragraph", {"kind": "pdf", "page": n, "bbox": list(item[:4])})
+                               for item in entries if not any(pymupdf.Rect(item[:4]) in box for box in rectangles))
+            blocks.extend(sorted(page_blocks, key=lambda item: (item.source_locator["bbox"][1],
+                                                                 item.source_locator["bbox"][0])))
+        return blocks, warnings
 
 
-def number(text):
-    match = NUMBER.fullmatch(clean(text))
-    if match:
-        value, unit = match.groups()
-        return float(value) if "." in value else int(value), "hours" if (unit or "").lower().startswith("h") else "credits"
+def docx_blocks(data):
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        names = archive.infolist()
+        if len(names) > 5000 or sum(item.file_size for item in names) > 65 * 1024 * 1024:
+            raise InvalidDocument("DOCX expansion limit exceeded")
+        if "word/document.xml" not in archive.namelist():
+            raise InvalidDocument("Invalid DOCX package")
+    document = Document(io.BytesIO(data))
+    section = None
+    result = []
+    for n, item in enumerate(document.iter_inner_content(), 1):
+        locator = {"kind": "docx", "block": n}
+        if isinstance(item, Table):
+            header = [cell.text for cell in item.rows[0].cells] if item.rows else []
+            for row, data_row in enumerate(item.rows, 1):
+                cells = [cell.text for cell in data_row.cells]
+                raw = " | ".join(cells)
+                entry = block(raw, "table_row", {**locator, "row": row, "cells": list(range(1, len(cells) + 1))}, section)
+                if row > 1:
+                    entry.text = normalize(" | ".join(f"{key}: {value}" for key, value in zip(header, cells)))
+                result.append(entry)
+        else:
+            heading = item.style is not None and item.style.name.startswith(("Heading", "Title"))
+            if heading:
+                section = item.text
+            result.append(block(item.text, "heading" if heading else "paragraph",
+                                {**locator, "paragraph": n}, section))
+    warnings = ["Embedded visuals excluded"] if document.inline_shapes else []
+    return result, warnings
 
 
-def token_windows(text, tokenizer, size, overlap):
-    if tokenizer is None:
-        offsets = [match.span() for match in re.finditer(r"\w+|[^\w\s]", text)]
-    else:
-        offsets = tokenizer(text, add_special_tokens=False, return_offsets_mapping=True)["offset_mapping"]
-    for start in range(0, len(offsets), size - overlap):
-        end = min(start + size, len(offsets))
-        yield text[offsets[start][0]:offsets[end - 1][1]]
-        if end == len(offsets):
-            break
+def text_blocks(data, markdown=False):
+    text = data.decode("utf-8-sig")
+    if "\x00" in text or any(ord(char) < 32 and char not in "\r\n\t" for char in text):
+        raise InvalidDocument("File contains binary control characters")
+    lines = text.splitlines()
+    result, start, section = [], 0, None
+    for i, line in enumerate([*lines, "" ]):
+        heading = markdown and re.match(r"^#{1,6}\s+", line)
+        if not line.strip() or heading:
+            if i > start:
+                result.append(block("\n".join(lines[start:i]), "paragraph",
+                                    {"kind": "lines", "start": start + 1, "end": i}, section))
+            if heading:
+                section = line[heading.end():]
+                result.append(block(line, "heading", {"kind": "lines", "start": i + 1, "end": i + 1}, section))
+            start = i + 1
+    return result, []
 
 
-def extract(pdf, output, tokenizer=None, tokenizer_id=None):
-    chunks, baseline, facts, pages = [], [], [], []
-    ids = set()
+FORMATS = {
+    ".pdf": ("application/pdf", pdf_blocks),
+    ".docx": ("application/vnd.openxmlformats-officedocument.wordprocessingml.document", docx_blocks),
+    ".txt": ("text/plain", text_blocks),
+    ".md": ("text/markdown", lambda data: text_blocks(data, True)),
+    ".markdown": ("text/markdown", lambda data: text_blocks(data, True)),
+}
 
-    def add(label, kind, section, raw, refs, entities=(), text=None, target=None, parent=None):
-        first, last = refs[0].page, refs[-1].page
-        stem = f"p{first:03}_{slug(label)}"
-        cid = stem
-        suffix = 2
-        while cid in ids:
-            cid = f"{stem}_{suffix}"
-            suffix += 1
-        ids.add(cid)
-        chunk = Evidence(chunk_id=cid, document_id=DOCUMENT_ID, page_start=first, page_end=last,
-                         section=section, type=kind, entities=list(dict.fromkeys(entities)),
-                         text=text or raw, raw_text=raw, source_refs=refs, parent_id=parent)
-        (chunks if target is None else target).append(chunk)
-        return chunk
 
-    def fact(chunk, entity, attribute, raw, value, unit=None, track=None, conditions=None):
-        facts.append(Observation(fact_id=f"{chunk.chunk_id}_{slug(entity)}_{attribute}",
-                                 entity=entity, attribute=attribute, raw_value=raw, value=value,
-                                 unit=unit, scope=Scope(track=track, conditions=conditions or []),
-                                 evidence_id=chunk.chunk_id, source_page=chunk.page_start))
+def validate(filename, mime, data):
+    suffix = PurePath(filename).suffix.casefold()
+    if suffix not in FORMATS or not data or len(data) > MAX_BYTES:
+        raise InvalidDocument("Unsupported file format, empty upload, or size above 10 MiB")
+    expected, loader = FORMATS[suffix]
+    allowed = {expected, "application/octet-stream", None, ""}
+    if suffix in {".md", ".markdown"}:
+        allowed.add("text/plain")
+    if (mime not in allowed or (suffix == ".pdf" and not data.startswith(b"%PDF-")) or
+            (suffix in {".txt", ".md", ".markdown"} and data.startswith((b"%PDF-", b"PK\x03\x04")))):
+        raise InvalidDocument("File type does not match its extension")
+    return expected, loader
 
-    def quantity(chunk, entity, attribute, raw, track=None):
-        parsed = number(raw)
-        if parsed:
-            value, unit = parsed
-            fact(chunk, entity, attribute if unit == "credits" else "required_hours",
-                 raw, value, unit, track)
 
-    with pymupdf.open(pdf) as doc, pdfplumber.open(pdf) as tables:
-        if len(doc) != 37 or not all(re.search(pattern, doc[0].get_text()) for pattern in
-                                    (r"7480101", r"477/2024", r"2024\s*[-–]\s*2028")):
-            raise ValueError("Expected the 37-page VinUniversity BSCS Cohort 2024–2028 framework")
-        description = []
-        category = ""
+def extract(filename, mime, data):
+    expected, loader = validate(filename, mime, data)
+    try:
+        blocks, warnings = loader(data)
+    except InvalidDocument:
+        raise
+    except (ValueError, RuntimeError, KeyError, OSError, zipfile.BadZipFile, XMLSyntaxError) as error:
+        raise InvalidDocument("Malformed or unsupported document") from error
+    blocks = [item for item in blocks if item.raw_text.strip()]
+    if not blocks or sum(len(item.raw_text) for item in blocks) > MAX_TEXT:
+        raise InvalidDocument("No extractable text or extracted text exceeds limit")
+    return expected, blocks, warnings
 
-        def close_description():
-            if not description:
-                return
-            head = COURSE_HEADING.match(description[0][0])
-            raw = "\n".join(item[0] for item in description)
-            refs = [item[1] for item in description]
-            code, name = head.groups()
-            entity = code.split("/")[0]
-            record = add(f"description_{code}", "course_description", "4", raw, refs, [entity, name])
-            if len(list(token_windows(raw, tokenizer, 400, 0))) > 1:
-                chunks.pop()
-                for idx, window in enumerate(token_windows(raw, tokenizer, 320, 50), 1):
-                    add(f"description_{code}_{idx}", "course_description", "4", window, refs,
-                        [entity, name], text=f"{code} {name}\n{window}", parent=record.chunk_id)
-                # Keep the heading and prerequisite evidence available as the parent.
-                chunks.append(record)
-            for line, source, _ in description[1:6]:
-                if re.fullmatch(r"\d+ credits?", line, re.I):
-                    quantity(record, entity, "total_credits", line)
-                    break
-            for index, (line, source, _) in enumerate(description):
-                match = re.match(r"Pre[- ]?requisites?\s*:\s*(.*)", line, re.I)
-                if match:
-                    value = match[1]
-                    for following, location, bold in description[index + 1:]:
-                        same_paragraph = location.page == source.page and -2 <= location.bbox[1] - source.bbox[3] <= 4
-                        if bold or not (same_paragraph or value.endswith((",", ";")) or not value):
-                            break
-                        value = clean(value + " " + following)
-                        source = location
-                    if value:
-                        normalized = "None" if value.casefold() in {"n/a", "na", "none"} else value
-                        fact(record, entity, "prerequisites", value, normalized)
-                    break
-            conflict_entity = {"HASS1010": "HASS1010", "HASS1020": "HASS1020"}.get(code)
-            if conflict_entity:
-                name_only = name.split(" (", 1)[0]
-                fact(record, conflict_entity, "course_name", name, name_only)
-            if name.startswith("Software Construction"):
-                fact(record, "Software Construction", "course_code", code, code)
-            if name.startswith("OASIS"):
-                fact(record, "OASIS", "course_code", code, code)
-            description.clear()
 
-        for page in doc:
-            n = page.number + 1
-            lines = list(page_lines(page))
-            raw = page.get_text()
-            pages.append({"page": n, "raw_text": raw, "width": page.rect.width,
-                          "height": page.rect.height, "excluded_from_retrieval": n == 11,
-                          "lines": [{"text": text, "bbox": bbox} for text, bbox, _ in lines]})
-            if n == 11:
+def chunk_blocks(blocks, document_id, version, tokenizer=None):
+    for number, entry in enumerate(blocks, 1):
+        if tokenizer is not None:
+            offsets = tokenizer(entry.text, add_special_tokens=False, return_offsets_mapping=True)["offset_mapping"]
+        else:
+            offsets = [match.span() for match in re.finditer(r"\w+|[^\w\s]", entry.text)]
+        stem = f"{document_id}:{version}:{number}"
+        if len(offsets) <= 300:
+            yield Evidence(**entry.model_dump(), chunk_id=stem, document_id=document_id, document_version=version)
+            continue
+        # Map the normalized window to the original whitespace-delimited words.
+        # Keep the locator at the structural block and record the narrower span.
+        words = list(re.finditer(r"\S+", entry.raw_text))
+        normalized_words = list(re.finditer(r"\S+", normalize(entry.raw_text)))
+        word_starts = [word.start() for word in normalized_words]
+        word_ends = [word.end() for word in normalized_words]
+        if entry.text != normalize(entry.raw_text):
+            entry = entry.model_copy(update={"text": normalize(entry.raw_text)})
+            offsets = (tokenizer(entry.text, add_special_tokens=False, return_offsets_mapping=True)["offset_mapping"]
+                       if tokenizer is not None else [match.span() for match in re.finditer(r"\w+|[^\w\s]", entry.text)])
+        for start in range(0, len(offsets), 250):
+            end = min(start + 300, len(offsets))
+            left, right = offsets[start][0], offsets[end-1][1]
+            first_word, after_last_word = bisect_right(word_ends, left), bisect_left(word_starts, right)
+            if first_word >= after_last_word:
                 continue
-            text = "\n".join(line[0] for line in lines)
-            for index, window in enumerate(token_windows(text, tokenizer, 300, 50), 1):
-                add(f"baseline_{index}", "fixed_window", "baseline", window,
-                    [ref(n, tuple(page.rect))], CODE.findall(window), target=baseline)
-            page_tables = tables.pages[n - 1].find_tables() if n in {6, 7, 8, 9, 10, 12, 13} else []
-            if n in {6, 7, 8, 9, 10, 12, 13} and not page_tables:
-                raise ValueError(f"Required table missing on page {n}")
-            for table in page_tables:
-                raw_rows = table.extract()
-                if n >= 12:
-                    track = "Main" if n == 12 else "Pathway"
-                    items, raw_items, boxes, semester = [], [], [], None
-                    headers = [clean(value) for value in raw_rows[0][2:]]
-                    for cells, row in zip(raw_rows[1:], table.rows[1:]):
-                        cells = [clean(cell) for cell in cells]
-                        if SEMESTER.fullmatch(cells[0]):
-                            semester = cells[0]
-                            items, raw_items, boxes = [], [], []
-                        if not semester:
-                            continue
-                        boxes.append(ref(n, row.bbox))
-                        raw_items.append(" | ".join(cells))
-                        values = ", ".join(f"{key}: {value}" for key, value in zip(headers, cells[2:]) if value)
-                        if not values and not cells[1]:
-                            continue
-                        if "total semester credits" in " ".join(cells[:2]).casefold():
-                            value = next((cell for cell in cells[2:] if number(cell)), "")
-                            items.append(f"Total semester credits: {value or values}")
-                            entity = f"{track} Track {semester}"
-                            record = add(entity, "semester", "3.3", "\n".join(raw_items), boxes,
-                                         [entity], f"{entity}\n" + "\n".join(items))
-                            quantity(record, entity, "total_credits", value, track)
-                            semester = None
-                        elif cells[1]:
-                            items.append(f"{cells[1]} {values}".strip())
-                    continue
-                for row_idx, (cells, row) in enumerate(zip(raw_rows, table.rows)):
-                    cells = [clean(cell) for cell in cells]
-                    if row_idx < (1 if n == 6 else 2):
-                        continue
-                    visible = [cell for cell in cells if cell]
-                    if not visible:
-                        continue
-                    raw_row = " | ".join(cells)
-                    refs = [ref(n, row.bbox)]
-                    if n == 6:
-                        _, name, total, distribution = cells
-                        entity = "Graduation" if name == "TOTAL" else name
-                        normalized = f"{name}. Number of credits or hours: {total}. Distribution: {distribution}."
-                        record = add(name, "credit_distribution", "3.1", raw_row, refs, [entity], normalized)
-                        quantity(record, entity, "total_credits", total)
-                        if name == "TOTAL" and re.fullmatch(r"120\s*\(135\)\*", total):
-                            fact(record, "Graduation", "total_credits", total, 120, "credits",
-                                 conditions=["single major"])
-                        continue
-                    if len(cells) == 16 and CODE.match(cells[3]):
-                        _, code, name, total, theory, practice = (cells[i] for i in (0, 3, 5, 7, 10, 13))
-                    elif len(cells) == 6:
-                        _, code, name, total, theory, practice = cells
-                    else:
-                        code, name, total, theory, practice = "", "", "", "", ""
-                    match = CODE.match(code)
-                    if match:
-                        entity = match[0]
-                        normalized = ". ".join(filter(None, [f"{code} {name}", category,
-                            f"Total {number(total)[1]}: {number(total)[0]}" if number(total) else f"Total: {total}" if total else "",
-                            f"Theory credits: {theory}" if theory else "",
-                            f"Practice credits: {practice}" if practice else ""])) + "."
-                        record = add(entity, "course_table_row", "3.2", raw_row, refs, [entity, name], normalized)
-                        quantity(record, code.replace(" ", ""), "total_credits", total)
-                        quantity(record, entity, "theory_credits", theory)
-                        quantity(record, entity, "practice_credits", practice)
-                        if entity in {"HASS1010", "HASS1020"}:
-                            fact(record, entity, "course_name", name, name.split(" (", 1)[0])
-                        if name.startswith(("Software Construction", "OASIS")):
-                            key = "OASIS" if name.startswith("OASIS") else "Software Construction"
-                            fact(record, key, "course_code", code, code.replace(" ", ""))
-                    else:
-                        category = next((value for value in visible if re.search(r"[a-z]{3}", value, re.I)), "")
-                        if category:
-                            label = next((value for value in reversed(visible) if number(value)), "")
-                            record = add(f"category_{category}", "course_category", "3.2", raw_row, refs,
-                                         [category], " ".join(visible))
-                            quantity(record, category, "total_credits", label)
-            if n >= 14:
-                for line, bbox, bold in lines:
-                    if bold and COURSE_HEADING.match(line):
-                        close_description()
-                    if description or (bold and COURSE_HEADING.match(line)):
-                        description.append((line, ref(n, bbox), bold))
-                    else:
-                        add(f"line_{len(chunks)}", "policy_clause", "4", line, [ref(n, bbox)])
-            else:
-                # Preserve text outside table rectangles, including numbered footnotes.
-                paragraphs = []
-                for line, bbox, _ in lines:
-                    if any(table.bbox[0] - 2 <= bbox[0] <= table.bbox[2] and
-                           table.bbox[1] <= (bbox[1] + bbox[3]) / 2 <= table.bbox[3]
-                           for table in page_tables):
-                        continue
-                    if not paragraphs or bbox[1] - paragraphs[-1][-1][1][3] > 5 or re.match(r"^(\[\d+\]|\*)", line):
-                        paragraphs.append([])
-                    paragraphs[-1].append((line, bbox))
-                for index, paragraph in enumerate(paragraphs, 1):
-                    raw = "\n".join(line for line, _ in paragraph)
-                    add(f"clause_{index}", "policy_clause", f"page {n}", raw,
-                        [ref(n, bbox) for _, bbox in paragraph], CODE.findall(raw))
-        close_description()
-
-    from src.verification import conflict_index
-
-    files = {"pages.jsonl": pages,
-             "chunks.jsonl": [chunk.model_dump() for chunk in chunks],
-             "baseline.jsonl": [chunk.model_dump() for chunk in baseline],
-             "facts.jsonl": [fact.model_dump() for fact in facts]}
-    for name, records in files.items():
-        write_rows(output / name, records)
-        dump(output / "conflicts.json", conflict_index(facts))
-    manifest = {"document_id": DOCUMENT_ID, "title": "VinUniversity BSCS Curriculum Framework",
-                "program_code": "7480101", "decision": "477/2024/QĐ-VUNI", "version": "1.0",
-                "cohort": "2024-2028", "ay": "2024-2025", "pages": 37, "pdf_sha256": sha256(pdf),
-                "extraction": {"excluded_pages": [11], "tokenizer": tokenizer_id or "regex approximation",
-                               "window": 300, "overlap": 50, "description_window": 320,
-                               "pymupdf": pymupdf.__version__, "pdfplumber": pdfplumber.__version__},
-                "files": {name: sha256(output / name) for name in (*files, "conflicts.json")},
-                "counts": {"chunks": len(chunks), "baseline": len(baseline), "facts": len(facts)}}
-    dump(output / "manifest.json", manifest)
-    return manifest
+            raw_start, raw_end = words[first_word].start(), words[after_last_word - 1].end()
+            locator = entry.source_locator | {"char_start": raw_start, "char_end": raw_end}
+            text = entry.text[left:right]
+            yield Evidence(**(entry.model_dump() | {"text": text,
+                             "raw_text": entry.raw_text[raw_start:raw_end], "source_locator": locator,
+                             "language": language(text)}), chunk_id=f"{stem}:{start}",
+                           document_id=document_id, document_version=version, parent_id=stem)
+            if end == len(offsets):
+                break

@@ -1,217 +1,161 @@
 import os
 import re
-from collections import defaultdict
 from time import perf_counter
 
-from src.generation import PROMPT_VERSION, MockProvider, OpenAIProvider
+from src.generation import OpenAIProvider
 from src.query import analyze
-from src.retrieval import Retriever, Unavailable, elapsed
-from src.storage import INDEXES, PROCESSED, load_corpus
-from src.verification import MultilingualNLI, Verifier, conflicts, scope_supported
+from src.retrieval import elapsed
+from src.retrieval.ranking import Models, Unavailable, search
+from src.schemas import MODES, Claim, Draft
+from src.storage import CollectionStore
+from src.verification import INSTRUCTION, sentences, verify
+from src.verification.nli import MultilingualNLI
 
 NLI_MODEL = "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
-POLICY_CONTEXT = (
-    (("national defense education", "vcor1030", "international students", "hass1010", "hass1020"),
-     ("p010_clause_5",)),
-    (("working with others", "engl1030", "engl1011"), ("p010_clause_2", "p010_clause_3")),
-    (("creative arts", "arts1010", "musi1010"), ("p010_clause_2", "p010_clause_4")),
-    (("single major", "free electives", "graduation"), ("p006_total", "p004_clause_6", "p004_clause_7")),
-)
-LIMITS = {
-    "en": {"partial": "The available evidence does not support a complete answer.",
-           "abstained": "The curriculum evidence is insufficient for an answer.",
-           "conflicting": "Applicable sources disagree. Contact VinUniversity for clarification."},
-    "vi": {"partial": "Bằng chứng hiện có chưa đủ để trả lời đầy đủ.",
-           "abstained": "Tài liệu chương trình chưa cung cấp đủ bằng chứng để trả lời.",
-           "conflicting": "Các nguồn áp dụng có thông tin mâu thuẫn. Vui lòng liên hệ VinUniversity để được làm rõ."},
-}
+
+
+class MockProvider:
+    name = "mock"
+    model = "extractive-fixture-v2"
+
+    def generate(self, question, language, evidence):
+        stop = set("what when where was were is are does do did the a an to at on in for of how much many "
+                   "là gì nào của có bao nhiêu vào trong ở lúc để cho không được từ và".split())
+        query = set(re.findall(r"\w+", analyze(question).text.casefold())) - stop
+        candidates = [(len(query & set(re.findall(r"\w+", line.casefold()))), line, item["chunk_id"])
+                      for item in evidence for line in sentences(item["text"])
+                      if 5 < len(line) < 400 and not INSTRUCTION.search(line) and analyze(line).language == language]
+        if not candidates or max(candidates)[0] < max(2, 0.6 * len(query)):
+            return Draft(language=language, claims=[], missing=True)
+        _, text, cid = max(candidates)
+        return Draft(language=language, claims=[Claim(id="c1", text=text, evidence_ids=[cid])])
 
 
 class Pipeline:
-    def __init__(self, processed=PROCESSED, indexes=INDEXES, load_models=True, variant="structured"):
-        chunks, self.observations, self.manifest = load_corpus(processed, variant)
-        self.retriever = Retriever(chunks, self.manifest, indexes / variant, load_models, variant)
-        self.chunks = self.retriever.chunks
-        self.related = defaultdict(list)
-        self.conflicts = defaultdict(list)
-        self.conflict_groups = conflicts(self.observations)
-        for observation in self.observations:
-            self.related[observation.evidence_id].append(observation.entity)
-        for group in self.conflict_groups:
-            for item in group:
-                self.conflicts[item.evidence_id].extend(ob.evidence_id for ob in group)
-        self.nli_model = os.getenv("VERIRAG_NLI_MODEL", NLI_MODEL)
-        self.nli_threshold = float(os.getenv("VERIRAG_NLI_THRESHOLD", "0.80"))
-        if not 0.5 < self.nli_threshold <= 1:
-            raise ValueError("VERIRAG_NLI_THRESHOLD must be above 0.5 and at most 1")
+    def __init__(self, database, enabled=True, models=None, provider=None):
+        self.models = models or Models(enabled)
+        self.store = CollectionStore(database, self.models)
+        self.nli = None
         self.nli_error = None
-        nli = None
-        if load_models:
+        self.threshold = float(os.getenv("VERIRAG_V2_NLI_THRESHOLD", "0.90"))
+        if not 0.5 < self.threshold <= 1:
+            raise ValueError("NLI threshold must be above 0.5 and at most 1")
+        if enabled:
             try:
-                nli = MultilingualNLI(self.nli_model, os.getenv("VERIRAG_NLI_REVISION"))
+                self.nli = MultilingualNLI(os.getenv("VERIRAG_NLI_MODEL", NLI_MODEL), os.getenv("VERIRAG_NLI_REVISION"))
             except Exception as error:
-                self.nli_error = type(error).__name__ + ": " + str(error)
-        self.verifier = Verifier(self.chunks, self.observations, nli, self.nli_threshold)
-        self.provider = None
-        provider = os.getenv("VERIRAG_PROVIDER", "mock")
-        if provider == "openai" and os.getenv("OPENAI_API_KEY"):
+                self.nli_error = type(error).__name__
+        configured = os.getenv("VERIRAG_PROVIDER", "mock")
+        if provider is not None:
+            self.provider = provider
+        elif configured == "mock":
+            self.provider = MockProvider()
+        elif configured == "openai" and os.getenv("OPENAI_API_KEY"):
             self.provider = OpenAIProvider(os.getenv("VERIRAG_LLM_MODEL", "gpt-4.1-mini"),
                                            float(os.getenv("VERIRAG_TIMEOUT", "45")))
-        elif provider == "mock":
-            self.provider = MockProvider(self.observations)
+        else:
+            self.provider = None
 
-    def context(self, ranked, budget=3000):
-        ids = list(dict.fromkeys(cid for hit in ranked for cid in
-                                [hit["chunk_id"], *self.conflicts.get(hit["chunk_id"], [])]))
-        entities = {entity for cid in ids for entity in self.related.get(cid, [])}
-        text = " ".join(self.chunks[cid].text.casefold() for cid in ids)
-        policy = [cid for terms, related_ids in POLICY_CONTEXT if any(term in text for term in terms)
-                  for cid in related_ids]
-        ids = [*ids[:2], *policy, *ids[2:]]
-        ids.extend(ob.evidence_id for ob in self.observations if ob.entity in entities and
-                   (ob.scope.conditions or ob.attribute == "prerequisites"))
-        return self.pack_context(ids, budget)
+    def search(self, request, compare=False):
+        snapshot = self.store.snapshot(request.collection_id, request.document_ids)
+        args = (request.top_k, request.document_ids, request.expansion, self.provider)
+        if not compare:
+            return search(snapshot, self.models, request.question, request.mode, *args)
+        result = {}
+        for mode in MODES:
+            try:
+                result[mode] = search(snapshot, self.models, request.question, mode, *args)
+            except Unavailable as error:
+                result[mode] = {"error": str(error)}
+        return result
 
-    def pack_context(self, ids, budget):
-        context, seen = [], set()
-        encoder = self.retriever.encoder
-        tokenizer = encoder.tokenizer if encoder is not None else None
-        for cid in dict.fromkeys(ids):
-            if cid not in self.chunks:
-                continue
-            chunk = self.chunks[cid]
-            normalized = " ".join(chunk.text.casefold().split())
-            if normalized in seen:
-                continue
-            cost = (len(tokenizer(chunk.text, add_special_tokens=False)["input_ids"])
-                    if tokenizer is not None else len(re.findall(r"\w+|[^\w\s]", chunk.text))) + 40
-            if cost > budget:
-                continue
-            budget -= cost
-            seen.add(normalized)
-            scopes = [item.scope.model_dump() for item in self.observations if item.evidence_id == cid]
-            context.append({"chunk_id": cid, "text": chunk.text, "section": chunk.section,
-                            "pages": [chunk.page_start, chunk.page_end],
-                            "cohort": self.manifest["cohort"], "ay": self.manifest["ay"],
-                            "applicability": list({str(scope): scope for scope in scopes}.values())})
-        return context
+    def evidence(self, request, snapshot):
+        return {item.chunk_id: item for item in snapshot[0]
+                if request.document_ids is None or item.document_id in request.document_ids}
 
-    def citations(self, ids, structured=False):
-        return [{"chunk_id": cid, "document_id": self.chunks[cid].document_id,
-                 "page": page, "source_refs": [ref.model_dump() for ref in self.chunks[cid].source_refs if ref.page == page]}
-                for cid in dict.fromkeys(ids) for page in
-                dict.fromkeys(ref.page for ref in self.chunks[cid].source_refs)
-                if not structured or page == self.chunks[cid].page_start]
+    def citations(self, ids, chunks):
+        return [{"chunk_id": cid, "document_id": chunks[cid].document_id,
+                 "version": chunks[cid].document_version, "locator": chunks[cid].source_locator}
+                for cid in ids if cid in chunks]
 
-    def conflict_details(self, ids):
-        matched = set(ids)
-        return [item.model_dump() for group in self.conflict_groups
-                if {item.evidence_id for item in group} <= matched for item in group]
-
-    def verify_claim(self, claim, ids, allowed=None):
-        verdict = self.verifier.verify(claim, ids, allowed)
-        if self.nli_error is not None and verdict.method == "no_match":
-            raise Unavailable("Multilingual verification model unavailable")
-        return verdict
-
-    def independent_verify(self, claim, ids):
+    def verify(self, request):
+        snapshot = self.store.snapshot(request.collection_id, request.document_ids)
+        chunks = self.evidence(request, snapshot)
+        ids = request.evidence_ids
         if ids is None:
-            parsed = self.verifier.parse(claim)
-            ranked = self.retriever.search(claim, "sparse")["results"]
-            ids = [hit["chunk_id"] for hit in ranked]
-            if parsed:
-                same_entity = [item.evidence_id for item in self.observations if
-                               item.entity.casefold() == parsed.entity.casefold()]
-                ids = list(dict.fromkeys(same_entity + ids))[:12]
-        verdict = self.verify_claim(claim, ids)
-        structured = verdict.method == "structured_fact"
-        return {**verdict.model_dump(), "citations": self.citations(verdict.evidence_ids, structured),
-                "conflicts": self.citations(verdict.conflict_ids, structured),
-                "conflict_observations": self.conflict_details(verdict.conflict_ids)}
+            ranked = search(snapshot, self.models, request.claim, "sparse", 5, request.document_ids)
+            ids = [hit["chunk_id"] for hit in ranked["results"]]
+        return self.check(request.claim, ids, chunks, chunks)
 
-    def query_conflicts(self, query, allowed, trace):
-        seen = {cite["chunk_id"] for claim in trace for cite in claim["conflicts"]}
-        for group in self.conflict_groups:
-            entity, attribute = group[0].entity, group[0].attribute
-            ids = {item.evidence_id for item in group}
-            relevant = (attribute == "total_credits" and query.intent == "credits" or
-                        attribute in {"course_code", "course_name"} and query.intent == "general")
-            if relevant and (entity.upper() in query.entities or
-                             re.search(rf"\b{re.escape(entity)}\b", query.expanded, re.I)) and (
-                    ids & allowed) and not ids <= seen:
-                trace.append({"text": entity, "status": "conflicting", "method": "structured_fact",
-                              "reason": "Applicable source records disagree. Check with VinUniversity for clarification.",
-                              "citations": [], "conflicts": self.citations([item.evidence_id for item in group], True),
-                              "conflict_observations": [item.model_dump() for item in group]})
+    def check(self, text, ids, allowed, chunks):
+        verdict = verify(text, ids, allowed, chunks.values(), self.nli, self.threshold, self.nli_error is not None)
+        return verdict | {"citations": self.citations(verdict["evidence_ids"], chunks),
+                          "conflicts": self.citations(verdict["conflict_ids"], chunks),
+                          "semantic_model": "ready" if self.nli is not None else
+                          "unavailable" if self.nli_error else "disabled"}
 
-    def ask(self, question, language, mode, top_k=5, include_draft=False, initial_hits=None):
+    def ask(self, request):
         if self.provider is None:
             raise Unavailable("Generation provider unavailable")
-        start = perf_counter()
-        query = analyze(question, language)
-        language = "vi" if query.language in {"vi", "mixed"} else "en"
+        started = perf_counter()
+        snapshot = self.store.snapshot(request.collection_id, request.document_ids)
+        chunks = self.evidence(request, snapshot)
+        language = analyze(request.question).response_language(request.response_language)
         timings = dict(retrieval=0.0, reranking=0.0, generation=0.0, verification=0.0)
-        if not scope_supported(query.text):
-            timings["total"] = elapsed(start)
-            response = {"answer": LIMITS[language]["abstained"], "language": language, "status": "abstained",
-                        "claims": [], "citations": [], "timing_ms": timings}
-            if include_draft:
-                response["drafts"] = [{"claims": []}]
-            return response
-        trace, accepted = [], {}
-        partial = False
-        drafts = []
-        replayed_ms = 0.0
+        accepted, trace = {}, []
+        queries = []
+        tokenizer = getattr(self.models.encoder, "tokenizer", None)
         for attempt in range(2):
-            round_mode = "hybrid" if attempt and mode == "hybrid_rerank" else mode
-            limit = top_k if not attempt else min(20, top_k * 2)
-            if not attempt and initial_hits is not None:
-                hits = initial_hits
-                replayed_ms = hits["timing_ms"]["total"]
-            else:
-                hits = self.retriever.search(question, round_mode, limit)
-            times = hits["timing_ms"]
+            mode = "hybrid" if attempt and request.mode == "hybrid_rerank" else request.mode
+            result = search(snapshot, self.models, request.question, mode, min(20, request.top_k * (attempt + 1)),
+                            request.document_ids, request.expansion, self.provider)
+            times = result["timing_ms"]
+            queries.append({key: result[key] for key in ("original_query", "normalized_query", "variants", "warning")})
             timings["retrieval"] += times["total"] - times["reranking"]
             timings["reranking"] += times["reranking"]
-            evidence = self.context(hits["results"][:limit])
+            ids = [hit["chunk_id"] for hit in result["results"]]
+            # Add adjacent sections of the same document after primary hits.
+            ordered = list(chunks)
+            context, allowed, seen = [], {}, set()
+            budget = 3000
+            neighbors = {cid: i for i, cid in enumerate(ordered)}
+            for cid in [*ids, *(ordered[j] for cid in ids for j in (neighbors[cid]-1, neighbors[cid]+1)
+                               if 0 <= j < len(ordered) and chunks[ordered[j]].document_id == chunks[cid].document_id)]:
+                item = chunks[cid]
+                cost = (len(tokenizer(item.text, add_special_tokens=False)["input_ids"])
+                        if tokenizer is not None else len(item.text) // 3) + 32
+                if item.text not in seen and cost <= budget:
+                    budget -= cost
+                    seen.add(item.text)
+                    allowed[cid] = item
+                    context.append({"chunk_id": cid, "text": item.text,
+                                    "section": item.section, "source_locator": item.source_locator})
             stage = perf_counter()
-            draft = self.provider.generate(question, language, evidence)
+            draft = self.provider.generate(request.question, language, context)
             timings["generation"] += elapsed(stage)
-            drafts.append(draft.model_dump())
             stage = perf_counter()
-            allowed = {item["chunk_id"] for item in evidence}
-            partial = draft.missing or not draft.claims
+            incomplete = draft.missing or not draft.claims
             for claim in draft.claims:
-                verdict = self.verify_claim(claim.text, claim.evidence_ids, allowed)
-                structured = verdict.method == "structured_fact"
-                item = {"text": claim.text, "status": verdict.status.lower(), "method": verdict.method,
-                        "reason": verdict.reason, "citations": self.citations(verdict.evidence_ids, structured),
-                        "conflicts": self.citations(verdict.conflict_ids, structured),
-                        "conflict_observations": self.conflict_details(verdict.conflict_ids)}
+                item = self.check(claim.text, claim.evidence_ids, allowed, chunks) | {"text": claim.text}
                 trace.append(item)
-                if verdict.status == "SUPPORTED":
+                if item["status"] == "SUPPORTED":
                     accepted[claim.text] = item
                 else:
-                    partial = True
-            self.query_conflicts(query, allowed, trace)
+                    incomplete = True
             timings["verification"] += elapsed(stage)
-            if not partial or any(item["status"] == "conflicting" for item in trace):
+            conflicting = any(item["status"] == "CONFLICTING" for item in trace)
+            if not incomplete or conflicting:
                 break
-        conflicting = any(item["status"] == "conflicting" for item in trace)
-        status = ("partial" if partial or conflicting else "supported") if accepted else (
-            "conflicting" if conflicting else "abstained")
-        lines = [f"{item['text']} " + " ".join(
-            f"[{cite['chunk_id']}, p. {cite['page']}]" for cite in item["citations"]) for item in accepted.values()]
-        if status != "supported":
-            lines.append(LIMITS[language][status])
-        if conflicting and status == "partial":
-            lines.append(LIMITS[language]["conflicting"])
-        timings["total"] = round(elapsed(start) + replayed_ms, 3)
-        response = {"answer": "\n".join(lines), "language": language, "status": status,
-                    "claims": trace, "citations": [cite for item in accepted.values() for cite in item["citations"]],
-                    "timing_ms": timings, "generation": {"provider": self.provider.name,
-                         "model": self.provider.model, "model_version": draft._model_version or self.provider.model,
-                         "prompt_version": PROMPT_VERSION}}
-        if include_draft:
-            response["drafts"] = drafts
-        return response
+        state = ("conflicting" if conflicting else "partial" if accepted and incomplete else
+                 "supported" if accepted else "abstained")
+        lines = [text + " " + " ".join(f"[{cid}]" for cid in item["evidence_ids"]) for text, item in accepted.items()]
+        notices = {"en": {"conflicting": "Applicable sources disagree.", "partial": "Evidence supports only part of the answer.",
+                          "abstained": "The selected evidence is insufficient."},
+                   "vi": {"conflicting": "Các nguồn áp dụng có thông tin mâu thuẫn.", "partial": "Bằng chứng chỉ hỗ trợ một phần câu trả lời.",
+                          "abstained": "Bằng chứng được chọn chưa đủ để trả lời."}}
+        if state != "supported":
+            lines.append(notices[language][state])
+        return {"answer": "\n".join(lines), "status": state, "language": language, "claims": trace,
+                "citations": [citation for item in accepted.values() for citation in item["citations"]],
+                "timing_ms": timings | {"total": elapsed(started)},
+                "provider": self.provider.name, "revision": result["revision"], "queries": queries}

@@ -9,3 +9,4 @@ data/processed/
 indexes/
 results/
 .cache/
+data/local/

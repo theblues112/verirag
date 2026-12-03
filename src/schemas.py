@@ -1,63 +1,46 @@
-from typing import Annotated, Literal
+from typing import Literal
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator
 
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
-
-
-Language = Literal["en", "vi", "mixed"]
+Language = Literal["en", "vi", "mixed", "unknown"]
 Mode = Literal["sparse", "dense", "hybrid", "hybrid_rerank"]
+Expansion = Literal["off", "dictionary", "translation"]
 MODES = ("sparse", "dense", "hybrid", "hybrid_rerank")
-Decision = Literal["SUPPORTED", "CONTRADICTED", "INSUFFICIENT", "CONFLICTING"]
-EvidenceId = Annotated[str, Field(min_length=1, max_length=512)]
 
 
-class SourceRef(BaseModel):
-    page: int = Field(ge=1)
-    bbox: tuple[float, float, float, float]
-
-
-class Evidence(BaseModel):
-    chunk_id: str
-    document_id: str
-    page_start: int
-    page_end: int
-    language: Language = "en"
-    section: str
-    type: str
-    entities: list[str]
+class Block(BaseModel):
     text: str
     raw_text: str
-    source_refs: list[SourceRef]
+    content_type: str
+    language: Language = "unknown"
+    source_locator: dict
+    section: str | None = None
+
+    @field_validator("source_locator")
+    @classmethod
+    def check_locator(cls, value):
+        kind = value.get("kind")
+        if kind == "pdf" and type(value.get("page")) is int and value["page"] > 0:
+            return value
+        if kind == "docx" and type(value.get("block")) is int and value["block"] > 0:
+            return value
+        if (kind == "lines" and type(value.get("start")) is int and type(value.get("end")) is int
+                and 0 < value["start"] <= value["end"]):
+            return value
+        raise ValueError("Invalid evidence source locator")
+
+
+class Evidence(Block):
+    chunk_id: str
+    document_id: str
+    document_version: int
     parent_id: str | None = None
-
-
-class Scope(BaseModel):
-    cohort: str = "2024-2028"
-    ay: str = "2024-2025"
-    track: str | None = None
-    conditions: list[str] = Field(default_factory=list)
-
-
-class Fact(BaseModel):
-    entity: str
-    attribute: str
-    value: int | float | str
-    unit: str | None = None
-
-
-class Observation(Fact):
-    fact_id: str
-    raw_value: str
-    scope: Scope = Field(default_factory=Scope)
-    evidence_id: str
-    source_page: int
 
 
 class Claim(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str = Field(min_length=1, max_length=80)
     text: str = Field(min_length=1, max_length=800)
-    evidence_ids: list[EvidenceId] = Field(max_length=12)
-    fact: Fact | None = None
+    evidence_ids: list[str] = Field(max_length=12)
 
 
 class Draft(BaseModel):
@@ -68,26 +51,23 @@ class Draft(BaseModel):
     _model_version: str | None = PrivateAttr(default=None)
 
 
-class Verification(BaseModel):
-    status: Decision
-    method: str
-    reason: str
-    evidence_ids: list[str] = Field(default_factory=list)
-    conflict_ids: list[str] = Field(default_factory=list)
-
-
-class SearchRequest(BaseModel):
+class Selection(BaseModel):
     model_config = ConfigDict(extra="forbid")
+    collection_id: str
+    document_ids: list[str] | None = Field(default=None, max_length=100)
+
+
+class SearchRequest(Selection):
     question: str = Field(min_length=1, max_length=1200, pattern=r"\S")
     mode: Mode = "hybrid_rerank"
+    expansion: Expansion = "off"
     top_k: int = Field(default=5, ge=1, le=20)
 
 
 class AskRequest(SearchRequest):
-    language: Literal["en", "vi"] | None = None
+    response_language: Literal["auto", "en", "vi"] = "auto"
 
 
-class VerifyRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+class VerifyRequest(Selection):
     claim: str = Field(min_length=1, max_length=800, pattern=r"\S")
-    evidence_ids: list[EvidenceId] | None = Field(default=None, max_length=12)
+    evidence_ids: list[str] | None = Field(default=None, max_length=12)
