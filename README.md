@@ -1,4 +1,4 @@
-# VeriRAG V2
+# VeriRAG V2.1
 
 VeriRAG searches user-selected document collections in English, Vietnamese and mixed-language queries. It verifies generated claims against versioned source passages before rendering an answer.
 
@@ -17,6 +17,30 @@ python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
 Open [VeriRAG](http://127.0.0.1:8000) or [API documentation](http://127.0.0.1:8000/docs). In Knowledge Base, create a collection and upload a text-based PDF, DOCX, UTF-8 TXT or Markdown file. The file limit is 10 MiB. PDF pages with no extractable text are listed as warnings. Source navigation shows original text and format-specific locations. DOCX citations use block, paragraph or table row and cell numbers.
 
 The default mock provider is extractive and intended for tests and demos. Set `VERIRAG_PROVIDER=openai` and `OPENAI_API_KEY` for live generation. The provider receives the question and selected passages when you ask a question. Translation expansion sends the query to the provider and falls back to the original if translation fails. Store credentials in your local environment. This single-user application is intended for localhost. Public deployment requires per-user authorization and quotas.
+
+## OpenAI setup and evaluation
+
+Keep `OPENAI_API_KEY` in the ignored `.env` file or your OS environment. Check with `git check-ignore .env`. Set `VERIRAG_LLM_MODEL` to a model enabled for the account. The example model ID is a starting point for configuration. Live answers require the independent multilingual NLI model. `GET /health` reports the selected provider and readiness.
+
+V2.1 uses strict JSON Schema by default. For accounts using a model that supports JSON mode only, explicitly set `VERIRAG_LLM_SCHEMA=json`; local schema and citation validation still apply. The application allows one schema repair, one verifier-driven correction, and at most four logical provider calls per request. `VERIRAG_LLM_MAX_RETRIES` separately bounds transient transport retries. Live evaluation disables transport retries to enforce its exact run cap. The response includes measured provider token usage and timing for translation, generation, verification, and correction.
+
+```powershell
+python -m scripts.evaluate_v21 --output results/v21-offline.json
+# Use the following commands only after authorizing the external call cap.
+python -m scripts.evaluate_v21 --live --suite credential --max-calls 1 --output results/v21-credential.json
+python -m scripts.evaluate_v21 --live --suite smoke --mode dense --max-calls <authorized-cap> --output results/v21-smoke.json
+python -m scripts.evaluate_v21 --live --suite benchmark --mode dense --max-calls <authorized-cap>
+```
+
+The live benchmark runs the smoke checks before the held-out comparison. It pairs mock and live generation on the same evidence, records the initial live draft for the verification comparison, and measures sparse translation expansion separately. External calls in the benchmark use the checked-in fixtures. Literal answer match is a lexical proxy. Semantic answers and citation adequacy require independent review. To estimate cost, supply `--price-schedule` with a verified JSON schedule containing `as_of`, `source`, and `models` keyed by exact returned model ID. Each model entry uses USD per million tokens for `input`, `cached_input`, and `output`. Missing price or usage data leaves the estimate unavailable.
+
+| Implementation area | Files |
+| --- | --- |
+| Structured generation, translation, request budgets, retries, usage | `src/generation/__init__.py`, `src/schemas.py` |
+| Verification gate, correction, source revision check | `src/pipeline.py`, `src/storage.py` |
+| Original query and translation timing | `src/retrieval/ranking.py` |
+| Provider readiness and answer trace | `api/main.py`, `frontend/` |
+| Regression and opt-in evaluation | `tests/test_llm_v21.py`, `scripts/evaluate_v21.py` |
 
 BGE-M3, BGE-reranker-v2-m3 and mDeBERTa NLI are the default checkpoints. The example environment pins revisions. CPU startup may take a few minutes. Set `VERIRAG_CPU_INT8=1` to use dynamic 8-bit linear layers before building a collection, and use the same precision setting to read its dense index. Set `VERIRAG_LOAD_MODELS=0` for sparse retrieval and deterministic verification. Reindex after changing the embedding model or precision. Corpus data and SQLite files live under ignored `data/local/` by default. `VERIRAG_DATABASE` overrides the path.
 

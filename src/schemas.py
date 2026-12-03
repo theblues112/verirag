@@ -1,5 +1,5 @@
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, PrivateAttr, field_validator
 
 Language = Literal["en", "vi", "mixed", "unknown"]
 Mode = Literal["sparse", "dense", "hybrid", "hybrid_rerank"]
@@ -48,6 +48,7 @@ class Draft(BaseModel):
     language: Literal["en", "vi"]
     claims: list[Claim] = Field(max_length=12)
     missing: bool = False
+    abstention_reason: str | None = None
     _model_version: str | None = PrivateAttr(default=None)
 
 
@@ -59,7 +60,7 @@ class Selection(BaseModel):
 
 class SearchRequest(Selection):
     question: str = Field(min_length=1, max_length=1200, pattern=r"\S")
-    mode: Mode = "hybrid_rerank"
+    mode: Mode = Field(default="hybrid_rerank", validation_alias=AliasChoices("mode", "retrieval_mode"))
     expansion: Expansion = "off"
     top_k: int = Field(default=5, ge=1, le=20)
 

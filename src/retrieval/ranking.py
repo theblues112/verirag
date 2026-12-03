@@ -76,10 +76,15 @@ def query_variants(query, expansion, provider):
             variants.append(" ".join([query.text, *translations]))
     elif expansion == "translation":
         try:
-            variants.extend(provider.translate(query.text))
+            variants.extend(provider.translate(query.original_query))
         except Exception:
             warning = "Translation unavailable. Searched the original query."
-    return list(dict.fromkeys(item.strip() for item in variants if item.strip())), warning
+    unique = {}
+    for item in variants:
+        text = normalize(item)
+        if text:
+            unique.setdefault(text.casefold(), text)
+    return list(unique.values()), warning
 
 
 def weighted_fuse(branches):
@@ -96,10 +101,12 @@ def search(snapshot, models, question, mode, top_k, document_ids=None, expansion
     start = perf_counter()
     chunks, vectors, manifest = snapshot
     query = analyze(question)
+    variant_start = perf_counter()
     variants, warning = query_variants(query, expansion, provider)
+    translation = elapsed(variant_start) if expansion == "translation" else 0.0
     eligible = [i for i, item in enumerate(chunks) if document_ids is None or item.document_id in document_ids]
     lookup = {chunks[i].chunk_id: chunks[i] for i in eligible}
-    times = dict(query=elapsed(start), sparse=0.0, dense=0.0, fusion=0.0, reranking=0.0)
+    times = dict(query=elapsed(start), translation=translation, sparse=0.0, dense=0.0, fusion=0.0, reranking=0.0)
     sparse, dense = [], []
     if eligible and mode != "dense":
         stage = perf_counter()

@@ -62,6 +62,9 @@ function claimCard(claim) {
     node("p", claim.reason), citations(claim.citations));
   if (claim.conflicts?.length) {
     card.append(node("h4", "Conflicting sources"));
+    for (const passage of claim.conflict_passages ?? []) {
+      card.append(node("blockquote", passage.excerpt), citations([passage.citation]));
+    }
     for (const fact of claim.conflict_observations ?? []) {
       card.append(node("p", `p. ${fact.source_page} · ${fact.raw_value}`, "meta"));
     }
@@ -73,7 +76,8 @@ function claimCard(claim) {
 function renderAsk(data, output) {
   const card = node("article");
   card.append(node("h2", data.status), node("p", data.answer, "answer"),
-    node("p", `${data.timing_ms.total} ms`, "meta"), citations(data.citations));
+    node("p", `${data.provider} · ${data.model ?? ""} · ${data.timing_ms.total} ms`, "meta"), citations(data.citations));
+  for (const warning of data.warnings ?? []) card.append(node("p", warning));
   output.append(card);
   for (const claim of data.claims) output.append(claimCard(claim));
 }
@@ -247,3 +251,9 @@ document.querySelector("#upload").onsubmit = async event => {
   }
 };
 reloadCollections().catch(collectionError);
+request("/health").then(data => {
+  document.querySelector("#provider-status").textContent = data.provider_error ||
+    (data.readiness.generation ? `Generation · ${data.provider_mode}` : "Generation unavailable");
+}).catch(() => {
+  document.querySelector("#provider-status").textContent = "Service readiness unavailable";
+});

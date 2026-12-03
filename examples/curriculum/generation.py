@@ -26,12 +26,42 @@ class Provider(Protocol):
     def generate(self, question, language, evidence) -> Draft: ...
 
 
-from src.generation import OpenAIProvider as GenericProvider
-
-
-class OpenAIProvider(GenericProvider):
+class OpenAIProvider:
+    name = "openai"
     draft_type = Draft
     system_prompt = SYSTEM_PROMPT
+
+    def __init__(self, model, timeout):
+        from openai import OpenAI
+
+        self.model = model
+        self.client = OpenAI(timeout=timeout, max_retries=0)
+
+    def generate(self, question, language, evidence):
+        from openai import APIError, APITimeoutError
+
+        payload = json.dumps({"question": question, "language": language,
+                              "evidence": evidence}, ensure_ascii=False)
+        messages = [{"role": "system", "content": self.system_prompt},
+                    {"role": "user", "content": payload}]
+        for attempt in range(2):
+            try:
+                response = self.client.chat.completions.create(
+                    model=self.model, messages=messages, response_format={"type": "json_object"},
+                    **({"temperature": 0} if os.getenv("VERIRAG_LLM_TEMPERATURE", "1") == "1" else {}))
+                draft = self.draft_type.model_validate_json(response.choices[0].message.content or "")
+                if draft.language != language or len({claim.id for claim in draft.claims}) != len(draft.claims):
+                    raise ValueError("Unexpected language or duplicate claim IDs")
+                draft._model_version = response.model
+                return draft
+            except (ValidationError, ValueError):
+                if attempt == 0:
+                    messages.append({"role": "user", "content": "Return a valid JSON object matching the requested schema."})
+            except APITimeoutError as error:
+                raise TimeoutError("The generation provider timed out") from error
+            except APIError as error:
+                raise Unavailable("The generation provider is unavailable") from error
+        raise Unavailable("The generation provider returned invalid structured output")
 
 
 class MockProvider:

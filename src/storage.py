@@ -87,6 +87,10 @@ class CollectionStore:
             raise Missing("Unknown document in collection")
         return row
 
+    def revision(self, cid):
+        with self.connection() as db:
+            return self.collection(db, cid)["revision"]
+
     def documents(self, cid):
         with self.connection() as db:
             self.collection(db, cid)

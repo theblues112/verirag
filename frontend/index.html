@@ -11,6 +11,7 @@
   <header>
     <h1>VeriRAG</h1>
     <p>Bilingual document search and citation verification.</p>
+    <p id="provider-status" class="meta" aria-live="polite"></p>
   </header>
   <label>Collection<select id="collection"></select></label>
   <nav aria-label="Labs">
@@ -32,6 +33,7 @@
         <div class="actions">
           <label>Answer language<select name="response_language"><option value="auto">Detect automatically</option><option value="en">English</option><option value="vi">Tiếng Việt</option></select></label>
           <label>Retrieval mode<select name="mode"><option value="hybrid_rerank">Hybrid + reranker</option><option value="hybrid">Hybrid</option><option value="dense">Dense</option><option value="sparse">Sparse</option></select></label>
+          <label>Query expansion<select name="expansion"><option value="off">Original query</option><option value="translation">Translation</option></select></label>
           <button type="submit">Ask</button>
         </div>
       </form>

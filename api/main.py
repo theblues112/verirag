@@ -49,7 +49,7 @@ async def lifespan(app):
     yield
 
 
-app = FastAPI(title="VeriRAG", version="2.0.0", lifespan=lifespan)
+app = FastAPI(title="VeriRAG", version="2.1.0", lifespan=lifespan)
 app.add_middleware(UploadLimit)
 FRONTEND = ROOT / "frontend"
 
@@ -97,9 +97,12 @@ async def health():
     active = service()
     return {"collections": await compute(active.store.collections), "readiness":
             {"embedding": active.models.encoder is not None, "reranker": active.models.reranker is not None,
-             "nli": active.nli is not None, "generation": active.provider is not None, "sparse": True},
+             "nli": active.nli is not None, "generation": active.provider is not None and
+             (active.provider_mode != "openai" or active.nli is not None), "sparse": True},
             "errors": active.models.errors | ({"nli": active.nli_error} if active.nli_error else {}),
-            "generation_provider": getattr(active.provider, "name", None)}
+            "generation_provider": getattr(active.provider, "name", None),
+            "provider_mode": active.provider_mode, "provider_error": active.provider_error,
+            "configured_model": getattr(active.provider, "model", None)}
 
 
 @app.post("/collections", status_code=201)
