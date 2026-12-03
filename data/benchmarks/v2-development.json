@@ -1,0 +1,185 @@
+{
+  "description": "Twenty separate authored development information needs. The passage and query each use the indicated language. Intended for development checks, independent of held-out labels.",
+  "cases": [
+    {
+      "domain": "development-01",
+      "language": "en",
+      "text": "The rain gauge collected 7 mm overnight.",
+      "answer": "7 mm",
+      "queries": {
+        "en": "How much rain was collected overnight?"
+      }
+    },
+    {
+      "domain": "development-02",
+      "language": "en",
+      "text": "The public pool opens at 07:30.",
+      "answer": "07:30",
+      "queries": {
+        "en": "When does the public pool open?"
+      }
+    },
+    {
+      "domain": "development-03",
+      "language": "en",
+      "text": "Eligible scooters require a 12-month inspection interval.",
+      "answer": "12 months",
+      "queries": {
+        "en": "How often are scooters inspected?"
+      }
+    },
+    {
+      "domain": "development-04",
+      "language": "en",
+      "text": "The podcast episode lasts 42 minutes.",
+      "answer": "42 minutes",
+      "queries": {
+        "en": "How long is the podcast episode?"
+      }
+    },
+    {
+      "domain": "development-05",
+      "language": "en",
+      "text": "Emergency lighting runs for 90 minutes after an outage.",
+      "answer": "90 minutes",
+      "queries": {
+        "en": "How long does emergency lighting last?"
+      }
+    },
+    {
+      "domain": "development-06",
+      "language": "en",
+      "text": "The allotment fee is 25 dollars per season.",
+      "answer": "25 dollars",
+      "queries": {
+        "en": "What is the seasonal allotment fee?"
+      }
+    },
+    {
+      "domain": "development-07",
+      "language": "en",
+      "text": "The bird count recorded 21 herons at the wetland.",
+      "answer": "21",
+      "queries": {
+        "en": "How many herons were counted?"
+      }
+    },
+    {
+      "domain": "development-08",
+      "language": "vi",
+      "text": "Hồ sinh thái mở cửa từ tám giờ sáng.",
+      "answer": "tám giờ sáng",
+      "queries": {
+        "vi": "Hồ sinh thái mở cửa lúc nào?"
+      }
+    },
+    {
+      "domain": "development-09",
+      "language": "vi",
+      "text": "Nhà sách bố trí khu truyện tranh ở tầng hai.",
+      "answer": "tầng hai",
+      "queries": {
+        "vi": "Khu truyện tranh nằm ở tầng nào của nhà sách?"
+      }
+    },
+    {
+      "domain": "development-10",
+      "language": "vi",
+      "text": "Giếng làng được xây bằng đá ong.",
+      "answer": "đá ong",
+      "queries": {
+        "vi": "Giếng làng được xây bằng vật liệu gì?"
+      }
+    },
+    {
+      "domain": "development-11",
+      "language": "vi",
+      "text": "Cửa hàng bánh nhận đơn đến bốn giờ chiều.",
+      "answer": "bốn giờ chiều",
+      "queries": {
+        "vi": "Cửa hàng bánh nhận đơn đến mấy giờ?"
+      }
+    },
+    {
+      "domain": "development-12",
+      "language": "vi",
+      "text": "Rạp chiếu chiếu phim tài liệu vào chiều thứ Tư.",
+      "answer": "chiều thứ Tư",
+      "queries": {
+        "vi": "Rạp chiếu phim tài liệu vào buổi nào?"
+      }
+    },
+    {
+      "domain": "development-13",
+      "language": "vi",
+      "text": "Mẻ cá đầu tiên được đưa lên bờ lúc năm giờ sáng.",
+      "answer": "năm giờ sáng",
+      "queries": {
+        "vi": "Mẻ cá đầu tiên lên bờ lúc mấy giờ?"
+      }
+    },
+    {
+      "domain": "development-14",
+      "language": "vi",
+      "text": "Khu vực trại có mức giới hạn tiếng ồn là 45 đề-xi-ben.",
+      "answer": "45 đề-xi-ben",
+      "queries": {
+        "vi": "Giới hạn tiếng ồn ở trại là bao nhiêu?"
+      }
+    },
+    {
+      "domain": "development-15",
+      "language": "mixed",
+      "text": "Backup power cho đài phát thanh kéo dài hai giờ.",
+      "answer": "hai giờ",
+      "queries": {
+        "mixed": "Backup power của đài phát thanh đủ chạy bao lâu?"
+      }
+    },
+    {
+      "domain": "development-16",
+      "language": "mixed",
+      "text": "Chương trình recycling nhận chai nhựa vào ngày thứ Sáu.",
+      "answer": "thứ Sáu",
+      "queries": {
+        "mixed": "Recycling program nhận chai nhựa vào ngày nào?"
+      }
+    },
+    {
+      "domain": "development-17",
+      "language": "mixed",
+      "text": "Phòng trưng bày có free admission vào ngày đầu tháng.",
+      "answer": "ngày đầu tháng",
+      "queries": {
+        "mixed": "Free admission của phòng trưng bày áp dụng hôm nào?"
+      }
+    },
+    {
+      "domain": "development-18",
+      "language": "mixed",
+      "text": "Đội nghiên cứu dùng solar power để cấp điện cho trạm đo.",
+      "answer": "solar power",
+      "queries": {
+        "mixed": "Nguồn power cho trạm đo của đội nghiên cứu là gì?"
+      }
+    },
+    {
+      "domain": "development-19",
+      "language": "mixed",
+      "text": "Time capsule ở sân trường sẽ được mở vào năm 2040.",
+      "answer": "2040",
+      "queries": {
+        "mixed": "Time capsule sẽ mở năm nào?"
+      }
+    },
+    {
+      "domain": "development-20",
+      "language": "mixed",
+      "text": "Đăng ký cho sunrise hike đóng lúc tám giờ tối.",
+      "answer": "tám giờ tối",
+      "queries": {
+        "mixed": "Đăng ký sunrise hike đóng mấy giờ?"
+      }
+    }
+  ]
+}

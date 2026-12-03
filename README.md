@@ -1,57 +1,54 @@
-# VeriRAG
+# VeriRAG V2
 
-VeriRAG is a Vietnamese–English research prototype for questions about VinUniversity's BSCS curriculum for cohort 2024–2028, academic year 2024–2025. It retrieves curriculum evidence and verifies individual claims before rendering an answer. Contact VinUniversity for official academic advice and clarification of conflicting records.
+VeriRAG searches user-selected document collections in English, Vietnamese and mixed-language queries. It verifies generated claims against versioned source passages before rendering an answer.
 
-## Setup
+## Run locally
 
-Use Python 3.11. The application uses the 37-page VinUniversity BSCS Curriculum Framework, program 7480101, Decision 477/2024/QĐ-VUNI. Obtain an authorized local copy and place it at `data/raw/curriculum.pdf`. The PDF, extracted corpus, model indexes, and raw experiment outputs are excluded from Git. The source document is available from [VinUniversity](https://policy.vinuni.edu.vn/wp-content/uploads/2025/04/20240905_CurriculumFrameowork_BSCS_Cohort-5_AY24-25_vF.pdf).
+Use Python 3.11 and start from the repository root.
 
 ```powershell
 py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 Copy-Item .env.example .env
-$env:HF_HOME = Join-Path (Get-Location) '.cache/huggingface'
-python -m scripts.ingest --tokenizer BAAI/bge-m3
-python -m scripts.index
-python -m pytest -q
 python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open [the local app](http://127.0.0.1:8000) or [the API docs](http://127.0.0.1:8000/docs). Model weights download on first use. Once cached, set `HF_HUB_OFFLINE=1` for offline startup. Set `VERIRAG_LOAD_MODELS=0` to use sparse retrieval and deterministic verification without loading the models. Check `/health` for component readiness.
+Open [VeriRAG](http://127.0.0.1:8000) or [API documentation](http://127.0.0.1:8000/docs). In Knowledge Base, create a collection and upload a text-based PDF, DOCX, UTF-8 TXT or Markdown file. The file limit is 10 MiB. PDF pages with no extractable text are listed as warnings. Source navigation shows original text and format-specific locations. DOCX citations use block, paragraph or table row and cell numbers.
 
-On CPU, `VERIRAG_CPU_INT8=1` enables dynamic 8-bit linear layers for the multilingual embedding model and reranker. Set it before building the index and keep it consistent when serving or evaluating. Initial startup can take a few minutes while the models load. `VERIRAG_RERANK_DEPTH` controls how many fused candidates are rescored.
+The default mock provider is extractive and intended for tests and demos. Set `VERIRAG_PROVIDER=openai` and `OPENAI_API_KEY` for live generation. The provider receives the question and selected passages when you ask a question. Translation expansion sends the query to the provider and falls back to the original if translation fails. Store credentials in your local environment. This single-user application is intended for localhost. Public deployment requires per-user authorization and quotas.
 
-The default `mock` provider answers a narrow set of course credit and hour questions for offline testing. For general generation, set `VERIRAG_PROVIDER=openai`, set `OPENAI_API_KEY`, and choose `VERIRAG_LLM_MODEL` in your local environment. This sends the question and selected passages to the configured OpenAI model. Keep keys out of Git.
+BGE-M3, BGE-reranker-v2-m3 and mDeBERTa NLI are the default checkpoints. The example environment pins revisions. CPU startup may take a few minutes. Set `VERIRAG_CPU_INT8=1` to use dynamic 8-bit linear layers before building a collection, and use the same precision setting to read its dense index. Set `VERIRAG_LOAD_MODELS=0` for sparse retrieval and deterministic verification. Reindex after changing the embedding model or precision. Corpus data and SQLite files live under ignored `data/local/` by default. `VERIRAG_DATABASE` overrides the path.
 
-## Evidence and verification
+## Architecture and V1 migration
 
-Ingestion keeps raw page text and coordinates, builds course and credit rows, extracts scoped semester records, and preserves prerequisite wording and policy footnotes. Page 11 is a flowchart and is excluded from retrieval. The manifest records the PDF and output checksums. The structured corpus and fixed-window baseline are stored as JSONL. An optional tokenizer override is available for controlled experiments. Use the BGE tokenizer in the setup above to reproduce the token-based baseline.
+The audited baseline was commit `c10313d`. All 18 original tests passed before migration. V1 already provided BM25, multilingual FAISS, RRF, reranking, typed generation, independent NLI, evaluation, and PDF navigation. Scope, schemas, ingestion, aliases, source lookup and factual rules depended on the academic corpus. Lifecycle, generic loaders and a cross-domain language-pair benchmark were absent.
 
-Retrieval supports BM25, dense FAISS, reciprocal rank fusion, and fusion with multilingual reranking. Sparse retrieval uses a versioned Vietnamese alias dictionary. Dense retrieval and reranking use the original query. VeriCode's reusable sparse and fusion modules are included with their MIT license.
-
-Verification checks citation IDs against their supplied context, compares supported structured claims against source observations, then evaluates residual claims with multilingual NLI. Contradictions and scope-compatible source conflicts appear in the verification trace. Course identities and numeric values can differ between the table and descriptions. The verifier preserves those differences and abstains when evidence is inadequate. Model scores are threshold signals, not calibrated probabilities of factual correctness.
-
-| Route | What it returns |
+| V2 requirement | Migration and validation |
 | --- | --- |
-| `GET /health` | Corpus, index, model, provider, and PDF readiness |
-| `GET /documents` | Curriculum scope and source metadata |
-| `POST /search` | Ranked evidence and per-stage timings for one retrieval mode |
-| `POST /compare` | Rankings for all four modes |
-| `POST /ask` | Answer, claim decisions, citations, and timings |
-| `POST /verify` | Independent decision for a claim, with optional evidence IDs |
-| `GET /documents/{id}/pages/{page}` | PNG of the validated local source page |
-| `GET /evaluation/results` | Latest saved evaluation, including case results |
+| ING-01–03 | Add registry, structural blocks, source locators and a SQLite collection store. Publish document, mapping and FAISS changes in one transaction. Test all formats, deduplication, failed indexing, restart, deletion and reindex. |
+| RET-01–03 | Reuse BM25, FAISS, multilingual model loading and RRF. Preserve original questions, filter documents before scoring, and separate optional expansion from the original-query baseline. Measure by query and evidence language. |
+| VER-01–03 | Use a generic provider prompt, verify current citation membership, compare exact scoped quantities, and apply multilingual NLI to remaining assertions. Keep independent decisions, conflicts, abstention and one broader retrieval retry. |
+| API and UI | Scope search, verification and source routes by collection. Add Knowledge Base management and source navigation across formats. |
+| Evaluation and release | Keep curriculum corpus A under `examples/curriculum`, add frozen cross-domain development and held-out data, run the existing regressions and publish actual local reports. Tagging requires release review. |
+
+Retrieval uses original EN, VI or mixed queries for dense search and reranking. Optional dictionary expansion reads a trusted local JSON term-to-translation map from `VERIRAG_DICTIONARY`. Translation and dictionary variants use normalized weighted RRF in the sparse branch. Source language is advisory. Source identifiers include the document version, so reindexing makes earlier citations stale.
+
+The verifier compares explicit simple quantities with matching subject, scope and compatible units. Multi-premise inferences are handled conservatively. NLI is evidence-relative. V2 defaults to a threshold of 0.90 after a ten-case multilingual development check. Configure it with `VERIRAG_V2_NLI_THRESHOLD`. Scoped structured and sentence-level comparisons can surface additional sources in the selected document set. More general semantic conflict discovery, complex policy and table structure, and OCR are areas for further work.
+
+The VinUniversity curriculum remains the [V1 example and regression fixture](examples/curriculum/README.md). The V2 server starts with an empty database and has no academic corpus requirement.
 
 ## Evaluation
 
-The frozen benchmark contains 20 development and 30 held-out question groups, plus 74 claim–evidence cases. It includes English, Vietnamese, and mixed queries, conflicting records, wrong citations, wrong units, and unanswerable questions. The checked-in benchmark manifest records the source and label checksums.
-
 ```powershell
-python -m scripts.evaluate --split dev --output results/dev.json
-python -m scripts.evaluate --split test
+python -m pytest -q
+python -m scripts.calibrate_v2
+python -m scripts.evaluate_v2 --sparse-only --fixture data/benchmarks/v2-development.json --output results/v2-development.json
+python -m scripts.evaluate_v2 --fixture data/benchmarks/v2-heldout.json
 ```
 
-Use `--sparse-only` for an offline run without dense, reranker, or NLI models. To inspect fixed-window retrieval, run `python -m scripts.index --variant baseline` then add `--compare-chunking` to evaluation. That comparison reports page-level overlap for both corpus variants. Regular retrieval metrics use individual evidence chunks. The evaluation saves rankings, per-case outcomes, draft comparisons, and warmed median and P95 timings. To re-create the frozen labels deliberately, run `python -m scripts.freeze_benchmark` against the ingested source and review any resulting diff.
+The held-out set has 60 retrieval queries across nine language pairs and 20 information needs, plus separate unanswerable cases. Verification uses held-out source-linked claims with correct, wrong and absent citations. The development set has 20 different question groups. Fixture hashes are recorded in `data/benchmarks/v2-sha256.txt`. Reports record dataset and corpus hashes, rankings, model versions, language-pair and domain metrics, failure cases, and timed stages. Authored parallel queries provide offline weighted-expansion comparisons. The evaluation tab reads the measured local `results/v2.json` file.
 
-The source corpus is primarily English. These experiments cover English, Vietnamese, and mixed queries retrieving English evidence.
+Most data are synthetic. The held-out travel excerpt comes from Vietnamese Wikivoyage contributors, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Original Vietnamese source](https://vi.wikivoyage.org/wiki/Hu%E1%BA%BF).
+
+See the recorded run for the evaluated sample sizes. The benchmark measures cross-lingual retrieval and evidence-relative verification under controlled conditions. Broader real-world corpora and live provider evaluation are needed for release confidence.

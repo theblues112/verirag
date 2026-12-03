@@ -29,3 +29,4 @@ dialog img { display: block; width: 100%; }
 table { border-collapse: collapse; width: 100%; }
 th, td { padding: .55rem; text-align: left; border-bottom: 1px solid #c8d1c8; }
 [hidden] { display: none !important; }
+dialog pre { white-space: pre-wrap; overflow-wrap: anywhere; }

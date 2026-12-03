@@ -1,0 +1,52 @@
+[
+  {
+    "premise": "The cold room opens at six in the morning.",
+    "claim": "Kho lạnh mở cửa lúc sáu giờ sáng.",
+    "label": "SUPPORTED"
+  },
+  {
+    "premise": "Bưu kiện được giao trong vòng hai ngày.",
+    "claim": "The parcel arrives within two days.",
+    "label": "SUPPORTED"
+  },
+  {
+    "premise": "Access code cho phòng studio hết hạn vào lúc nửa đêm.",
+    "claim": "The studio access code expires at midnight.",
+    "label": "SUPPORTED"
+  },
+  {
+    "premise": "Cửa hàng đóng cửa vào ngày Chủ nhật.",
+    "claim": "The store is open on Sundays.",
+    "label": "CONTRADICTED"
+  },
+  {
+    "premise": "The batteries must not be stored outdoors.",
+    "claim": "Pin được phép cất ngoài trời.",
+    "label": "CONTRADICTED"
+  },
+  {
+    "premise": "Hệ thống lạnh đang ở chế độ standby.",
+    "claim": "The cooling system is turned off.",
+    "label": "INSUFFICIENT"
+  },
+  {
+    "premise": "Maintenance window kéo dài 90 phút.",
+    "claim": "Lịch bảo trì diễn ra vào thứ Hai.",
+    "label": "INSUFFICIENT"
+  },
+  {
+    "premise": "The rooms on the second floor have a television.",
+    "claim": "Các phòng có hướng nhìn ra biển.",
+    "label": "INSUFFICIENT"
+  },
+  {
+    "premise": "Staff must not use the east entrance.",
+    "claim": "Staff không được đi qua east entrance.",
+    "label": "SUPPORTED"
+  },
+  {
+    "premise": "Đường hầm dành cho xe đạp đang mở.",
+    "claim": "The cycling tunnel is closed.",
+    "label": "CONTRADICTED"
+  }
+]

@@ -4,10 +4,10 @@ from unittest.mock import Mock
 import pytest
 from fastapi.testclient import TestClient
 
-from api.main import app
-from src.query import analyze
+from examples.curriculum.api import app
+from examples.curriculum.query import analyze
 from src.retrieval.fusion import fuse
-from src.storage import PROCESSED, RAW
+from examples.curriculum.storage import PROCESSED, RAW
 
 
 @pytest.fixture
@@ -80,7 +80,7 @@ def test_verified_answer_and_abstention(client):
 
 
 def test_generation_verifies_text_and_context(client, monkeypatch):
-    from src.schemas import Claim, Draft, Fact
+    from examples.curriculum.schemas import Claim, Draft, Fact
 
     service = app.state.pipeline
     good = Fact(entity="COMP3020", attribute="total_credits", value=4, unit="credits")
@@ -117,8 +117,8 @@ def test_query_and_rrf():
 
 
 def test_provider_retries_invalid_json():
-    from src.generation import OpenAIProvider
-    from src.retrieval import Unavailable
+    from examples.curriculum.generation import OpenAIProvider
+    from examples.curriculum.retrieval import Unavailable
 
     def reply(content):
         return SimpleNamespace(model="configured-snapshot", choices=[

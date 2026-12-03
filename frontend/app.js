@@ -8,15 +8,39 @@ function node(tag, text, classes) {
   return element;
 }
 
+const collection = document.querySelector("#collection");
+
+function locatorLabel(locator) {
+  if (locator.kind === "pdf") return `Page ${locator.page}`;
+  if (locator.kind === "docx") return locator.row ? `Block ${locator.block}, row ${locator.row}` : `Paragraph ${locator.paragraph}`;
+  return `Lines ${locator.start}–${locator.end}`;
+}
+
 function citations(items) {
   const row = node("div", undefined, "citations");
+  const collectionId = collection.value;
   for (const item of items ?? []) {
-    const button = node("button", `p. ${item.page} · ${item.chunk_id}`, "citation");
+    const button = node("button", locatorLabel(item.locator), "citation");
     button.type = "button";
-    button.onclick = () => {
-      dialog.querySelector("h2").textContent = `Curriculum page ${item.page}`;
-      dialog.querySelector("img").src = `/documents/${encodeURIComponent(item.document_id)}/pages/${item.page}`;
+    button.onclick = async () => {
+      const params = new URLSearchParams({collection_id: collectionId, version: item.version, chunk_id: item.chunk_id});
+      const path = `/documents/${encodeURIComponent(item.document_id)}`;
+      const raw = dialog.querySelector("pre");
+      const image = dialog.querySelector("img");
+      image.hidden = true;
+      dialog.querySelector("h2").textContent = locatorLabel(item.locator);
+      raw.textContent = "Loading…";
       dialog.showModal();
+      try {
+        const data = await request(`${path}/source?${params}`);
+        raw.textContent = data.raw_text;
+        if (item.locator.kind === "pdf") {
+          image.src = `${path}/pages/${item.locator.page}?${params}`;
+          image.hidden = false;
+        }
+      } catch (error) {
+        raw.textContent = error.message;
+      }
     };
     row.append(button);
   }
@@ -24,9 +48,9 @@ function citations(items) {
 }
 
 async function request(path, payload) {
-  const response = await fetch(path, payload && {
-    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)
-  });
+  const response = await fetch(path, payload instanceof FormData ? {method: "POST", body: payload}
+    : typeof payload === "string" ? {method: payload}
+    : payload ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)} : undefined);
   const data = await response.json();
   if (!response.ok) throw Error(typeof data.detail === "string" ? data.detail : "Please check your input.");
   return data;
@@ -60,7 +84,9 @@ function renderCompare(data, output) {
     section.append(node("h2", mode.replaceAll("_", " ")));
     if (result.error) section.append(node("p", result.error));
     else {
-      section.append(node("p", `${result.timing_ms.total} ms`, "meta"));
+      section.append(node("p", `${result.timing_ms.total} ms`, "meta"), node("p", result.original_query));
+      if (result.variants?.length > 1) section.append(node("p", result.variants.join(" / "), "meta"));
+      if (result.warning) section.append(node("p", result.warning));
       for (const hit of result.results) {
         const card = node("article");
         const evidence = hit.evidence;
@@ -68,8 +94,7 @@ function renderCompare(data, output) {
           .map(([key, value]) => `${key} ${value.toFixed(3)}`).join(" · ");
         card.append(node("p", `#${hit.rank} · ${scores}`, "meta"),
           node("p", evidence.text.slice(0, 360)),
-          citations([...new Set(evidence.source_refs.map(ref => ref.page))]
-            .map(page => ({page, document_id: evidence.document_id, chunk_id: hit.chunk_id}))));
+          citations([{locator: evidence.source_locator, document_id: evidence.document_id, version: evidence.document_version, chunk_id: hit.chunk_id}]));
         section.append(card);
       }
     }
@@ -108,6 +133,7 @@ async function handle(path, payload, output, render, button) {
   output.replaceChildren(node("p", "Working…"));
   try {
     const data = await request(path, payload);
+    if (payload?.collection_id && payload.collection_id !== collection.value) return;
     output.replaceChildren();
     render(data, output);
   } catch (error) {
@@ -134,7 +160,7 @@ for (const [id, [path, render]] of Object.entries(endpoints)) {
   form.onsubmit = event => {
     event.preventDefault();
     const payload = Object.fromEntries(new FormData(form));
-    if (payload.language === "") delete payload.language;
+    payload.collection_id = collection.value;
     if ("evidence_ids" in payload) {
       const ids = payload.evidence_ids.split(",").map(id => id.trim()).filter(Boolean);
       if (ids.length) payload.evidence_ids = ids;
@@ -143,3 +169,81 @@ for (const [id, [path, render]] of Object.entries(endpoints)) {
     handle(path, payload, panel.querySelector(".output"), render, form.querySelector("button"));
   };
 }
+
+
+const knowledge = document.querySelector("#knowledge .output");
+const collectionError = error => knowledge.replaceChildren(node("p", error.message));
+
+async function listDocuments() {
+  const cid = collection.value;
+  if (!cid) {
+    knowledge.replaceChildren(node("p", "Create a collection to upload documents."));
+    return;
+  }
+  const params = new URLSearchParams({collection_id: cid});
+  const documents = await request(`/documents?${params}`);
+  if (cid !== collection.value) return;
+  knowledge.replaceChildren();
+  for (const doc of documents) {
+    const card = node("article");
+    const path = `/documents/${encodeURIComponent(doc.document_id)}`;
+    card.append(node("h3", doc.filename), node("p", `${doc.ingestion_status} · ${doc.language} · Version ${doc.version}`));
+    for (const warning of doc.warnings) card.append(node("p", warning));
+    for (const [label, suffix, method] of [["Reindex", "/reindex", "POST"], ["Delete", "", "DELETE"]]) {
+      const button = node("button", label);
+      button.onclick = async () => {
+        if (method === "DELETE" && !window.confirm(`Delete ${doc.filename}?`)) return;
+        button.disabled = true;
+        try {
+          await request(`${path}${suffix}?${params}`, method);
+          await listDocuments();
+        } catch (error) {
+          collectionError(error);
+        }
+      };
+      card.append(button);
+    }
+    knowledge.append(card);
+  }
+}
+
+async function reloadCollections(selected) {
+  const groups = await request("/collections");
+  collection.replaceChildren(...groups.map(item => new Option(item.name, item.collection_id)));
+  if (selected) collection.value = selected;
+  await listDocuments();
+}
+
+collection.onchange = () => {
+  for (const output of document.querySelectorAll("#ask .output, #retrieve .output, #verify .output")) output.replaceChildren();
+  listDocuments().catch(collectionError);
+};
+document.querySelector("#create").onsubmit = async event => {
+  event.preventDefault();
+  try {
+    const created = await request("/collections", Object.fromEntries(new FormData(event.target)));
+    await reloadCollections(created.collection_id);
+    event.target.reset();
+  } catch (error) {
+    collectionError(error);
+  }
+};
+document.querySelector("#upload").onsubmit = async event => {
+  event.preventDefault();
+  if (!collection.value) return collectionError(Error("Select a collection."));
+  const form = event.target;
+  const button = form.querySelector("button");
+  button.disabled = true;
+  const payload = new FormData(form);
+  payload.set("collection_id", collection.value);
+  try {
+    await request("/documents", payload);
+    form.reset();
+    await listDocuments();
+  } catch (error) {
+    collectionError(error);
+  } finally {
+    button.disabled = false;
+  }
+};
+reloadCollections().catch(collectionError);

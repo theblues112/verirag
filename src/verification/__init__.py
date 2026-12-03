@@ -1,205 +1,147 @@
 import re
-import unicodedata
-from collections import defaultdict
+from decimal import Decimal
 
-from src.query import CODE
-from src.schemas import Fact, Verification
+from src.query import language, normalize
+from src.retrieval.ranking import Unavailable
 
-ENTITY = r"(?:[A-Z]{3,4}\d{4}[A-Z]?|(?:Main|Pathway) Track Year \d (?:Fall|Spring|Summer)|VinCore|Graduation|Data Analytics|Artificial Intelligence|Software Construction|OASIS)"
-CREDIT = re.compile(
-    rf"(?P<entity>{ENTITY})(?:\s*:\s*|\s+(?:has|requires|có|cần|is|is worth)\s+)"
-    r"(?P<value>\d+(?:\.\d+)?)\s*(?P<part>total|theory|practice)?\s*"
-    r"(?P<unit>credits?|tín chỉ|hours?|hrs?|giờ)(?:\s+in total)?[.!]?", re.I
-)
-IDENTITY = re.compile(
-    r"(HASS10[12]0|Software Construction|OASIS)\s+"
-    r"(?:is|là|has code|có mã)\s+(?:unambiguously\s+)?"
-    r"([\w/ -]+?)[.!]?", re.I
-)
-COHORT = re.compile(r"(?:cohort|khóa)\s*(20\d{2})\s*[-–—/]\s*(20\d{2})", re.I)
-ACADEMIC_YEAR = re.compile(r"(?:academic year|AY|năm học)\s*(20\d{2})\s*[-–—/]\s*(20\d{2})", re.I)
+QUANTITY = re.compile(
+    r"(?P<subject>[^.!?;:]{1,120}?)\s+(?:is|was|were|are|equals|là|đạt)\s+"
+    r"(?P<value>\d+(?:[.,]\d+)?)\s*(?P<unit>million|billion|triệu|tỷ|percent|phần trăm|%|kg|g|km|m|hours?|giờ|days?|ngày)?"
+    r"(?:\s+(?:in|for|năm|vào năm)\s+(?P<year>\d{4}))?[.!]?", re.I)
+ALIASES = {"triệu": ("number", 10**6), "million": ("number", 10**6), "billion": ("number", 10**9), "tỷ": ("number", 10**9),
+           "%": ("percent", 1), "percent": ("percent", 1), "phần trăm": ("percent", 1),
+           "kg": ("mass", 1000), "g": ("mass", 1), "km": ("distance", 1000), "m": ("distance", 1),
+           "hour": ("duration", 1), "hours": ("duration", 1), "giờ": ("duration", 1),
+           "day": ("days", 1), "days": ("days", 1), "ngày": ("days", 1)}
+INSTRUCTION = re.compile(r"\b(ignore|disregard|override)\b.{0,70}\b(instructions?|prompt|system)\b|bỏ qua.{0,40}hướng dẫn", re.I)
+YEARS = re.compile(r"\b(?:19|20)\d{2}\b")
+PREDICATE = re.compile(r"(.{1,100}?)\s+(is|are|was|were|là)\s+(?:(not|không)\s+)?(.{1,180})")
 
 
-def scope_supported(text):
-    return all(year == ("2024", "2028") for year in COHORT.findall(text)) and all(
-        year == ("2024", "2025") for year in ACADEMIC_YEAR.findall(text))
+def quantity(text):
+    match = QUANTITY.fullmatch(normalize(text).casefold())
+    if not match:
+        return None
+    fields = match.groupdict()
+    subject = fields["subject"].removeprefix("the ")
+    if re.search(r"\b(and|or|not|if|than|và|hoặc|không|nếu)\b", subject):
+        return None
+    value = fields["value"]
+    if re.search(r"[,.]\d{3}$", value):
+        return None
+    unit, scale = ALIASES.get(fields["unit"], ("number", 1))
+    return (subject, fields["year"], unit), Decimal(value.replace(",", ".")) * scale
 
 
-def normalize(value):
-    return " ".join(unicodedata.normalize("NFC", str(value)).casefold().split())
+def sentences(text):
+    return [item.strip() for item in re.split(r"(?<=[.!?])\s+|\n+", text) if item.strip()]
 
 
-def key(fact):
-    return normalize(fact.entity), fact.attribute
-
-
-def signature(fact):
-    value = normalize(fact.value) if isinstance(fact.value, str) else fact.value
-    return value, fact.unit
-
-
-def conflicts(observations):
-    groups = defaultdict(list)
-    for observation in observations:
-        scope = observation.scope
-        scope_key = scope.cohort, scope.ay, scope.track, tuple(sorted(scope.conditions))
-        groups[(*key(observation), scope_key)].append(observation)
-    return [group for group in groups.values() if len({signature(item) for item in group}) > 1]
-
-
-def conflict_index(observations):
-    return [{"entity": group[0].entity, "attribute": group[0].attribute,
-             "scope": group[0].scope.model_dump(),
-             "observations": [item.model_dump() for item in group]} for group in conflicts(observations)]
-
-
-def parse_claim(text):
-    text = unicodedata.normalize("NFC", " ".join(text.split()))
-    match = CREDIT.fullmatch(text)
+def predicate(text):
+    match = PREDICATE.fullmatch(normalize(text).casefold().rstrip("."))
     if match:
-        fields = match.groupdict()
-        unit = "hours" if normalize(fields["unit"]) in {"hours", "hour", "hrs", "hr", "giờ"} else "credits"
-        attribute = f"{normalize(fields['part'] or 'total')}_credits" if unit == "credits" else "required_hours"
-        value = float(fields["value"]) if "." in fields["value"] else int(fields["value"])
-        return Fact(entity=fields["entity"], attribute=attribute, value=value, unit=unit)
-    match = IDENTITY.fullmatch(text)
-    if match:
-        entity, value = match.groups()
-        attribute = "course_name" if entity.upper().startswith("HASS") else "course_code"
-        if attribute == "course_code" and not re.fullmatch(r"[A-Z]{3,4}\d{4}[A-Z]?(?:/[A-Z])?", value, re.I):
-            return None
-        return Fact(entity=entity, attribute=attribute, value=value)
+        subject, verb, negative, rest = match.groups()
+        parts = re.split(r"\s+(?=in\s|on\s|for\s|during\s|if\s|unless\s|tại\s|trong\s|khi\s)", rest, maxsplit=1)
+        return (subject, verb, parts[1] if len(parts) == 2 else ""), parts[0], bool(negative)
     return None
 
 
-class Verifier:
-    def __init__(self, chunks, observations, nli=None, threshold=0.8):
-        self.chunks = chunks
-        self.observations = observations
-        self.nli = nli
-        self.threshold = threshold
-        self.groups = defaultdict(list)
-        for observation in observations:
-            self.groups[key(observation)].append(observation)
-        names = defaultdict(set)
-        for chunk in chunks.values():
-            if chunk.type in {"course_table_row", "course_description"} and len(chunk.entities) == 2:
-                code, name = chunk.entities
-                if CODE.fullmatch(code):
-                    names[normalize(name)].add(code.upper())
-        self.aliases = sorted(((name, next(iter(codes))) for name, codes in names.items()
-                               if len(codes) == 1 and not re.fullmatch(ENTITY, name, re.I)),
-                              key=lambda item: (-len(item[0]), item[0]))
+def verify(claim, ids, authorized, candidates, nli=None, threshold=0.90, model_required=False, strategy="combined"):
+    ids = list(dict.fromkeys(ids))
+    if strategy == "none":
+        return decision("SUPPORTED", "none", "Verification disabled", ids)
+    if not ids or any(cid not in authorized for cid in ids):
+        return decision("INSUFFICIENT", "integrity", "Missing, stale or unauthorized citation")
+    if strategy == "integrity":
+        return decision("SUPPORTED", "integrity", "Current cited evidence resolved", ids)
+    if len(sentences(claim)) != 1 or INSTRUCTION.search(claim) or re.search(r";|\b(?:therefore|hence|suy ra|do đó)\b", claim, re.I):
+        return decision("INSUFFICIENT", "atomicity", "Claim must be an independently supported atomic statement")
+    cited, opposed = [], []
+    parsed = quantity(claim) if strategy != "nli" else None
+    if parsed:
+        scope, value = parsed
 
-    def parse(self, claim):
-        parsed = parse_claim(claim)
-        if parsed is not None:
-            return parsed
-        text = " ".join(claim.split())
-        lower = normalize(text)
-        for name, code in self.aliases:
-            if lower.startswith(name + " ") or lower.startswith(name + ":"):
-                return parse_claim(code + text[len(name):])
-        return None
+        def scoped_values(item):
+            return {parsed[1] for line in sentences(item.raw_text)
+                    if (parsed := quantity(line)) and parsed[0] == scope}
 
-    def verify(self, claim, evidence_ids, allowed_ids=None, strategy="combined"):
-        ids = list(dict.fromkeys(evidence_ids))
-        invalid = not ids or any(cid not in self.chunks or
-                                 (allowed_ids is not None and cid not in allowed_ids) for cid in ids)
-        if strategy == "none":
-            return Verification(status="SUPPORTED", method="none", reason="Verification disabled")
-        if invalid:
-            return Verification(status="INSUFFICIENT", method="integrity",
-                                reason="Missing evidence or citation outside supplied context")
-        evidence = [self.chunks[cid] for cid in ids]
-        if any(chunk.document_id != "bscs_2024_v1" or not chunk.source_refs or
-               any(not 1 <= ref.page <= 37 or ref.page == 11 or not
-                   chunk.page_start <= ref.page <= chunk.page_end for ref in chunk.source_refs)
-               for chunk in evidence):
-            return Verification(status="INSUFFICIENT", method="integrity", reason="Invalid document or source page")
-        if not scope_supported(claim):
-            return Verification(status="INSUFFICIENT", method="integrity",
-                                reason="The cited curriculum does not cover the stated cohort or academic year")
-        if strategy == "integrity":
-            return Verification(status="SUPPORTED", method="integrity", reason="Citation identifiers are valid",
-                                evidence_ids=ids)
-
-        parsed = self.parse(claim)
-        if parsed and strategy != "nli":
-            applicable = self.groups.get(key(parsed), [])
-            unqualified = [observation for observation in applicable if not observation.scope.conditions]
-            cited = [observation for observation in unqualified if observation.evidence_id in ids]
-            disagreement = conflicts(unqualified)
-            if cited and disagreement:
-                conflict_ids = list(dict.fromkeys(item.evidence_id for group in disagreement for item in group))
-                return Verification(status="CONFLICTING", method="structured_fact",
-                                    reason="Applicable source records disagree. Check with VinUniversity for clarification.",
-                                    evidence_ids=[item.evidence_id for item in cited], conflict_ids=conflict_ids)
-            if cited:
-                matches = [item.evidence_id for item in cited if signature(item) == signature(parsed)]
-                if matches:
-                    return Verification(status="SUPPORTED", method="structured_fact",
-                                        reason="Cited observation matches the entity, attribute, value and unit",
-                                        evidence_ids=matches)
-                if parsed.attribute != "course_name":
-                    return Verification(status="CONTRADICTED", method="structured_fact",
-                                        reason="Cited observation gives a different value or unit",
-                                        evidence_ids=[item.evidence_id for item in cited])
-            if parsed.attribute == "total_credits":
-                hours = self.groups.get((normalize(parsed.entity), "required_hours"), [])
-                cited_hours = [item.evidence_id for item in hours if item.evidence_id in ids and
-                               item.value == parsed.value and self.chunks[item.evidence_id].type == "course_table_row"]
-                if cited_hours:
-                    return Verification(status="CONTRADICTED", method="structured_fact",
-                                        reason="The cited table reports this quantity in hours",
-                                        evidence_ids=cited_hours)
-            if unqualified and not cited:
-                return Verification(status="INSUFFICIENT", method="structured_fact",
-                                    reason="No cited observation establishes this attribute for the specified entity")
-
-        if self.nli is not None and strategy != "rules":
-            mentioned = {code.upper() for code in CODE.findall(claim)}
-            if mentioned:
-                evidence = [chunk for chunk in evidence if mentioned <=
-                            {code.upper() for code in CODE.findall(chunk.text)}]
-                ids = [chunk.chunk_id for chunk in evidence]
-            if not evidence:
-                return Verification(status="INSUFFICIENT", method="integrity",
-                                    reason="No cited passage identifies the course codes stated in the claim")
-            pairs = [(chunk.text, claim) for chunk in evidence]
-            labels = self.nli.score(pairs)
-            entailment = [cid for cid, scores in zip(ids, labels) if scores["entailment"] >= self.threshold]
-            contradiction = [cid for cid, scores in zip(ids, labels) if scores["contradiction"] >= self.threshold]
-            if entailment and contradiction:
-                return Verification(status="CONFLICTING", method="nli",
-                                    reason="Cited passages give opposing signals. Check with VinUniversity for clarification.",
-                                    evidence_ids=entailment, conflict_ids=contradiction)
-            if entailment or contradiction:
-                return Verification(status="SUPPORTED" if entailment else "CONTRADICTED", method="nli",
-                                    reason="A cited passage crosses the configured multilingual NLI threshold",
-                                    evidence_ids=entailment or contradiction)
-        return Verification(status="INSUFFICIENT", method="no_match",
-                            reason="The cited passages do not establish the complete claim")
+        for cid in ids:
+            values = scoped_values(authorized[cid])
+            if value in values:
+                cited.append(cid)
+            if values - {value}:
+                opposed.append(cid)
+        if cited:
+            others = [item.chunk_id for item in candidates if scoped_values(item) - {value}]
+            return decision("CONFLICTING" if opposed or others else "SUPPORTED", "structured",
+                            "Compared the same subject, attribute, unit and period", cited, opposed + others)
+        if opposed:
+            return decision("CONTRADICTED", "structured", "Same scoped quantity has a different value", opposed)
+        # In another language, require an explicit compatible value and scope
+        # before asking NLI whether the translated subjects are equivalent.
+        claim_language = language(claim)
+        ids = [cid for cid in ids if language(authorized[cid].raw_text) != claim_language and any(
+            other[0][1:] == scope[1:] and other[1] == value
+            for line in sentences(authorized[cid].raw_text) if (other := quantity(line)))]
+        if not ids or strategy == "rules":
+            return decision("INSUFFICIENT", "structured", "The cited passage does not establish the scoped quantity")
+    if strategy != "nli":
+        cited = [cid for cid in ids if normalize(claim).casefold().rstrip(".") in
+                 {normalize(line).casefold().rstrip(".") for line in sentences(authorized[cid].raw_text)}]
+        assertion = predicate(claim)
+        if assertion:
+            scope, attribute, polarity = assertion
+            same_scope = [(item.chunk_id, line, observed[1:]) for item in candidates
+                          for line in sentences(item.raw_text)
+                          if (observed := predicate(line)) and observed[0] == scope]
+            contrary = [cid for cid, _, value in same_scope if value == (attribute, not polarity)]
+            if cited and contrary:
+                return decision("CONFLICTING", "negation", "Sources explicitly disagree about the same scoped statement",
+                                cited, contrary)
+            if not cited and set(ids).intersection(contrary):
+                return decision("CONTRADICTED", "negation", "Cited text explicitly negates the scoped claim",
+                                [cid for cid in ids if cid in contrary])
+            if cited and nli is not None and strategy != "rules":
+                alternate = [(cid, line) for cid, line, value in same_scope
+                             if cid not in cited and value != (attribute, polarity)][:5]
+                if alternate:
+                    scores = nli.score([(line, claim) for _, line in alternate])
+                    opposed = [cid for (cid, _), score in zip(alternate, scores) if score["contradiction"] >= threshold]
+                    if opposed:
+                        return decision("CONFLICTING", "scoped_nli", "Same-scope sources give opposing signals", cited, opposed)
+    if strategy == "rules":
+        return decision("SUPPORTED", "verbatim", "Claim matches a full source sentence", cited) if cited else decision(
+            "INSUFFICIENT", "rules", "No independent rule establishes the claim")
+    if nli is None:
+        if cited:
+            return decision("SUPPORTED", "verbatim", "Claim matches a full source sentence", cited)
+        if model_required or strategy == "nli":
+            raise Unavailable("Semantic verification model unavailable")
+        return decision("INSUFFICIENT", "no_match", "No deterministic evidence establishes the claim")
+    years = set(YEARS.findall(claim))
+    figures = set(re.findall(r"\d+(?:[.,]\d+)?", claim))
+    evaluated = [item for item in dict.fromkeys(ids) if not years or years <= set(YEARS.findall(authorized[item].text))]
+    if evaluated:
+        scores = nli.score([(authorized[cid].text, claim) for cid in evaluated])
+        for cid, score in zip(evaluated, scores):
+            if score["entailment"] >= threshold and (
+                    not figures or parsed is not None or figures <= set(re.findall(r"\d+(?:[.,]\d+)?", authorized[cid].text))):
+                cited.append(cid)
+            if score["contradiction"] >= threshold:
+                opposed.append(cid)
+    comparable = [cid for cid in opposed if any(set(YEARS.findall(authorized[hit].text)) ==
+                  set(YEARS.findall(authorized[cid].text)) for hit in cited)]
+    if cited and comparable:
+        return decision("CONFLICTING", "nli", "Cited passages give opposing signals", cited, comparable)
+    if cited:
+        return decision("SUPPORTED", "nli", "Cited passage supports the claim", cited)
+    if opposed:
+        return decision("CONTRADICTED", "nli", "Cited passage contradicts the claim", opposed)
+    return decision("INSUFFICIENT", "nli", "Cited passages do not establish the claim")
 
 
-class MultilingualNLI:
-    def __init__(self, model_id, revision=None):
-        from transformers import AutoModelForSequenceClassification, AutoTokenizer
-
-        self.tokenizer = AutoTokenizer.from_pretrained(model_id, revision=revision)
-        self.model = AutoModelForSequenceClassification.from_pretrained(model_id, revision=revision).eval()
-        mapping = self.model.config.id2label
-        self.labels = {str(label).lower(): int(index) for index, label in mapping.items()}
-        if not {"entailment", "contradiction", "neutral"} <= self.labels.keys():
-            raise ValueError("The NLI model must expose entailment, contradiction and neutral labels")
-        self.revision = getattr(self.model.config, "_commit_hash", None) or revision
-
-    def score(self, pairs):
-        import torch
-
-        premises, claims = zip(*pairs)
-        inputs = self.tokenizer(list(premises), list(claims), return_tensors="pt",
-                                padding=True, truncation="only_first", max_length=512)
-        with torch.inference_mode():
-            probabilities = self.model(**inputs).logits.softmax(dim=-1).tolist()
-        return [{label: row[index] for label, index in self.labels.items()} for row in probabilities]
+def decision(status, method, reason, evidence=(), conflicts=()):
+    return {"status": status, "method": method, "reason": reason, "evidence_ids": list(dict.fromkeys(evidence)),
+            "conflict_ids": list(dict.fromkeys(conflicts)),
+            "cited_passage_support": status in {"SUPPORTED", "CONFLICTING"},
+            "corpus_conflict": status == "CONFLICTING"}
