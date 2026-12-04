@@ -80,3 +80,9 @@ The held-out set has 60 retrieval queries across nine language pairs and 20 info
 Most data are synthetic. The held-out travel excerpt comes from Vietnamese Wikivoyage contributors, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Original Vietnamese source](https://vi.wikivoyage.org/wiki/Hu%E1%BA%BF).
 
 See the recorded run for the evaluated sample sizes. The benchmark measures cross-lingual retrieval and evidence-relative verification under controlled conditions. Broader real-world corpora and live provider evaluation are needed for release confidence.
+
+### V2.4 experimental results
+
+The [V2.4 evaluation](docs/evaluation-v24.md) records the frozen multilingual retrieval benchmark, paired generation experiment, and offline verification ablations. Dense retrieval returned the gold document first for all 60 answerable cases. In the live audit, verification and bounded correction yielded 46 complete, correct answers, with no unsupported claims among the 46 answers. The shared unverified draft achieved 58 complete, correct answers and emitted one unsupported claim and one ambiguous claim.
+
+The full verifier classified all 103 offline diagnostic cases correctly. Disabling bilingual factual mapping introduced nine false rejections and one false support. Disabling constraint reasoning introduced 16 false rejections. All 132 regression tests passed. Live false abstention remains a release blocker.

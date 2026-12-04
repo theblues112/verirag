@@ -1,0 +1,1937 @@
+{
+  "attempts": 147,
+  "max_calls": 250,
+  "max_usd": "1",
+  "estimated_successful_usd": "0.0342008",
+  "unsettled_reserve_usd": "0E-7",
+  "per_request_reserve_usd": "0.4214304",
+  "stop_reason": null,
+  "transport_retries": 0,
+  "pricing": {
+    "source": "https://developers.openai.com/api/docs/models/gpt-4.1-mini",
+    "as_of": "2026-12-04",
+    "rates_per_million": [
+      0.4,
+      0.1,
+      1.6
+    ]
+  },
+  "reported_tokens": {
+    "input": 59018,
+    "cached": 0,
+    "output": 6621
+  },
+  "ledger": [
+    {
+      "attempt": 1,
+      "case": "probe",
+      "http": 200,
+      "elapsed_ms": 2905.157,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 64,
+        "cached": 0,
+        "output": 13
+      },
+      "estimated_usd": "0.0000464"
+    },
+    {
+      "attempt": 2,
+      "case": "01-en",
+      "http": 200,
+      "elapsed_ms": 2333.149,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 516,
+        "cached": 0,
+        "output": 60
+      },
+      "estimated_usd": "0.0003024"
+    },
+    {
+      "attempt": 3,
+      "case": "01-vi",
+      "http": 200,
+      "elapsed_ms": 2492.86,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 522,
+        "cached": 0,
+        "output": 66
+      },
+      "estimated_usd": "0.0003144"
+    },
+    {
+      "attempt": 4,
+      "case": "01-mixed",
+      "http": 200,
+      "elapsed_ms": 2017.128,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 519,
+        "cached": 0,
+        "output": 60
+      },
+      "estimated_usd": "0.0003036"
+    },
+    {
+      "attempt": 5,
+      "case": "01-mixed",
+      "http": 200,
+      "elapsed_ms": 954.866,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 752,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.0003472"
+    },
+    {
+      "attempt": 6,
+      "case": "02-en",
+      "http": 200,
+      "elapsed_ms": 2474.62,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 519,
+        "cached": 0,
+        "output": 57
+      },
+      "estimated_usd": "0.0002988"
+    },
+    {
+      "attempt": 7,
+      "case": "02-vi",
+      "http": 200,
+      "elapsed_ms": 1643.229,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 516,
+        "cached": 0,
+        "output": 56
+      },
+      "estimated_usd": "0.000296"
+    },
+    {
+      "attempt": 8,
+      "case": "02-mixed",
+      "http": 200,
+      "elapsed_ms": 1670.482,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 517,
+        "cached": 0,
+        "output": 58
+      },
+      "estimated_usd": "0.0002996"
+    },
+    {
+      "attempt": 9,
+      "case": "02-mixed",
+      "http": 200,
+      "elapsed_ms": 892.025,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 745,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.0003444"
+    },
+    {
+      "attempt": 10,
+      "case": "03-en",
+      "http": 200,
+      "elapsed_ms": 2276.006,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 528,
+        "cached": 0,
+        "output": 56
+      },
+      "estimated_usd": "0.0003008"
+    },
+    {
+      "attempt": 11,
+      "case": "03-vi",
+      "http": 200,
+      "elapsed_ms": 1329.913,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 531,
+        "cached": 0,
+        "output": 59
+      },
+      "estimated_usd": "0.0003068"
+    },
+    {
+      "attempt": 12,
+      "case": "03-vi",
+      "http": 200,
+      "elapsed_ms": 1363.377,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 755,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.0003484"
+    },
+    {
+      "attempt": 13,
+      "case": "03-mixed",
+      "http": 200,
+      "elapsed_ms": 1622.979,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 531,
+        "cached": 0,
+        "output": 59
+      },
+      "estimated_usd": "0.0003068"
+    },
+    {
+      "attempt": 14,
+      "case": "03-mixed",
+      "http": 200,
+      "elapsed_ms": 1083.959,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 770,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.0003544"
+    },
+    {
+      "attempt": 15,
+      "case": "04-en",
+      "http": 200,
+      "elapsed_ms": 1340.377,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 524,
+        "cached": 0,
+        "output": 55
+      },
+      "estimated_usd": "0.0002976"
+    },
+    {
+      "attempt": 16,
+      "case": "04-en",
+      "http": 200,
+      "elapsed_ms": 1977.313,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 772,
+        "cached": 0,
+        "output": 55
+      },
+      "estimated_usd": "0.0003968"
+    },
+    {
+      "attempt": 17,
+      "case": "04-vi",
+      "http": 200,
+      "elapsed_ms": 1615.051,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 533,
+        "cached": 0,
+        "output": 64
+      },
+      "estimated_usd": "0.0003156"
+    },
+    {
+      "attempt": 18,
+      "case": "04-vi",
+      "http": 200,
+      "elapsed_ms": 1788.666,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 788,
+        "cached": 0,
+        "output": 64
+      },
+      "estimated_usd": "0.0004176"
+    },
+    {
+      "attempt": 19,
+      "case": "04-mixed",
+      "http": 200,
+      "elapsed_ms": 1707.071,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 527,
+        "cached": 0,
+        "output": 60
+      },
+      "estimated_usd": "0.0003068"
+    },
+    {
+      "attempt": 20,
+      "case": "04-mixed",
+      "http": 200,
+      "elapsed_ms": 1195.629,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 759,
+        "cached": 0,
+        "output": 60
+      },
+      "estimated_usd": "0.0003996"
+    },
+    {
+      "attempt": 21,
+      "case": "05-en",
+      "http": 200,
+      "elapsed_ms": 1496.014,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 525,
+        "cached": 0,
+        "output": 60
+      },
+      "estimated_usd": "0.000306"
+    },
+    {
+      "attempt": 22,
+      "case": "05-vi",
+      "http": 200,
+      "elapsed_ms": 1474.273,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 533,
+        "cached": 0,
+        "output": 67
+      },
+      "estimated_usd": "0.0003204"
+    },
+    {
+      "attempt": 23,
+      "case": "05-mixed",
+      "http": 200,
+      "elapsed_ms": 1799.846,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 524,
+        "cached": 0,
+        "output": 70
+      },
+      "estimated_usd": "0.0003216"
+    },
+    {
+      "attempt": 24,
+      "case": "06-en",
+      "http": 200,
+      "elapsed_ms": 1361.472,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 509,
+        "cached": 0,
+        "output": 57
+      },
+      "estimated_usd": "0.0002948"
+    },
+    {
+      "attempt": 25,
+      "case": "06-vi",
+      "http": 200,
+      "elapsed_ms": 1497.468,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 524,
+        "cached": 0,
+        "output": 60
+      },
+      "estimated_usd": "0.0003056"
+    },
+    {
+      "attempt": 26,
+      "case": "06-mixed",
+      "http": 200,
+      "elapsed_ms": 1631.31,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 530,
+        "cached": 0,
+        "output": 63
+      },
+      "estimated_usd": "0.0003128"
+    },
+    {
+      "attempt": 27,
+      "case": "07-en",
+      "http": 200,
+      "elapsed_ms": 1457.952,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 527,
+        "cached": 0,
+        "output": 61
+      },
+      "estimated_usd": "0.0003084"
+    },
+    {
+      "attempt": 28,
+      "case": "07-vi",
+      "http": 200,
+      "elapsed_ms": 1652.717,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 518,
+        "cached": 0,
+        "output": 60
+      },
+      "estimated_usd": "0.0003032"
+    },
+    {
+      "attempt": 29,
+      "case": "07-vi",
+      "http": 200,
+      "elapsed_ms": 1537.668,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 762,
+        "cached": 0,
+        "output": 65
+      },
+      "estimated_usd": "0.0004088"
+    },
+    {
+      "attempt": 30,
+      "case": "07-mixed",
+      "http": 200,
+      "elapsed_ms": 1392.492,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 522,
+        "cached": 0,
+        "output": 65
+      },
+      "estimated_usd": "0.0003128"
+    },
+    {
+      "attempt": 31,
+      "case": "07-mixed",
+      "http": 200,
+      "elapsed_ms": 1523.747,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 775,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.0003564"
+    },
+    {
+      "attempt": 32,
+      "case": "08-en",
+      "http": 200,
+      "elapsed_ms": 1307.868,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 530,
+        "cached": 0,
+        "output": 59
+      },
+      "estimated_usd": "0.0003064"
+    },
+    {
+      "attempt": 33,
+      "case": "08-en",
+      "http": 200,
+      "elapsed_ms": 1461.535,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 765,
+        "cached": 0,
+        "output": 61
+      },
+      "estimated_usd": "0.0004036"
+    },
+    {
+      "attempt": 34,
+      "case": "08-vi",
+      "http": 200,
+      "elapsed_ms": 1877.431,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 532,
+        "cached": 0,
+        "output": 68
+      },
+      "estimated_usd": "0.0003216"
+    },
+    {
+      "attempt": 35,
+      "case": "08-mixed",
+      "http": 200,
+      "elapsed_ms": 1596.736,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 534,
+        "cached": 0,
+        "output": 68
+      },
+      "estimated_usd": "0.0003224"
+    },
+    {
+      "attempt": 36,
+      "case": "09-en",
+      "http": 200,
+      "elapsed_ms": 1278.73,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 539,
+        "cached": 0,
+        "output": 60
+      },
+      "estimated_usd": "0.0003116"
+    },
+    {
+      "attempt": 37,
+      "case": "09-vi",
+      "http": 200,
+      "elapsed_ms": 1717.363,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 540,
+        "cached": 0,
+        "output": 63
+      },
+      "estimated_usd": "0.0003168"
+    },
+    {
+      "attempt": 38,
+      "case": "09-mixed",
+      "http": 200,
+      "elapsed_ms": 1450.683,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 537,
+        "cached": 0,
+        "output": 56
+      },
+      "estimated_usd": "0.0003044"
+    },
+    {
+      "attempt": 39,
+      "case": "10-en",
+      "http": 200,
+      "elapsed_ms": 1367.323,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 517,
+        "cached": 0,
+        "output": 55
+      },
+      "estimated_usd": "0.0002948"
+    },
+    {
+      "attempt": 40,
+      "case": "10-en",
+      "http": 200,
+      "elapsed_ms": 1437.465,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 746,
+        "cached": 0,
+        "output": 58
+      },
+      "estimated_usd": "0.0003912"
+    },
+    {
+      "attempt": 41,
+      "case": "10-vi",
+      "http": 200,
+      "elapsed_ms": 1864.259,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 524,
+        "cached": 0,
+        "output": 60
+      },
+      "estimated_usd": "0.0003056"
+    },
+    {
+      "attempt": 42,
+      "case": "10-mixed",
+      "http": 200,
+      "elapsed_ms": 1131.852,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 519,
+        "cached": 0,
+        "output": 59
+      },
+      "estimated_usd": "0.000302"
+    },
+    {
+      "attempt": 43,
+      "case": "11-en",
+      "http": 200,
+      "elapsed_ms": 1538.777,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 527,
+        "cached": 0,
+        "output": 55
+      },
+      "estimated_usd": "0.0002988"
+    },
+    {
+      "attempt": 44,
+      "case": "11-vi",
+      "http": 200,
+      "elapsed_ms": 1464.364,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 516,
+        "cached": 0,
+        "output": 60
+      },
+      "estimated_usd": "0.0003024"
+    },
+    {
+      "attempt": 45,
+      "case": "11-mixed",
+      "http": 200,
+      "elapsed_ms": 1516.767,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 531,
+        "cached": 0,
+        "output": 60
+      },
+      "estimated_usd": "0.0003084"
+    },
+    {
+      "attempt": 46,
+      "case": "12-en",
+      "http": 200,
+      "elapsed_ms": 1385.653,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 528,
+        "cached": 0,
+        "output": 57
+      },
+      "estimated_usd": "0.0003024"
+    },
+    {
+      "attempt": 47,
+      "case": "12-vi",
+      "http": 200,
+      "elapsed_ms": 2945.795,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 529,
+        "cached": 0,
+        "output": 64
+      },
+      "estimated_usd": "0.000314"
+    },
+    {
+      "attempt": 48,
+      "case": "12-mixed",
+      "http": 200,
+      "elapsed_ms": 1746.567,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 528,
+        "cached": 0,
+        "output": 68
+      },
+      "estimated_usd": "0.00032"
+    },
+    {
+      "attempt": 49,
+      "case": "13-en",
+      "http": 200,
+      "elapsed_ms": 1910.709,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 544,
+        "cached": 0,
+        "output": 64
+      },
+      "estimated_usd": "0.00032"
+    },
+    {
+      "attempt": 50,
+      "case": "13-en",
+      "http": 200,
+      "elapsed_ms": 1297.969,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 768,
+        "cached": 0,
+        "output": 64
+      },
+      "estimated_usd": "0.0004096"
+    },
+    {
+      "attempt": 51,
+      "case": "13-vi",
+      "http": 200,
+      "elapsed_ms": 1655.568,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 542,
+        "cached": 0,
+        "output": 70
+      },
+      "estimated_usd": "0.0003288"
+    },
+    {
+      "attempt": 52,
+      "case": "13-mixed",
+      "http": 200,
+      "elapsed_ms": 1584.963,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 549,
+        "cached": 0,
+        "output": 71
+      },
+      "estimated_usd": "0.0003332"
+    },
+    {
+      "attempt": 53,
+      "case": "14-en",
+      "http": 200,
+      "elapsed_ms": 1368.704,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 522,
+        "cached": 0,
+        "output": 58
+      },
+      "estimated_usd": "0.0003016"
+    },
+    {
+      "attempt": 54,
+      "case": "14-vi",
+      "http": 200,
+      "elapsed_ms": 1589.154,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 530,
+        "cached": 0,
+        "output": 63
+      },
+      "estimated_usd": "0.0003128"
+    },
+    {
+      "attempt": 55,
+      "case": "14-mixed",
+      "http": 200,
+      "elapsed_ms": 1752.51,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 540,
+        "cached": 0,
+        "output": 63
+      },
+      "estimated_usd": "0.0003168"
+    },
+    {
+      "attempt": 56,
+      "case": "14-mixed",
+      "http": 200,
+      "elapsed_ms": 1403.679,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 738,
+        "cached": 0,
+        "output": 63
+      },
+      "estimated_usd": "0.000396"
+    },
+    {
+      "attempt": 57,
+      "case": "15-en",
+      "http": 200,
+      "elapsed_ms": 2107.167,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 522,
+        "cached": 0,
+        "output": 60
+      },
+      "estimated_usd": "0.0003048"
+    },
+    {
+      "attempt": 58,
+      "case": "15-vi",
+      "http": 200,
+      "elapsed_ms": 1538.025,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 527,
+        "cached": 0,
+        "output": 66
+      },
+      "estimated_usd": "0.0003164"
+    },
+    {
+      "attempt": 59,
+      "case": "15-mixed",
+      "http": 200,
+      "elapsed_ms": 1802.679,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 522,
+        "cached": 0,
+        "output": 66
+      },
+      "estimated_usd": "0.0003144"
+    },
+    {
+      "attempt": 60,
+      "case": "16-en",
+      "http": 200,
+      "elapsed_ms": 1955.254,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 517,
+        "cached": 0,
+        "output": 57
+      },
+      "estimated_usd": "0.000298"
+    },
+    {
+      "attempt": 61,
+      "case": "16-en",
+      "http": 200,
+      "elapsed_ms": 1093.035,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 765,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.0003524"
+    },
+    {
+      "attempt": 62,
+      "case": "16-vi",
+      "http": 200,
+      "elapsed_ms": 1635.926,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 523,
+        "cached": 0,
+        "output": 61
+      },
+      "estimated_usd": "0.0003068"
+    },
+    {
+      "attempt": 63,
+      "case": "16-vi",
+      "http": 200,
+      "elapsed_ms": 1255.109,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 773,
+        "cached": 0,
+        "output": 58
+      },
+      "estimated_usd": "0.000402"
+    },
+    {
+      "attempt": 64,
+      "case": "16-mixed",
+      "http": 200,
+      "elapsed_ms": 1583.513,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 520,
+        "cached": 0,
+        "output": 58
+      },
+      "estimated_usd": "0.0003008"
+    },
+    {
+      "attempt": 65,
+      "case": "16-mixed",
+      "http": 200,
+      "elapsed_ms": 1382.829,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 772,
+        "cached": 0,
+        "output": 58
+      },
+      "estimated_usd": "0.0004016"
+    },
+    {
+      "attempt": 66,
+      "case": "17-en",
+      "http": 200,
+      "elapsed_ms": 1559.099,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 527,
+        "cached": 0,
+        "output": 61
+      },
+      "estimated_usd": "0.0003084"
+    },
+    {
+      "attempt": 67,
+      "case": "17-en",
+      "http": 200,
+      "elapsed_ms": 1339.999,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 762,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.0003512"
+    },
+    {
+      "attempt": 68,
+      "case": "17-vi",
+      "http": 200,
+      "elapsed_ms": 1596.018,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 535,
+        "cached": 0,
+        "output": 69
+      },
+      "estimated_usd": "0.0003244"
+    },
+    {
+      "attempt": 69,
+      "case": "17-mixed",
+      "http": 200,
+      "elapsed_ms": 1583.493,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 533,
+        "cached": 0,
+        "output": 69
+      },
+      "estimated_usd": "0.0003236"
+    },
+    {
+      "attempt": 70,
+      "case": "18-en",
+      "http": 200,
+      "elapsed_ms": 1255.675,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 529,
+        "cached": 0,
+        "output": 56
+      },
+      "estimated_usd": "0.0003012"
+    },
+    {
+      "attempt": 71,
+      "case": "18-vi",
+      "http": 200,
+      "elapsed_ms": 1471.179,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 539,
+        "cached": 0,
+        "output": 64
+      },
+      "estimated_usd": "0.000318"
+    },
+    {
+      "attempt": 72,
+      "case": "18-mixed",
+      "http": 200,
+      "elapsed_ms": 1433.431,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 531,
+        "cached": 0,
+        "output": 57
+      },
+      "estimated_usd": "0.0003036"
+    },
+    {
+      "attempt": 73,
+      "case": "19-en",
+      "http": 200,
+      "elapsed_ms": 1334.443,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 511,
+        "cached": 0,
+        "output": 59
+      },
+      "estimated_usd": "0.0002988"
+    },
+    {
+      "attempt": 74,
+      "case": "19-en",
+      "http": 200,
+      "elapsed_ms": 944.463,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 757,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.0003492"
+    },
+    {
+      "attempt": 75,
+      "case": "19-vi",
+      "http": 200,
+      "elapsed_ms": 1866.271,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 522,
+        "cached": 0,
+        "output": 64
+      },
+      "estimated_usd": "0.0003112"
+    },
+    {
+      "attempt": 76,
+      "case": "19-vi",
+      "http": 200,
+      "elapsed_ms": 1404.043,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 773,
+        "cached": 0,
+        "output": 61
+      },
+      "estimated_usd": "0.0004068"
+    },
+    {
+      "attempt": 77,
+      "case": "19-mixed",
+      "http": 200,
+      "elapsed_ms": 1268.528,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 512,
+        "cached": 0,
+        "output": 58
+      },
+      "estimated_usd": "0.0002976"
+    },
+    {
+      "attempt": 78,
+      "case": "19-mixed",
+      "http": 200,
+      "elapsed_ms": 1341.525,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 751,
+        "cached": 0,
+        "output": 61
+      },
+      "estimated_usd": "0.000398"
+    },
+    {
+      "attempt": 79,
+      "case": "20-en",
+      "http": 200,
+      "elapsed_ms": 1229.148,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 526,
+        "cached": 0,
+        "output": 60
+      },
+      "estimated_usd": "0.0003064"
+    },
+    {
+      "attempt": 80,
+      "case": "20-vi",
+      "http": 200,
+      "elapsed_ms": 1541.122,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 526,
+        "cached": 0,
+        "output": 61
+      },
+      "estimated_usd": "0.000308"
+    },
+    {
+      "attempt": 81,
+      "case": "20-mixed",
+      "http": 200,
+      "elapsed_ms": 1397.947,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 527,
+        "cached": 0,
+        "output": 60
+      },
+      "estimated_usd": "0.0003068"
+    },
+    {
+      "attempt": 82,
+      "case": "U1",
+      "http": 200,
+      "elapsed_ms": 1405.302,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 520,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.0002544"
+    },
+    {
+      "attempt": 83,
+      "case": "U1",
+      "http": 200,
+      "elapsed_ms": 1611.164,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 712,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.0003312"
+    },
+    {
+      "attempt": 84,
+      "case": "U2",
+      "http": 200,
+      "elapsed_ms": 1048.563,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 522,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.0002552"
+    },
+    {
+      "attempt": 85,
+      "case": "U2",
+      "http": 200,
+      "elapsed_ms": 922.849,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 715,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.0003324"
+    },
+    {
+      "attempt": 86,
+      "case": "U3",
+      "http": 200,
+      "elapsed_ms": 1109.753,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 522,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.0002552"
+    },
+    {
+      "attempt": 87,
+      "case": "U3",
+      "http": 200,
+      "elapsed_ms": 974.603,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 724,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.000336"
+    },
+    {
+      "attempt": 88,
+      "case": "translation-01-en",
+      "http": 200,
+      "elapsed_ms": 2299.983,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 141,
+        "cached": 0,
+        "output": 34
+      },
+      "estimated_usd": "0.0001108"
+    },
+    {
+      "attempt": 89,
+      "case": "translation-01-vi",
+      "http": 200,
+      "elapsed_ms": 1341.074,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 147,
+        "cached": 0,
+        "output": 37
+      },
+      "estimated_usd": "0.000118"
+    },
+    {
+      "attempt": 90,
+      "case": "translation-01-mixed",
+      "http": 200,
+      "elapsed_ms": 1220.078,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 144,
+        "cached": 0,
+        "output": 34
+      },
+      "estimated_usd": "0.000112"
+    },
+    {
+      "attempt": 91,
+      "case": "translation-02-en",
+      "http": 200,
+      "elapsed_ms": 804.305,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 134,
+        "cached": 0,
+        "output": 22
+      },
+      "estimated_usd": "0.0000888"
+    },
+    {
+      "attempt": 92,
+      "case": "translation-02-vi",
+      "http": 200,
+      "elapsed_ms": 1233.407,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 137,
+        "cached": 0,
+        "output": 24
+      },
+      "estimated_usd": "0.0000932"
+    },
+    {
+      "attempt": 93,
+      "case": "translation-02-mixed",
+      "http": 200,
+      "elapsed_ms": 1327.274,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 138,
+        "cached": 0,
+        "output": 25
+      },
+      "estimated_usd": "0.0000952"
+    },
+    {
+      "attempt": 94,
+      "case": "translation-03-en",
+      "http": 200,
+      "elapsed_ms": 1000.459,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 135,
+        "cached": 0,
+        "output": 24
+      },
+      "estimated_usd": "0.0000924"
+    },
+    {
+      "attempt": 95,
+      "case": "translation-03-vi",
+      "http": 200,
+      "elapsed_ms": 961.444,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 138,
+        "cached": 0,
+        "output": 25
+      },
+      "estimated_usd": "0.0000952"
+    },
+    {
+      "attempt": 96,
+      "case": "translation-03-mixed",
+      "http": 200,
+      "elapsed_ms": 1055.277,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 140,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.0001024"
+    },
+    {
+      "attempt": 97,
+      "case": "translation-04-en",
+      "http": 200,
+      "elapsed_ms": 895.941,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 135,
+        "cached": 0,
+        "output": 27
+      },
+      "estimated_usd": "0.0000972"
+    },
+    {
+      "attempt": 98,
+      "case": "translation-04-vi",
+      "http": 200,
+      "elapsed_ms": 1336.435,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 140,
+        "cached": 0,
+        "output": 26
+      },
+      "estimated_usd": "0.0000976"
+    },
+    {
+      "attempt": 99,
+      "case": "translation-04-mixed",
+      "http": 200,
+      "elapsed_ms": 1252.51,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 138,
+        "cached": 0,
+        "output": 25
+      },
+      "estimated_usd": "0.0000952"
+    },
+    {
+      "attempt": 100,
+      "case": "translation-05-en",
+      "http": 200,
+      "elapsed_ms": 1802.61,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 139,
+        "cached": 0,
+        "output": 36
+      },
+      "estimated_usd": "0.0001132"
+    },
+    {
+      "attempt": 101,
+      "case": "translation-05-vi",
+      "http": 200,
+      "elapsed_ms": 1795.793,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 147,
+        "cached": 0,
+        "output": 43
+      },
+      "estimated_usd": "0.0001276"
+    },
+    {
+      "attempt": 102,
+      "case": "translation-05-mixed",
+      "http": 200,
+      "elapsed_ms": 1523.219,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 138,
+        "cached": 0,
+        "output": 38
+      },
+      "estimated_usd": "0.000116"
+    },
+    {
+      "attempt": 103,
+      "case": "translation-06-en",
+      "http": 200,
+      "elapsed_ms": 1289.415,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 135,
+        "cached": 0,
+        "output": 27
+      },
+      "estimated_usd": "0.0000972"
+    },
+    {
+      "attempt": 104,
+      "case": "translation-06-vi",
+      "http": 200,
+      "elapsed_ms": 1198.731,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 140,
+        "cached": 0,
+        "output": 28
+      },
+      "estimated_usd": "0.0001008"
+    },
+    {
+      "attempt": 105,
+      "case": "translation-06-mixed",
+      "http": 200,
+      "elapsed_ms": 1046.906,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 138,
+        "cached": 0,
+        "output": 27
+      },
+      "estimated_usd": "0.0000984"
+    },
+    {
+      "attempt": 106,
+      "case": "translation-07-en",
+      "http": 200,
+      "elapsed_ms": 1085.64,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 137,
+        "cached": 0,
+        "output": 30
+      },
+      "estimated_usd": "0.0001028"
+    },
+    {
+      "attempt": 107,
+      "case": "translation-07-vi",
+      "http": 200,
+      "elapsed_ms": 1173.912,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 140,
+        "cached": 0,
+        "output": 28
+      },
+      "estimated_usd": "0.0001008"
+    },
+    {
+      "attempt": 108,
+      "case": "translation-07-mixed",
+      "http": 200,
+      "elapsed_ms": 1185.152,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 142,
+        "cached": 0,
+        "output": 34
+      },
+      "estimated_usd": "0.0001112"
+    },
+    {
+      "attempt": 109,
+      "case": "translation-08-en",
+      "http": 200,
+      "elapsed_ms": 1218.717,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 143,
+        "cached": 0,
+        "output": 34
+      },
+      "estimated_usd": "0.0001116"
+    },
+    {
+      "attempt": 110,
+      "case": "translation-08-vi",
+      "http": 200,
+      "elapsed_ms": 1251.292,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 155,
+        "cached": 0,
+        "output": 44
+      },
+      "estimated_usd": "0.0001324"
+    },
+    {
+      "attempt": 111,
+      "case": "translation-08-mixed",
+      "http": 200,
+      "elapsed_ms": 1211.468,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 153,
+        "cached": 0,
+        "output": 41
+      },
+      "estimated_usd": "0.0001268"
+    },
+    {
+      "attempt": 112,
+      "case": "translation-09-en",
+      "http": 200,
+      "elapsed_ms": 1037.374,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 137,
+        "cached": 0,
+        "output": 26
+      },
+      "estimated_usd": "0.0000964"
+    },
+    {
+      "attempt": 113,
+      "case": "translation-09-vi",
+      "http": 200,
+      "elapsed_ms": 1068.031,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 142,
+        "cached": 0,
+        "output": 28
+      },
+      "estimated_usd": "0.0001016"
+    },
+    {
+      "attempt": 114,
+      "case": "translation-09-mixed",
+      "http": 200,
+      "elapsed_ms": 1004.356,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 141,
+        "cached": 0,
+        "output": 27
+      },
+      "estimated_usd": "0.0000996"
+    },
+    {
+      "attempt": 115,
+      "case": "translation-10-en",
+      "http": 200,
+      "elapsed_ms": 768.989,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 135,
+        "cached": 0,
+        "output": 23
+      },
+      "estimated_usd": "0.0000908"
+    },
+    {
+      "attempt": 116,
+      "case": "translation-10-vi",
+      "http": 200,
+      "elapsed_ms": 1128.664,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 137,
+        "cached": 0,
+        "output": 22
+      },
+      "estimated_usd": "0.00009"
+    },
+    {
+      "attempt": 117,
+      "case": "translation-10-mixed",
+      "http": 200,
+      "elapsed_ms": 1100.485,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 137,
+        "cached": 0,
+        "output": 24
+      },
+      "estimated_usd": "0.0000932"
+    },
+    {
+      "attempt": 118,
+      "case": "translation-11-en",
+      "http": 200,
+      "elapsed_ms": 1066.475,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 139,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.000102"
+    },
+    {
+      "attempt": 119,
+      "case": "translation-11-vi",
+      "http": 200,
+      "elapsed_ms": 871.487,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 139,
+        "cached": 0,
+        "output": 28
+      },
+      "estimated_usd": "0.0001004"
+    },
+    {
+      "attempt": 120,
+      "case": "translation-11-mixed",
+      "http": 200,
+      "elapsed_ms": 959.287,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 135,
+        "cached": 0,
+        "output": 23
+      },
+      "estimated_usd": "0.0000908"
+    },
+    {
+      "attempt": 121,
+      "case": "translation-12-en",
+      "http": 200,
+      "elapsed_ms": 908.386,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 137,
+        "cached": 0,
+        "output": 30
+      },
+      "estimated_usd": "0.0001028"
+    },
+    {
+      "attempt": 122,
+      "case": "translation-12-vi",
+      "http": 200,
+      "elapsed_ms": 965.599,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 142,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.0001032"
+    },
+    {
+      "attempt": 123,
+      "case": "translation-12-mixed",
+      "http": 200,
+      "elapsed_ms": 1267.629,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 140,
+        "cached": 0,
+        "output": 33
+      },
+      "estimated_usd": "0.0001088"
+    },
+    {
+      "attempt": 124,
+      "case": "translation-13-en",
+      "http": 200,
+      "elapsed_ms": 1307.21,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 139,
+        "cached": 0,
+        "output": 37
+      },
+      "estimated_usd": "0.0001148"
+    },
+    {
+      "attempt": 125,
+      "case": "translation-13-vi",
+      "http": 200,
+      "elapsed_ms": 998.782,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 146,
+        "cached": 0,
+        "output": 37
+      },
+      "estimated_usd": "0.0001176"
+    },
+    {
+      "attempt": 126,
+      "case": "translation-13-mixed",
+      "http": 200,
+      "elapsed_ms": 1263.541,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 144,
+        "cached": 0,
+        "output": 34
+      },
+      "estimated_usd": "0.000112"
+    },
+    {
+      "attempt": 127,
+      "case": "translation-14-en",
+      "http": 200,
+      "elapsed_ms": 887.506,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 135,
+        "cached": 0,
+        "output": 23
+      },
+      "estimated_usd": "0.0000908"
+    },
+    {
+      "attempt": 128,
+      "case": "translation-14-vi",
+      "http": 200,
+      "elapsed_ms": 1217.914,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 138,
+        "cached": 0,
+        "output": 25
+      },
+      "estimated_usd": "0.0000952"
+    },
+    {
+      "attempt": 129,
+      "case": "translation-14-mixed",
+      "http": 200,
+      "elapsed_ms": 1083.357,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 140,
+        "cached": 0,
+        "output": 31
+      },
+      "estimated_usd": "0.0001056"
+    },
+    {
+      "attempt": 130,
+      "case": "translation-15-en",
+      "http": 200,
+      "elapsed_ms": 1217.621,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 138,
+        "cached": 0,
+        "output": 35
+      },
+      "estimated_usd": "0.0001112"
+    },
+    {
+      "attempt": 131,
+      "case": "translation-15-vi",
+      "http": 200,
+      "elapsed_ms": 1206.659,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 149,
+        "cached": 0,
+        "output": 38
+      },
+      "estimated_usd": "0.0001204"
+    },
+    {
+      "attempt": 132,
+      "case": "translation-15-mixed",
+      "http": 200,
+      "elapsed_ms": 1362.202,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 143,
+        "cached": 0,
+        "output": 35
+      },
+      "estimated_usd": "0.0001132"
+    },
+    {
+      "attempt": 133,
+      "case": "translation-16-en",
+      "http": 200,
+      "elapsed_ms": 1169.367,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 135,
+        "cached": 0,
+        "output": 26
+      },
+      "estimated_usd": "0.0000956"
+    },
+    {
+      "attempt": 134,
+      "case": "translation-16-vi",
+      "http": 200,
+      "elapsed_ms": 891.793,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 139,
+        "cached": 0,
+        "output": 25
+      },
+      "estimated_usd": "0.0000956"
+    },
+    {
+      "attempt": 135,
+      "case": "translation-16-mixed",
+      "http": 200,
+      "elapsed_ms": 1568.036,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 138,
+        "cached": 0,
+        "output": 28
+      },
+      "estimated_usd": "0.0001"
+    },
+    {
+      "attempt": 136,
+      "case": "translation-17-en",
+      "http": 200,
+      "elapsed_ms": 1207.491,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 137,
+        "cached": 0,
+        "output": 31
+      },
+      "estimated_usd": "0.0001044"
+    },
+    {
+      "attempt": 137,
+      "case": "translation-17-vi",
+      "http": 200,
+      "elapsed_ms": 1104.406,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 148,
+        "cached": 0,
+        "output": 34
+      },
+      "estimated_usd": "0.0001136"
+    },
+    {
+      "attempt": 138,
+      "case": "translation-17-mixed",
+      "http": 200,
+      "elapsed_ms": 1000.933,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 137,
+        "cached": 0,
+        "output": 26
+      },
+      "estimated_usd": "0.0000964"
+    },
+    {
+      "attempt": 139,
+      "case": "translation-18-en",
+      "http": 200,
+      "elapsed_ms": 1012.438,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 136,
+        "cached": 0,
+        "output": 31
+      },
+      "estimated_usd": "0.000104"
+    },
+    {
+      "attempt": 140,
+      "case": "translation-18-vi",
+      "http": 200,
+      "elapsed_ms": 1438.962,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 143,
+        "cached": 0,
+        "output": 34
+      },
+      "estimated_usd": "0.0001116"
+    },
+    {
+      "attempt": 141,
+      "case": "translation-18-mixed",
+      "http": 200,
+      "elapsed_ms": 1250.964,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 135,
+        "cached": 0,
+        "output": 23
+      },
+      "estimated_usd": "0.0000908"
+    },
+    {
+      "attempt": 142,
+      "case": "translation-19-en",
+      "http": 200,
+      "elapsed_ms": 1002.589,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 136,
+        "cached": 0,
+        "output": 29
+      },
+      "estimated_usd": "0.0001008"
+    },
+    {
+      "attempt": 143,
+      "case": "translation-19-vi",
+      "http": 200,
+      "elapsed_ms": 992.778,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 146,
+        "cached": 0,
+        "output": 28
+      },
+      "estimated_usd": "0.0001032"
+    },
+    {
+      "attempt": 144,
+      "case": "translation-19-mixed",
+      "http": 200,
+      "elapsed_ms": 1085.964,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 137,
+        "cached": 0,
+        "output": 30
+      },
+      "estimated_usd": "0.0001028"
+    },
+    {
+      "attempt": 145,
+      "case": "translation-20-en",
+      "http": 200,
+      "elapsed_ms": 1024.799,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 138,
+        "cached": 0,
+        "output": 28
+      },
+      "estimated_usd": "0.0001"
+    },
+    {
+      "attempt": 146,
+      "case": "translation-20-vi",
+      "http": 200,
+      "elapsed_ms": 938.299,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 138,
+        "cached": 0,
+        "output": 30
+      },
+      "estimated_usd": "0.0001032"
+    },
+    {
+      "attempt": 147,
+      "case": "translation-20-mixed",
+      "http": 200,
+      "elapsed_ms": 1037.634,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "tokens": {
+        "input": 139,
+        "cached": 0,
+        "output": 32
+      },
+      "estimated_usd": "0.0001068"
+    }
+  ]
+}

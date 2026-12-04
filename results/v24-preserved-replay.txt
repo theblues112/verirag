@@ -1,0 +1,2 @@
+{"v21": {"supported": 7, "abstentions": 2, "stress_false_supports": 10}, "v22": {"supported": 8, "abstentions": 1, "stress_false_supports": 0}, "v23": {"supported": 8, "abstentions": 1, "stress_false_supports": 0}}
+Recorded bounded drafts supported: 2/2

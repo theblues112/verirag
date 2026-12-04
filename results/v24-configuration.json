@@ -1,0 +1,73 @@
+{
+  "commit": "e430c5198c78e94baba717c158d0c1f988d2e267",
+  "branch": "codex/verirag-v2",
+  "fixture_sha256": "3b2cd50b27675e672812302f7b5a02029f5d9036144f666c469c13beec336011",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.11.18",
+  "dependencies": {
+    "openai": "2.15.0",
+    "torch": "2.9.1",
+    "transformers": "4.57.6",
+    "sentence-transformers": "5.2.0",
+    "rank-bm25": "0.2.2",
+    "faiss-cpu": "1.13.2",
+    "pydantic": "2.12.5",
+    "httpx": "0.28.1"
+  },
+  "generation_prompt": "v2.1-generation-1",
+  "translation_prompt": "v2.1-translation-1",
+  "snapshot": "gpt-4.1-mini-2025-04-14",
+  "generation_mode": "dense",
+  "generation_top_k": 5,
+  "retrieval_top_k": 10,
+  "index_manifest": {
+    "chunking": {
+      "overlap": 50,
+      "size": 300,
+      "tokenizer": {
+        "id": "BAAI/bge-m3",
+        "int8": true,
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+      }
+    },
+    "collection_id": "3b2cd50b27675e672812302f7b5a0202",
+    "dimension": 1024,
+    "documents": {
+      "fixture-000": "7ee63b1205e65d1c19ebb54a0fab80ba690e3ddb862150bf54a09f32ab6e7ccc",
+      "fixture-001": "e93cb5bf0d0119388bedc5fd54c0a84615d0519d3073d5ee74c1be79e1ea8024",
+      "fixture-002": "ca4c51c6eb2df2f18713d346f952b127bf605615f13391eb7c8ab50fa4eece7d",
+      "fixture-003": "3df294adacf36335ce1bc827ed881777984f0b37414c751de92d6c702327012b",
+      "fixture-004": "f837d64074c84ee3eef2658e86a590c46709818536939d070b94df9a79c9528d",
+      "fixture-005": "c8d4f932851f54bb4f1baca27d6f8fee24ca8531a6b5de86a0c6f713bd56f49a",
+      "fixture-006": "280999304edeab64920c2f25b3630bfec8bc7500cb21d22ab21fcc1e1865d4e1",
+      "fixture-007": "8c7a9967d5e8e357f9285cba319b4f9483bac207c14e9c9e08582e3565be296e",
+      "fixture-008": "e6fd2c9536c6093a0472fc5335d9b53784a6082d75956df07f21f860b5fe2b68",
+      "fixture-009": "ec7b952c756dcfc82648d38ba621c59f28f7920e24500c8e9ec7728dac01bc84",
+      "fixture-010": "63a767b8988778588af0eb160eebbe152f30e3c5ce0aad82393fcd8ce315a87c",
+      "fixture-011": "3faef9b6f1ab10777a0f7ad6efdc8b740828e81d585bd21fd0feb424238b75df",
+      "fixture-012": "546b0c68a75df3e033a8910d12adbf7247c4ce1b1bd00d9b385ac40b0276f273",
+      "fixture-013": "0adabbe1f3ea0007f455f0669e547a1202cd73e007e4b08428aa4fd03423ad25",
+      "fixture-014": "259ad7ded8ff9ebcb426b204905ac8fdf8e72536e142c5088214c412eecd2198",
+      "fixture-015": "baa7e2eb8970ed77a907889d31040495078f0b879b910fec134a83e0c8a6e14e",
+      "fixture-016": "27cc84df6547134466826f516d75a77d14c28be40970b8db76c2212d09b48318",
+      "fixture-017": "fa17c0cc3c41b7207af7a7cc20fc76ffc15e78eb71104356d4142d07b54fafd6",
+      "fixture-018": "654ecaed693c797704beaf91d3bcae83060cde20ffc92282925be2f60902dd42",
+      "fixture-019": "852154a666ce2aa17b80615feacd108a5fd21eb952c0563276e499b27f56bf91"
+    },
+    "index_sha256": "6798e3464343778dd8cb4a93207c2bf51688d40456219bd67c204f28860aadb8",
+    "mapping_sha256": "23ed3ecaf712f61ed16ec22ee50aac5647c1482608d6ff9d0dab89e22a30e0d9",
+    "model": {
+      "id": "BAAI/bge-m3",
+      "int8": true,
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "revision": 1
+  },
+  "rerank_depth": 5,
+  "reranker": "BAAI/bge-reranker-v2-m3",
+  "reranker_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+  "nli": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+  "nli_threshold": 0.9,
+  "nli_revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+  "torch_threads": 2
+}
