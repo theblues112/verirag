@@ -4,7 +4,7 @@ from dataclasses import asdict
 from src.query import normalize
 from src.retrieval.ranking import Unavailable
 
-from src.verification.facts import POTENTIAL_MEASUREMENT, compare, parse_fact
+from src.verification.facts import POTENTIAL_CONSTRAINT, POTENTIAL_MEASUREMENT, compare, parse_fact, romanized
 
 LIMITING_CONTEXT = re.compile(r"^(?:this (?:only )?applies|only (?:if|for|when)|except|"
                               r"chỉ áp dụng|ngoại trừ|trừ khi)", re.I)
@@ -41,6 +41,8 @@ def verify(claim, ids, authorized, candidates, nli=None, threshold=0.90, model_r
     parsed = parse_fact(claim) if strategy != "nli" else None
     if parsed:
         return verify_quantity(parsed, ids, authorized, candidates)
+    if strategy != "nli" and POTENTIAL_CONSTRAINT.search(claim.casefold()):
+        return decision("INSUFFICIENT", "structured", "The numerical constraint could not be aligned safely")
     if strategy != "nli" and (POTENTIAL_MEASUREMENT.search(claim.casefold()) or CAUSAL.search(claim)):
         exact = [cid for cid in ids if any(normalize(line).casefold().rstrip(".") ==
                  normalize(claim).casefold().rstrip(".") for line in sentences(authorized[cid].raw_text))
@@ -110,12 +112,32 @@ def verify_quantity(assertion, ids, authorized, candidates):
         constrained = any(LIMITING_CONTEXT.search(line) for line in lines)
         return [fact for line in lines if (fact := parse_fact(line)) and (not constrained or fact.condition)]
 
+    if assertion.route:
+        candidates = list(candidates)
+        observed = {item.chunk_id: observations(item) for item in candidates}
+        observed.update({cid: observations(authorized[cid]) for cid in ids if cid not in observed})
+        names = {}
+        for item in [assertion, *(fact for facts in observed.values() for fact in facts)]:
+            for name in item.route or ():
+                if not name.isascii():
+                    names.setdefault(romanized(name), set()).add(name)
+        ambiguous = {name for name, spellings in names.items() if len(spellings) > 1}
+    else:
+        observed, ambiguous = {}, set()
+
     def matches(items):
-        return [(item.chunk_id, fact, relation) for item in items for fact in observations(item)
-                if (relation := compare(assertion, fact))]
+        return [(item.chunk_id, fact, relation) for item in items
+                for fact in (observed[item.chunk_id] if item.chunk_id in observed else observations(item))
+                if (relation := compare(assertion, fact, ambiguous))]
 
     def serialize(fact):
-        return asdict(fact) | {"value": str(fact.value)}
+        result = asdict(fact)
+        for edge in ("lower", "upper"):
+            value = result["constraint"][edge]
+            result["constraint"][edge] = str(value) if value is not None else None
+        if fact.constraint.kind == "exact":
+            result["value"] = result["constraint"]["lower"]
+        return result
 
     aligned = matches(authorized[cid] for cid in ids)
     support = [cid for cid, _, relation in aligned if relation == "support"]
