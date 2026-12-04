@@ -123,7 +123,7 @@ class Pipeline:
         chunks = self.evidence(request, snapshot)
         language = analyze(request.question).response_language(request.response_language)
         timings = dict(translation=0.0, retrieval=0.0, reranking=0.0, generation=0.0, verification=0.0, correction=0.0)
-        accepted, trace = {}, []
+        accepted, unresolved, blocked, trace = {}, {}, set(), []
         warnings = []
         queries = []
         tokenizer = getattr(self.models.encoder, "tokenizer", None)
@@ -188,6 +188,13 @@ class Pipeline:
                     accepted[claim.text] = item
                 else:
                     incomplete = True
+                    if item["status"] != "INSUFFICIENT" or item["method"] in {"integrity", "atomicity"}:
+                        blocked.add(claim.text)
+                    elif request.answering_mode == "assisted":
+                        unresolved[claim.text] = {
+                            "text": claim.text, "status": "UNRESOLVED", "reason": item["reason"],
+                            "review_sources": self.citations(claim.evidence_ids, allowed),
+                        }
             timings["verification"] += elapsed(stage)
             if observe_draft is not None:
                 observe_draft(attempt, draft, trace[:])
@@ -211,6 +218,7 @@ class Pipeline:
         actual = next((item["model"] for item in reversed(calls["calls"]) if not item["error_code"]), None)
         return {"answer": "\n".join(lines), "status": state, "language": language, "claims": trace,
                 "verified_claims": list(accepted.values()), "warnings": warnings, "usage": calls,
+                "unresolved_claims": [item for text, item in unresolved.items() if text not in accepted and text not in blocked],
                 "citations": [citation for item in accepted.values() for citation in item["citations"]],
                 "timing_ms": timings | {"total": elapsed(started)},
                 "provider": self.provider.name, "model": actual or getattr(self.provider, "model", None),

@@ -1,0 +1,1171 @@
+{
+  "metrics": {
+    "baseline": {
+      "macro_f1": 0.6000000000000001,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 3,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 3,
+          "CONFLICTING": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 1,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 6,
+          "CONFLICTING": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        }
+      },
+      "count": 14,
+      "accuracy": 0.7142857142857143,
+      "macro_precision": 0.6041666666666666,
+      "macro_recall": 0.625,
+      "per_label_precision": {
+        "SUPPORTED": 0.75,
+        "CONTRADICTED": 1.0,
+        "INSUFFICIENT": 0.6666666666666666,
+        "CONFLICTING": 0.0
+      },
+      "per_label_recall": {
+        "SUPPORTED": 0.5,
+        "CONTRADICTED": 1.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 0.0
+      },
+      "false_supports": 1,
+      "false_rejections": 3,
+      "support_f1": 0.6,
+      "latency_ms": {
+        "median": 1.4882500036037527,
+        "p95": 4778.89697499995
+      }
+    },
+    "quantity_only": {
+      "macro_f1": 1.0,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 6,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 1,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 6,
+          "CONFLICTING": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 1
+        }
+      },
+      "count": 14,
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "per_label_precision": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 1.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 1.0
+      },
+      "per_label_recall": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 1.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 1.0
+      },
+      "false_supports": 0,
+      "false_rejections": 0,
+      "support_f1": 1.0
+    },
+    "time_only": {
+      "macro_f1": 0.6000000000000001,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 3,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 3,
+          "CONFLICTING": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 1,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 6,
+          "CONFLICTING": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        }
+      },
+      "count": 14,
+      "accuracy": 0.7142857142857143,
+      "macro_precision": 0.6041666666666666,
+      "macro_recall": 0.625,
+      "per_label_precision": {
+        "SUPPORTED": 0.75,
+        "CONTRADICTED": 1.0,
+        "INSUFFICIENT": 0.6666666666666666,
+        "CONFLICTING": 0.0
+      },
+      "per_label_recall": {
+        "SUPPORTED": 0.5,
+        "CONTRADICTED": 1.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 0.0
+      },
+      "false_supports": 1,
+      "false_rejections": 3,
+      "support_f1": 0.6
+    },
+    "sentence_only": {
+      "macro_f1": 0.6000000000000001,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 3,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 3,
+          "CONFLICTING": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 1,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 6,
+          "CONFLICTING": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        }
+      },
+      "count": 14,
+      "accuracy": 0.7142857142857143,
+      "macro_precision": 0.6041666666666666,
+      "macro_recall": 0.625,
+      "per_label_precision": {
+        "SUPPORTED": 0.75,
+        "CONTRADICTED": 1.0,
+        "INSUFFICIENT": 0.6666666666666666,
+        "CONFLICTING": 0.0
+      },
+      "per_label_recall": {
+        "SUPPORTED": 0.5,
+        "CONTRADICTED": 1.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 0.0
+      },
+      "false_supports": 1,
+      "false_rejections": 3,
+      "support_f1": 0.6
+    },
+    "recovery": {
+      "macro_f1": 1.0,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 6,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 1,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 6,
+          "CONFLICTING": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 1
+        }
+      },
+      "count": 14,
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "per_label_precision": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 1.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 1.0
+      },
+      "per_label_recall": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 1.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 1.0
+      },
+      "false_supports": 0,
+      "false_rejections": 0,
+      "support_f1": 1.0,
+      "latency_ms": {
+        "median": 2.613349999592174,
+        "p95": 1894.4711650001402
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "mass-warehouse",
+      "claim": "Khối lượng của calibration package là 2 kg.",
+      "evidence": [
+        "The calibration package weighs 2000 grams."
+      ],
+      "label": "SUPPORTED",
+      "baseline": {
+        "status": "INSUFFICIENT",
+        "method": "structured",
+        "reason": "Cited evidence does not establish the same scoped measurement",
+        "evidence_ids": [],
+        "conflict_ids": [],
+        "cited_passage_support": false,
+        "corpus_conflict": false,
+        "normalization": {
+          "claim": {
+            "original": "Khối lượng của calibration package là 2 kg.",
+            "subject": "mass của calibration package",
+            "constraint": {
+              "kind": "exact",
+              "lower": "2000",
+              "upper": "2000",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            },
+            "unit": "mass",
+            "period": null,
+            "condition": "",
+            "relation": "level",
+            "negated": false,
+            "route": null,
+            "value": "2000"
+          },
+          "aligned_evidence": []
+        },
+        "verification_ms": 31.550900006550364
+      },
+      "recovery": {
+        "status": "SUPPORTED",
+        "method": "recovered_quantity",
+        "reason": "Compared the normalized metric, quantity, scope and relation",
+        "evidence_ids": [
+          "document-0:1:1"
+        ],
+        "conflict_ids": [],
+        "cited_passage_support": true,
+        "corpus_conflict": false,
+        "normalization": {
+          "claim": {
+            "original": "Khối lượng của calibration package là 2 kg.",
+            "subject": "calibration package mass",
+            "constraint": {
+              "kind": "exact",
+              "lower": "2000",
+              "upper": "2000",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            },
+            "unit": "mass",
+            "period": null,
+            "condition": "",
+            "relation": "level",
+            "negated": false,
+            "route": null,
+            "value": "2000"
+          },
+          "aligned_evidence": [
+            {
+              "evidence_id": "document-0:1:1",
+              "fact": {
+                "original": "The calibration package weighs 2000 grams.",
+                "subject": "calibration package mass",
+                "constraint": {
+                  "kind": "exact",
+                  "lower": "2000",
+                  "upper": "2000",
+                  "lower_inclusive": true,
+                  "upper_inclusive": true
+                },
+                "unit": "mass",
+                "period": null,
+                "condition": "",
+                "relation": "level",
+                "negated": false,
+                "route": null,
+                "value": "2000"
+              },
+              "relation": "support"
+            }
+          ]
+        },
+        "verification_ms": 5.5225999967660755
+      }
+    },
+    {
+      "id": "new-route",
+      "claim": "Parcel delivery from Bergen to Oslo is completed within five days.",
+      "evidence": [
+        "Bưu kiện gửi từ Bergen đến Oslo được giao trong vòng năm ngày."
+      ],
+      "label": "SUPPORTED",
+      "baseline": {
+        "status": "INSUFFICIENT",
+        "method": "structured",
+        "reason": "Cited evidence does not establish the same scoped measurement",
+        "evidence_ids": [],
+        "conflict_ids": [],
+        "cited_passage_support": false,
+        "corpus_conflict": false,
+        "normalization": {
+          "claim": {
+            "original": "Parcel delivery from Bergen to Oslo is completed within five days.",
+            "subject": "completion:parcel delivery from bergen to oslo",
+            "constraint": {
+              "kind": "upper",
+              "lower": null,
+              "upper": "5",
+              "lower_inclusive": false,
+              "upper_inclusive": true
+            },
+            "unit": "days",
+            "period": null,
+            "condition": "",
+            "relation": "duration",
+            "negated": false,
+            "route": null
+          },
+          "aligned_evidence": []
+        },
+        "verification_ms": 1.9440000032773241
+      },
+      "recovery": {
+        "status": "SUPPORTED",
+        "method": "recovered_quantity",
+        "reason": "Compared the normalized metric, quantity, scope and relation",
+        "evidence_ids": [
+          "document-0:1:1"
+        ],
+        "conflict_ids": [],
+        "cited_passage_support": true,
+        "corpus_conflict": false,
+        "normalization": {
+          "claim": {
+            "original": "Parcel delivery from Bergen to Oslo is completed within five days.",
+            "subject": "delivery:parcel",
+            "constraint": {
+              "kind": "upper",
+              "lower": null,
+              "upper": "5",
+              "lower_inclusive": false,
+              "upper_inclusive": true
+            },
+            "unit": "days",
+            "period": null,
+            "condition": "",
+            "relation": "duration",
+            "negated": false,
+            "route": [
+              "bergen",
+              "oslo"
+            ]
+          },
+          "aligned_evidence": [
+            {
+              "evidence_id": "document-0:1:1",
+              "fact": {
+                "original": "Bưu kiện gửi từ Bergen đến Oslo được giao trong vòng năm ngày.",
+                "subject": "delivery:parcel",
+                "constraint": {
+                  "kind": "upper",
+                  "lower": null,
+                  "upper": "5",
+                  "lower_inclusive": false,
+                  "upper_inclusive": true
+                },
+                "unit": "days",
+                "period": null,
+                "condition": "",
+                "relation": "duration",
+                "negated": false,
+                "route": [
+                  "bergen",
+                  "oslo"
+                ]
+              },
+              "relation": "support"
+            }
+          ]
+        },
+        "verification_ms": 2.9884999967180192
+      }
+    },
+    {
+      "id": "clock-half-hour",
+      "claim": "Ca trực begins at 7:30 p.m.",
+      "evidence": [
+        "Ca trực bắt đầu lúc 7 giờ 30 phút tối."
+      ],
+      "label": "SUPPORTED",
+      "baseline": {
+        "status": "SUPPORTED",
+        "method": "nli",
+        "reason": "Cited passage supports the claim",
+        "evidence_ids": [
+          "document-0:1:1"
+        ],
+        "conflict_ids": [],
+        "cited_passage_support": true,
+        "corpus_conflict": false,
+        "verification_ms": 1913.9536000002408
+      },
+      "recovery": {
+        "status": "SUPPORTED",
+        "method": "nli",
+        "reason": "Cited passage supports the claim",
+        "evidence_ids": [
+          "document-0:1:1"
+        ],
+        "conflict_ids": [],
+        "cited_passage_support": true,
+        "corpus_conflict": false,
+        "verification_ms": 713.8759999943431
+      }
+    },
+    {
+      "id": "date-month-order",
+      "claim": "The discount expires on April 28.",
+      "evidence": [
+        "The discount hết hạn vào ngày 28 tháng Tư."
+      ],
+      "label": "SUPPORTED",
+      "baseline": {
+        "status": "SUPPORTED",
+        "method": "nli",
+        "reason": "Cited passage supports the claim",
+        "evidence_ids": [
+          "document-0:1:1"
+        ],
+        "conflict_ids": [],
+        "cited_passage_support": true,
+        "corpus_conflict": false,
+        "verification_ms": 996.0129999963101
+      },
+      "recovery": {
+        "status": "SUPPORTED",
+        "method": "nli",
+        "reason": "Cited passage supports the claim",
+        "evidence_ids": [
+          "document-0:1:1"
+        ],
+        "conflict_ids": [],
+        "cited_passage_support": true,
+        "corpus_conflict": false,
+        "verification_ms": 886.4980999933323
+      }
+    },
+    {
+      "id": "narrative-frequency",
+      "claim": "Dew sensor lấy mẫu mỗi 4 phút một lần.",
+      "evidence": [
+        "Sampling interval of the dew sensor is 4 minutes."
+      ],
+      "label": "SUPPORTED",
+      "baseline": {
+        "status": "INSUFFICIENT",
+        "method": "structured",
+        "reason": "The asserted relation or quantitative scope could not be aligned safely",
+        "evidence_ids": [],
+        "conflict_ids": [],
+        "cited_passage_support": false,
+        "corpus_conflict": false,
+        "verification_ms": 0.5334000015864149
+      },
+      "recovery": {
+        "status": "SUPPORTED",
+        "method": "recovered_quantity",
+        "reason": "Compared the normalized metric, quantity, scope and relation",
+        "evidence_ids": [
+          "document-0:1:1"
+        ],
+        "conflict_ids": [],
+        "cited_passage_support": true,
+        "corpus_conflict": false,
+        "normalization": {
+          "claim": {
+            "original": "Dew sensor lấy mẫu mỗi 4 phút một lần.",
+            "subject": "dew sensor sampling interval",
+            "constraint": {
+              "kind": "exact",
+              "lower": "4",
+              "upper": "4",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            },
+            "unit": "duration",
+            "period": null,
+            "condition": "",
+            "relation": "level",
+            "negated": false,
+            "route": null,
+            "value": "4"
+          },
+          "aligned_evidence": [
+            {
+              "evidence_id": "document-0:1:1",
+              "fact": {
+                "original": "Sampling interval of the dew sensor is 4 minutes.",
+                "subject": "dew sensor sampling interval",
+                "constraint": {
+                  "kind": "exact",
+                  "lower": "4",
+                  "upper": "4",
+                  "lower_inclusive": true,
+                  "upper_inclusive": true
+                },
+                "unit": "duration",
+                "period": null,
+                "condition": "",
+                "relation": "level",
+                "negated": false,
+                "route": null,
+                "value": "4"
+              },
+              "relation": "support"
+            }
+          ]
+        },
+        "verification_ms": 1.314200009801425
+      }
+    },
+    {
+      "id": "timezone",
+      "claim": "Ca trực begins at 7:30 p.m. UTC.",
+      "evidence": [
+        "Ca trực bắt đầu lúc 7 giờ 30 phút tối ICT."
+      ],
+      "label": "INSUFFICIENT",
+      "baseline": {
+        "status": "INSUFFICIENT",
+        "method": "atomicity",
+        "reason": "Claim must be an independently supported atomic statement",
+        "evidence_ids": [],
+        "conflict_ids": [],
+        "cited_passage_support": false,
+        "corpus_conflict": false,
+        "verification_ms": 0.032500000088475645
+      },
+      "recovery": {
+        "status": "INSUFFICIENT",
+        "method": "atomicity",
+        "reason": "Claim must be an independently supported atomic statement",
+        "evidence_ids": [],
+        "conflict_ids": [],
+        "cited_passage_support": false,
+        "corpus_conflict": false,
+        "verification_ms": 0.026999987312592566
+      }
+    },
+    {
+      "id": "exception",
+      "claim": "Parcel delivery from Bergen to Oslo is completed within five days.",
+      "evidence": [
+        "Bưu kiện gửi từ Bergen đến Oslo được giao trong vòng năm ngày. Ngoại trừ các đơn cuối tuần."
+      ],
+      "label": "INSUFFICIENT",
+      "baseline": {
+        "status": "INSUFFICIENT",
+        "method": "structured",
+        "reason": "Cited evidence does not establish the same scoped measurement",
+        "evidence_ids": [],
+        "conflict_ids": [],
+        "cited_passage_support": false,
+        "corpus_conflict": false,
+        "normalization": {
+          "claim": {
+            "original": "Parcel delivery from Bergen to Oslo is completed within five days.",
+            "subject": "completion:parcel delivery from bergen to oslo",
+            "constraint": {
+              "kind": "upper",
+              "lower": null,
+              "upper": "5",
+              "lower_inclusive": false,
+              "upper_inclusive": true
+            },
+            "unit": "days",
+            "period": null,
+            "condition": "",
+            "relation": "duration",
+            "negated": false,
+            "route": null
+          },
+          "aligned_evidence": []
+        },
+        "verification_ms": 1.0325000039301813
+      },
+      "recovery": {
+        "status": "INSUFFICIENT",
+        "method": "structured",
+        "reason": "Cited evidence does not establish the same scoped measurement",
+        "evidence_ids": [],
+        "conflict_ids": [],
+        "cited_passage_support": false,
+        "corpus_conflict": false,
+        "normalization": {
+          "claim": {
+            "original": "Parcel delivery from Bergen to Oslo is completed within five days.",
+            "subject": "completion:parcel delivery from bergen to oslo",
+            "constraint": {
+              "kind": "upper",
+              "lower": null,
+              "upper": "5",
+              "lower_inclusive": false,
+              "upper_inclusive": true
+            },
+            "unit": "days",
+            "period": null,
+            "condition": "",
+            "relation": "duration",
+            "negated": false,
+            "route": null
+          },
+          "aligned_evidence": []
+        },
+        "verification_ms": 2.2382000024663284
+      }
+    },
+    {
+      "id": "negation-transfer",
+      "claim": "Pressure is 5 percent.",
+      "evidence": [
+        "Áp suất không phải là 5 phần trăm."
+      ],
+      "label": "CONTRADICTED",
+      "baseline": {
+        "status": "CONTRADICTED",
+        "method": "structured",
+        "reason": "Cited evidence gives an incompatible scoped measurement",
+        "evidence_ids": [
+          "document-0:1:1"
+        ],
+        "conflict_ids": [],
+        "cited_passage_support": false,
+        "corpus_conflict": false,
+        "normalization": {
+          "claim": {
+            "original": "Pressure is 5 percent.",
+            "subject": "pressure",
+            "constraint": {
+              "kind": "exact",
+              "lower": "5",
+              "upper": "5",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            },
+            "unit": "percent",
+            "period": null,
+            "condition": "",
+            "relation": "level",
+            "negated": false,
+            "route": null,
+            "value": "5"
+          },
+          "aligned_evidence": [
+            {
+              "evidence_id": "document-0:1:1",
+              "fact": {
+                "original": "Áp suất không phải là 5 phần trăm.",
+                "subject": "pressure",
+                "constraint": {
+                  "kind": "exact",
+                  "lower": "5",
+                  "upper": "5",
+                  "lower_inclusive": true,
+                  "upper_inclusive": true
+                },
+                "unit": "percent",
+                "period": null,
+                "condition": "",
+                "relation": "level",
+                "negated": true,
+                "route": null,
+                "value": "5"
+              },
+              "relation": "oppose"
+            }
+          ]
+        },
+        "verification_ms": 0.8602000016253442
+      },
+      "recovery": {
+        "status": "CONTRADICTED",
+        "method": "structured",
+        "reason": "Cited evidence gives an incompatible scoped measurement",
+        "evidence_ids": [
+          "document-0:1:1"
+        ],
+        "conflict_ids": [],
+        "cited_passage_support": false,
+        "corpus_conflict": false,
+        "normalization": {
+          "claim": {
+            "original": "Pressure is 5 percent.",
+            "subject": "pressure",
+            "constraint": {
+              "kind": "exact",
+              "lower": "5",
+              "upper": "5",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            },
+            "unit": "percent",
+            "period": null,
+            "condition": "",
+            "relation": "level",
+            "negated": false,
+            "route": null,
+            "value": "5"
+          },
+          "aligned_evidence": [
+            {
+              "evidence_id": "document-0:1:1",
+              "fact": {
+                "original": "Áp suất không phải là 5 phần trăm.",
+                "subject": "pressure",
+                "constraint": {
+                  "kind": "exact",
+                  "lower": "5",
+                  "upper": "5",
+                  "lower_inclusive": true,
+                  "upper_inclusive": true
+                },
+                "unit": "percent",
+                "period": null,
+                "condition": "",
+                "relation": "level",
+                "negated": true,
+                "route": null,
+                "value": "5"
+              },
+              "relation": "oppose"
+            }
+          ]
+        },
+        "verification_ms": 0.6825000018579885
+      }
+    },
+    {
+      "id": "role-reversal",
+      "claim": "Parcel delivery from Oslo to Bergen is completed within five days.",
+      "evidence": [
+        "Bưu kiện gửi từ Bergen đến Oslo được giao trong vòng năm ngày."
+      ],
+      "label": "INSUFFICIENT",
+      "baseline": {
+        "status": "INSUFFICIENT",
+        "method": "structured",
+        "reason": "Cited evidence does not establish the same scoped measurement",
+        "evidence_ids": [],
+        "conflict_ids": [],
+        "cited_passage_support": false,
+        "corpus_conflict": false,
+        "normalization": {
+          "claim": {
+            "original": "Parcel delivery from Oslo to Bergen is completed within five days.",
+            "subject": "completion:parcel delivery from oslo to bergen",
+            "constraint": {
+              "kind": "upper",
+              "lower": null,
+              "upper": "5",
+              "lower_inclusive": false,
+              "upper_inclusive": true
+            },
+            "unit": "days",
+            "period": null,
+            "condition": "",
+            "relation": "duration",
+            "negated": false,
+            "route": null
+          },
+          "aligned_evidence": []
+        },
+        "verification_ms": 0.6570000114152208
+      },
+      "recovery": {
+        "status": "INSUFFICIENT",
+        "method": "structured",
+        "reason": "Cited evidence does not establish the same scoped measurement",
+        "evidence_ids": [],
+        "conflict_ids": [],
+        "cited_passage_support": false,
+        "corpus_conflict": false,
+        "normalization": {
+          "claim": {
+            "original": "Parcel delivery from Oslo to Bergen is completed within five days.",
+            "subject": "completion:parcel delivery from oslo to bergen",
+            "constraint": {
+              "kind": "upper",
+              "lower": null,
+              "upper": "5",
+              "lower_inclusive": false,
+              "upper_inclusive": true
+            },
+            "unit": "days",
+            "period": null,
+            "condition": "",
+            "relation": "duration",
+            "negated": false,
+            "route": null
+          },
+          "aligned_evidence": []
+        },
+        "verification_ms": 1.8284000107087195
+      }
+    },
+    {
+      "id": "stronger-bound",
+      "claim": "Parcel delivery from Bergen to Oslo is completed within four days.",
+      "evidence": [
+        "Bưu kiện gửi từ Bergen đến Oslo được giao trong vòng năm ngày."
+      ],
+      "label": "INSUFFICIENT",
+      "baseline": {
+        "status": "INSUFFICIENT",
+        "method": "structured",
+        "reason": "Cited evidence does not establish the same scoped measurement",
+        "evidence_ids": [],
+        "conflict_ids": [],
+        "cited_passage_support": false,
+        "corpus_conflict": false,
+        "normalization": {
+          "claim": {
+            "original": "Parcel delivery from Bergen to Oslo is completed within four days.",
+            "subject": "completion:parcel delivery from bergen to oslo",
+            "constraint": {
+              "kind": "upper",
+              "lower": null,
+              "upper": "4",
+              "lower_inclusive": false,
+              "upper_inclusive": true
+            },
+            "unit": "days",
+            "period": null,
+            "condition": "",
+            "relation": "duration",
+            "negated": false,
+            "route": null
+          },
+          "aligned_evidence": []
+        },
+        "verification_ms": 0.5717000021832064
+      },
+      "recovery": {
+        "status": "INSUFFICIENT",
+        "method": "structured",
+        "reason": "Cited evidence does not establish the same scoped measurement",
+        "evidence_ids": [],
+        "conflict_ids": [],
+        "cited_passage_support": false,
+        "corpus_conflict": false,
+        "normalization": {
+          "claim": {
+            "original": "Parcel delivery from Bergen to Oslo is completed within four days.",
+            "subject": "completion:parcel delivery from bergen to oslo",
+            "constraint": {
+              "kind": "upper",
+              "lower": null,
+              "upper": "4",
+              "lower_inclusive": false,
+              "upper_inclusive": true
+            },
+            "unit": "days",
+            "period": null,
+            "condition": "",
+            "relation": "duration",
+            "negated": false,
+            "route": null
+          },
+          "aligned_evidence": []
+        },
+        "verification_ms": 1.688000003923662
+      }
+    },
+    {
+      "id": "mixed-scope",
+      "claim": "Sensitivity is 2 percent for production units.",
+      "evidence": [
+        "Sensitivity is 2 percent for prototypes."
+      ],
+      "label": "INSUFFICIENT",
+      "baseline": {
+        "status": "INSUFFICIENT",
+        "method": "structured",
+        "reason": "Cited evidence does not establish the same scoped measurement",
+        "evidence_ids": [],
+        "conflict_ids": [],
+        "cited_passage_support": false,
+        "corpus_conflict": false,
+        "normalization": {
+          "claim": {
+            "original": "Sensitivity is 2 percent for production units.",
+            "subject": "sensitivity",
+            "constraint": {
+              "kind": "exact",
+              "lower": "2",
+              "upper": "2",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            },
+            "unit": "percent",
+            "period": null,
+            "condition": "for production units",
+            "relation": "level",
+            "negated": false,
+            "route": null,
+            "value": "2"
+          },
+          "aligned_evidence": []
+        },
+        "verification_ms": 0.7830000104149804
+      },
+      "recovery": {
+        "status": "INSUFFICIENT",
+        "method": "structured",
+        "reason": "Cited evidence does not establish the same scoped measurement",
+        "evidence_ids": [],
+        "conflict_ids": [],
+        "cited_passage_support": false,
+        "corpus_conflict": false,
+        "normalization": {
+          "claim": {
+            "original": "Sensitivity is 2 percent for production units.",
+            "subject": "sensitivity",
+            "constraint": {
+              "kind": "exact",
+              "lower": "2",
+              "upper": "2",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            },
+            "unit": "percent",
+            "period": null,
+            "condition": "for production units",
+            "relation": "level",
+            "negated": false,
+            "route": null,
+            "value": "2"
+          },
+          "aligned_evidence": []
+        },
+        "verification_ms": 1.5614000003552064
+      }
+    },
+    {
+      "id": "multilingual-conflict",
+      "claim": "Độ sâu của west basin là 6 mét.",
+      "evidence": [
+        "The west basin depth is 6 metres.",
+        "The west basin depth is 7 metres."
+      ],
+      "label": "CONFLICTING",
+      "baseline": {
+        "status": "SUPPORTED",
+        "method": "nli",
+        "reason": "Cited passage supports the claim",
+        "evidence_ids": [
+          "document-0:1:1"
+        ],
+        "conflict_ids": [],
+        "cited_passage_support": true,
+        "corpus_conflict": false,
+        "verification_ms": 1063.055799997528
+      },
+      "recovery": {
+        "status": "CONFLICTING",
+        "method": "recovered_quantity",
+        "reason": "Compared the normalized metric, quantity, scope and relation",
+        "evidence_ids": [
+          "document-0:1:1"
+        ],
+        "conflict_ids": [
+          "document-1:1:1"
+        ],
+        "cited_passage_support": true,
+        "corpus_conflict": true,
+        "normalization": {
+          "claim": {
+            "original": "Độ sâu của west basin là 6 mét.",
+            "subject": "west basin depth",
+            "constraint": {
+              "kind": "exact",
+              "lower": "6",
+              "upper": "6",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            },
+            "unit": "distance",
+            "period": null,
+            "condition": "",
+            "relation": "level",
+            "negated": false,
+            "route": null,
+            "value": "6"
+          },
+          "aligned_evidence": [
+            {
+              "evidence_id": "document-0:1:1",
+              "fact": {
+                "original": "The west basin depth is 6 metres.",
+                "subject": "west basin depth",
+                "constraint": {
+                  "kind": "exact",
+                  "lower": "6",
+                  "upper": "6",
+                  "lower_inclusive": true,
+                  "upper_inclusive": true
+                },
+                "unit": "distance",
+                "period": null,
+                "condition": "",
+                "relation": "level",
+                "negated": false,
+                "route": null,
+                "value": "6"
+              },
+              "relation": "support"
+            },
+            {
+              "evidence_id": "document-1:1:1",
+              "fact": {
+                "original": "The west basin depth is 7 metres.",
+                "subject": "west basin depth",
+                "constraint": {
+                  "kind": "exact",
+                  "lower": "7",
+                  "upper": "7",
+                  "lower_inclusive": true,
+                  "upper_inclusive": true
+                },
+                "unit": "distance",
+                "period": null,
+                "condition": "",
+                "relation": "level",
+                "negated": false,
+                "route": null,
+                "value": "7"
+              },
+              "relation": "oppose"
+            }
+          ]
+        },
+        "verification_ms": 905.9971999959089
+      }
+    },
+    {
+      "id": "contextual-prose",
+      "claim": "Staff members need approval to enter the vault.",
+      "evidence": [
+        "The vault is on the top floor. Only visiting contractors need approval to enter the vault."
+      ],
+      "label": "INSUFFICIENT",
+      "baseline": {
+        "status": "INSUFFICIENT",
+        "method": "nli",
+        "reason": "Cited passages do not establish the claim",
+        "evidence_ids": [],
+        "conflict_ids": [],
+        "cited_passage_support": false,
+        "corpus_conflict": false,
+        "verification_ms": 1773.9433999959147
+      },
+      "recovery": {
+        "status": "INSUFFICIENT",
+        "method": "nli",
+        "reason": "Cited passages do not establish the claim",
+        "evidence_ids": [],
+        "conflict_ids": [],
+        "cited_passage_support": false,
+        "corpus_conflict": false,
+        "verification_ms": 3177.9558999987785
+      }
+    },
+    {
+      "id": "open-ended-prose",
+      "claim": "A field worker examined the radio antenna.",
+      "evidence": [
+        "A field worker inspected the antenna used by the radio. The cable was subsequently labeled."
+      ],
+      "label": "SUPPORTED",
+      "baseline": {
+        "status": "SUPPORTED",
+        "method": "nli",
+        "reason": "Cited passage supports the claim",
+        "evidence_ids": [
+          "document-0:1:1"
+        ],
+        "conflict_ids": [],
+        "cited_passage_support": true,
+        "corpus_conflict": false,
+        "verification_ms": 10099.506099999417
+      },
+      "recovery": {
+        "status": "SUPPORTED",
+        "method": "nli",
+        "reason": "Cited passage supports the claim",
+        "evidence_ids": [
+          "document-0:1:1"
+        ],
+        "conflict_ids": [],
+        "cited_passage_support": true,
+        "corpus_conflict": false,
+        "verification_ms": 1203.3640000008745
+      }
+    }
+  ],
+  "paid_requests": 0,
+  "threshold": 0.9,
+  "nli_revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c"
+}

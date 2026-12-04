@@ -79,6 +79,14 @@ function renderAsk(data, output) {
     node("p", `${data.provider} · ${data.model ?? ""} · ${data.timing_ms.total} ms`, "meta"), citations(data.citations));
   for (const warning of data.warnings ?? []) card.append(node("p", warning));
   output.append(card);
+  if (data.unresolved_claims?.length) {
+    const review = node("article");
+    review.append(node("h2", "Unresolved claims for review"));
+    for (const item of data.unresolved_claims) {
+      review.append(node("p", item.text), node("p", item.reason, "meta"), citations(item.review_sources));
+    }
+    output.append(review);
+  }
   for (const claim of data.claims) output.append(claimCard(claim));
 }
 

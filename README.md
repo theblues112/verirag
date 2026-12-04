@@ -86,3 +86,7 @@ See the recorded run for the evaluated sample sizes. The benchmark measures cros
 The [V2.4 evaluation](docs/evaluation-v24.md) records the frozen multilingual retrieval benchmark, paired generation experiment, and offline verification ablations. Dense retrieval returned the gold document first for all 60 answerable cases. In the live audit, verification and bounded correction yielded 46 complete, correct answers, with no unsupported claims among the 46 answers. The shared unverified draft achieved 58 complete, correct answers and emitted one unsupported claim and one ambiguous claim.
 
 The full verifier classified all 103 offline diagnostic cases correctly. Disabling bilingual factual mapping introduced nine false rejections and one false support. Disabling constraint reasoning introduced 16 false rejections. All 132 regression tests passed. Live false abstention remains a release blocker.
+
+### V2.5 verification recovery
+
+V2.5 adds guarded recovery for multilingual factual paraphrases and uses dense retrieval by default in the tested configuration. All four retrieval modes remain selectable. Strict answering remains the default. Assisted review lists unresolved claims separately with sources for inspection. See the [offline replay and new evaluation cases](docs/evaluation-v25.md).

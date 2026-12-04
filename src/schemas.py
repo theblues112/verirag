@@ -60,13 +60,14 @@ class Selection(BaseModel):
 
 class SearchRequest(Selection):
     question: str = Field(min_length=1, max_length=1200, pattern=r"\S")
-    mode: Mode = Field(default="hybrid_rerank", validation_alias=AliasChoices("mode", "retrieval_mode"))
+    mode: Mode = Field(default="dense", validation_alias=AliasChoices("mode", "retrieval_mode"))
     expansion: Expansion = "off"
     top_k: int = Field(default=5, ge=1, le=20)
 
 
 class AskRequest(SearchRequest):
     response_language: Literal["auto", "en", "vi"] = "auto"
+    answering_mode: Literal["strict", "assisted"] = "strict"
 
 
 class VerifyRequest(Selection):

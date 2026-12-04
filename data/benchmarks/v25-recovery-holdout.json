@@ -1,0 +1,19 @@
+{
+  "description": "Post-implementation evaluation. Each label was assigned from the original evidence before running the fixed verifier.",
+  "cases": [
+    {"id":"mass-warehouse","claim":"Khối lượng của calibration package là 2 kg.","evidence":["The calibration package weighs 2000 grams."],"label":"SUPPORTED"},
+    {"id":"new-route","claim":"Parcel delivery from Bergen to Oslo is completed within five days.","evidence":["Bưu kiện gửi từ Bergen đến Oslo được giao trong vòng năm ngày."],"label":"SUPPORTED"},
+    {"id":"clock-half-hour","claim":"Ca trực begins at 7:30 p.m.","evidence":["Ca trực bắt đầu lúc 7 giờ 30 phút tối."],"label":"SUPPORTED"},
+    {"id":"date-month-order","claim":"The discount expires on April 28.","evidence":["The discount hết hạn vào ngày 28 tháng Tư."],"label":"SUPPORTED"},
+    {"id":"narrative-frequency","claim":"Dew sensor lấy mẫu mỗi 4 phút một lần.","evidence":["Sampling interval of the dew sensor is 4 minutes."],"label":"SUPPORTED"},
+    {"id":"timezone","claim":"Ca trực begins at 7:30 p.m. UTC.","evidence":["Ca trực bắt đầu lúc 7 giờ 30 phút tối ICT."],"label":"INSUFFICIENT"},
+    {"id":"exception","claim":"Parcel delivery from Bergen to Oslo is completed within five days.","evidence":["Bưu kiện gửi từ Bergen đến Oslo được giao trong vòng năm ngày. Ngoại trừ các đơn cuối tuần."],"label":"INSUFFICIENT"},
+    {"id":"negation-transfer","claim":"Pressure is 5 percent.","evidence":["Áp suất không phải là 5 phần trăm."],"label":"CONTRADICTED"},
+    {"id":"role-reversal","claim":"Parcel delivery from Oslo to Bergen is completed within five days.","evidence":["Bưu kiện gửi từ Bergen đến Oslo được giao trong vòng năm ngày."],"label":"INSUFFICIENT"},
+    {"id":"stronger-bound","claim":"Parcel delivery from Bergen to Oslo is completed within four days.","evidence":["Bưu kiện gửi từ Bergen đến Oslo được giao trong vòng năm ngày."],"label":"INSUFFICIENT"},
+    {"id":"mixed-scope","claim":"Sensitivity is 2 percent for production units.","evidence":["Sensitivity is 2 percent for prototypes."],"label":"INSUFFICIENT"},
+    {"id":"multilingual-conflict","claim":"Độ sâu của west basin là 6 mét.","evidence":["The west basin depth is 6 metres.","The west basin depth is 7 metres."],"label":"CONFLICTING"},
+    {"id":"contextual-prose","claim":"Staff members need approval to enter the vault.","evidence":["The vault is on the top floor. Only visiting contractors need approval to enter the vault."],"label":"INSUFFICIENT"},
+    {"id":"open-ended-prose","claim":"A field worker examined the radio antenna.","evidence":["A field worker inspected the antenna used by the radio. The cable was subsequently labeled."],"label":"SUPPORTED"}
+  ]
+}

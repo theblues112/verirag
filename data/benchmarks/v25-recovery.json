@@ -1,0 +1,28 @@
+{
+  "description": "New diagnostic labels assigned by evidence entailment before local scoring. Kept separate from the frozen V2 benchmark.",
+  "cases": [
+    {"id":"depth","claim":"Độ sâu của intake reservoir là 4 mét.","evidence":["The intake reservoir depth is 4 metres."],"label":"SUPPORTED"},
+    {"id":"mass","claim":"The inspection package weighs 3500 g.","evidence":["Khối lượng của inspection package là 3,5 kg."],"label":"SUPPORTED"},
+    {"id":"night-window","claim":"Backup bắt đầu lúc 8 giờ tối.","evidence":["Backup begins at 8 p.m."],"label":"SUPPORTED"},
+    {"id":"noon","claim":"Máy phát bắt đầu lúc 12 giờ trưa.","evidence":["Máy phát starts at noon."],"label":"SUPPORTED"},
+    {"id":"anniversary","claim":"The permit expires on March 3.","evidence":["The permit hết hạn vào ngày 3 tháng Ba."],"label":"SUPPORTED"},
+    {"id":"retention","claim":"Access logs are retained for 45 days.","evidence":["Retention period của access logs là 45 ngày."],"label":"SUPPORTED"},
+    {"id":"frequency","claim":"Cảm biến nhiệt độ lấy mẫu mỗi 3 phút một lần.","evidence":["Temperature sensor sampling interval is 3 minutes."],"label":"SUPPORTED"},
+    {"id":"route-bound","claim":"Package delivery from Lima to Cusco is completed within three days.","evidence":["Bưu kiện gửi từ Lima đến Cusco được giao trong vòng ba ngày."],"label":"SUPPORTED"},
+    {"id":"wrong-entity","claim":"Độ sâu của outlet reservoir là 4 mét.","evidence":["The intake reservoir depth is 4 metres."],"label":"INSUFFICIENT"},
+    {"id":"wrong-property","claim":"Chiều dài của intake reservoir là 4 mét.","evidence":["The intake reservoir depth is 4 metres."],"label":"INSUFFICIENT"},
+    {"id":"wrong-unit","claim":"Độ sâu của intake reservoir là 4 cm.","evidence":["The intake reservoir depth is 4 metres."],"label":"CONTRADICTED"},
+    {"id":"wrong-date","claim":"The permit expires on March 6.","evidence":["The permit hết hạn vào ngày 3 tháng Ba."],"label":"INSUFFICIENT"},
+    {"id":"wrong-hour","claim":"Backup bắt đầu lúc 8 giờ sáng.","evidence":["Backup begins at 8 p.m."],"label":"INSUFFICIENT"},
+    {"id":"unknown-year","claim":"The permit expires on March 3, 2028.","evidence":["The permit hết hạn vào ngày 3 tháng Ba."],"label":"INSUFFICIENT"},
+    {"id":"strict-bound","claim":"Package delivery from Lima to Cusco is completed under three days.","evidence":["Bưu kiện gửi từ Lima đến Cusco được giao trong vòng ba ngày."],"label":"INSUFFICIENT"},
+    {"id":"route-change","claim":"Package delivery from Cusco to Lima is completed within three days.","evidence":["Bưu kiện gửi từ Lima đến Cusco được giao trong vòng ba ngày."],"label":"INSUFFICIENT"},
+    {"id":"conditional","claim":"Access logs are retained for 45 days.","evidence":["Retention period của access logs là 45 ngày. This applies only to administrators."],"label":"INSUFFICIENT"},
+    {"id":"negated","claim":"The inspection package weighs 3500 g.","evidence":["Khối lượng của inspection package không phải là 3,5 kg."],"label":"CONTRADICTED"},
+    {"id":"causal","claim":"The inspection package weighs 3500 g because it contains a battery.","evidence":["Khối lượng của inspection package là 3,5 kg."],"label":"INSUFFICIENT"},
+    {"id":"ambiguous-decimal","claim":"The inspection package weighs 3500 g.","evidence":["Khối lượng của inspection package là 3,500 kg."],"label":"INSUFFICIENT"},
+    {"id":"conflict","claim":"Độ sâu của intake reservoir là 4 mét.","evidence":["The intake reservoir depth is 4 metres.","The intake reservoir depth is 5 metres."],"label":"CONFLICTING"},
+    {"id":"clock-conflict","claim":"Backup bắt đầu lúc 8 giờ tối.","evidence":["Backup begins at 8 p.m.","Backup begins at 9 p.m."],"label":"CONFLICTING"},
+    {"id":"uncited","claim":"The inspection package weighs 3500 g.","evidence":["Khối lượng của inspection package là 3,5 kg."],"label":"INSUFFICIENT","citation":"invalid"}
+  ]
+}
