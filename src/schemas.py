@@ -68,6 +68,7 @@ class SearchRequest(Selection):
 class AskRequest(SearchRequest):
     response_language: Literal["auto", "en", "vi"] = "auto"
     answering_mode: Literal["strict", "assisted"] = "strict"
+    architecture: Literal["v27", "evidence_first"] = "v27"
 
 
 class VerifyRequest(Selection):

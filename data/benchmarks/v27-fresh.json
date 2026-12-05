@@ -1,0 +1,116 @@
+[
+  {
+    "id": "pgsql-lock-en",
+    "group": "postgresql",
+    "url": "https://www.postgresql.org/docs/17/sql-vacuum.html",
+    "version": "17",
+    "section": "Description",
+    "sources": [
+      "This form is much slower and requires an ACCESS EXCLUSIVE lock on each table while it is being processed."
+    ],
+    "claim": "VACUUM FULL needs an ACCESS EXCLUSIVE lock on the table it is processing.",
+    "label": "SUPPORTED",
+    "context": "PostgreSQL 17 — VACUUM FULL"
+  },
+  {
+    "id": "pgsql-lock-vi",
+    "group": "postgresql",
+    "url": "https://www.postgresql.org/docs/17/sql-vacuum.html",
+    "version": "17",
+    "section": "Description",
+    "sources": [
+      "This form is much slower and requires an ACCESS EXCLUSIVE lock on each table while it is being processed."
+    ],
+    "claim": "Khi chạy VACUUM FULL, PostgreSQL cần khóa ACCESS EXCLUSIVE trên từng bảng đang được xử lý.",
+    "label": "SUPPORTED",
+    "context": "PostgreSQL 17 — VACUUM FULL"
+  },
+  {
+    "id": "pgsql-lock-overreach",
+    "group": "postgresql",
+    "url": "https://www.postgresql.org/docs/17/sql-vacuum.html",
+    "version": "17",
+    "section": "Description",
+    "sources": [
+      "This form is much slower and requires an ACCESS EXCLUSIVE lock on each table while it is being processed."
+    ],
+    "claim": "VACUUM FULL locks every table in the database at the same time.",
+    "label": "INSUFFICIENT",
+    "context": "PostgreSQL 17 — VACUUM FULL"
+  },
+  {
+    "id": "rfc-404-en",
+    "group": "rfc-editor",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.5",
+    "version": "RFC 9110 (2022)",
+    "section": "15.5.5",
+    "sources": [
+      "A 404 status code does not indicate whether this lack of representation is temporary or permanent."
+    ],
+    "claim": "A 404 response by itself does not tell a client whether the missing representation will return.",
+    "label": "SUPPORTED"
+  },
+  {
+    "id": "rfc-404-vi",
+    "group": "rfc-editor",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.5",
+    "version": "RFC 9110 (2022)",
+    "section": "15.5.5",
+    "sources": [
+      "A 404 status code does not indicate whether this lack of representation is temporary or permanent."
+    ],
+    "claim": "Mã 404 không cho biết tình trạng thiếu representation là tạm thời hay vĩnh viễn.",
+    "label": "SUPPORTED"
+  },
+  {
+    "id": "rfc-404-polarity",
+    "group": "rfc-editor",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.5",
+    "version": "RFC 9110 (2022)",
+    "section": "15.5.5",
+    "sources": [
+      "A 404 status code does not indicate whether this lack of representation is temporary or permanent."
+    ],
+    "claim": "The 404 status code tells a client that the representation is permanently gone.",
+    "label": "CONTRADICTED"
+  },
+  {
+    "id": "apache-license-vi",
+    "group": "apache",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "version": "2.0 (January 2004)",
+    "section": "4(a)",
+    "sources": [
+      "You must give any other recipients of the Work or Derivative Works a copy of this License"
+    ],
+    "claim": "Theo Apache License 2.0, người nhận tác phẩm phái sinh phải được cung cấp một bản giấy phép.",
+    "label": "SUPPORTED",
+    "context": "Apache License 2.0 — Redistribution"
+  },
+  {
+    "id": "apache-license-mixed",
+    "group": "apache",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "version": "2.0 (January 2004)",
+    "section": "4(a)",
+    "sources": [
+      "You must give any other recipients of the Work or Derivative Works a copy of this License"
+    ],
+    "claim": "Khi distribute Derivative Works, phải gửi cho recipients một bản Apache License 2.0.",
+    "label": "SUPPORTED",
+    "context": "Apache License 2.0 — Redistribution"
+  },
+  {
+    "id": "apache-license-false",
+    "group": "apache",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "version": "2.0 (January 2004)",
+    "section": "4(a)",
+    "sources": [
+      "You must give any other recipients of the Work or Derivative Works a copy of this License"
+    ],
+    "claim": "A paid support contract is mandatory for distributing a derivative work under Apache License 2.0.",
+    "label": "INSUFFICIENT",
+    "context": "Apache License 2.0 — Redistribution"
+  }
+]

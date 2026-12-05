@@ -1,0 +1,5049 @@
+{
+  "label_author": "Single bilingual assistant curator",
+  "independent_review": false,
+  "passage_limit_per_source": 64,
+  "dev_source_groups": [
+    "dfvn",
+    "pho",
+    "python",
+    "vinuni"
+  ],
+  "test_source_groups": [
+    "dntu",
+    "fpt",
+    "hatien",
+    "hdu",
+    "k-probe",
+    "k-svc",
+    "nist-ai",
+    "nist-csf",
+    "tdtu",
+    "vinamilk",
+    "viso",
+    "vn-digital",
+    "vncore",
+    "wikimedia"
+  ],
+  "questions": [
+    {
+      "id": "test-11-en",
+      "group": "test-11",
+      "question": "How many credits are required across the entire DNTU English Language curriculum?",
+      "language": "en",
+      "target_language": "mixed",
+      "pair": "en->mixed",
+      "domain": "university",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Dong Nai Technology University's English Language curriculum requires 122 accumulated credits.",
+      "claims": [
+        {
+          "claim": "Dong Nai Technology University's English Language curriculum requires 122 accumulated credits.",
+          "evidence": [
+            "dntu:006"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dntu:006",
+          "document_id": "dntu",
+          "version": "Kiểm kê công khai Ngôn ngữ Anh",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "6f8f4fc746e90e6232f614a3845236ae88e8cff807c8b71e43aef2c735330615"
+        }
+      ]
+    },
+    {
+      "id": "test-11-vi",
+      "group": "test-11",
+      "question": "Ngành Ngôn ngữ Anh của Đại học Công nghệ Đồng Nai yêu cầu tích lũy bao nhiêu tín chỉ?",
+      "language": "vi",
+      "target_language": "mixed",
+      "pair": "vi->mixed",
+      "domain": "university",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Dong Nai Technology University's English Language curriculum requires 122 accumulated credits.",
+      "claims": [
+        {
+          "claim": "Dong Nai Technology University's English Language curriculum requires 122 accumulated credits.",
+          "evidence": [
+            "dntu:006"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dntu:006",
+          "document_id": "dntu",
+          "version": "Kiểm kê công khai Ngôn ngữ Anh",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "6f8f4fc746e90e6232f614a3845236ae88e8cff807c8b71e43aef2c735330615"
+        }
+      ]
+    },
+    {
+      "id": "test-11-mixed",
+      "group": "test-11",
+      "question": "Tổng số credits cần accumulate để xong chương trình English Language ở DNTU là bao nhiêu?",
+      "language": "mixed",
+      "target_language": "mixed",
+      "pair": "mixed->mixed",
+      "domain": "university",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Dong Nai Technology University's English Language curriculum requires 122 accumulated credits.",
+      "claims": [
+        {
+          "claim": "Dong Nai Technology University's English Language curriculum requires 122 accumulated credits.",
+          "evidence": [
+            "dntu:006"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dntu:006",
+          "document_id": "dntu",
+          "version": "Kiểm kê công khai Ngôn ngữ Anh",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "6f8f4fc746e90e6232f614a3845236ae88e8cff807c8b71e43aef2c735330615"
+        }
+      ]
+    },
+    {
+      "id": "test-12-en",
+      "group": "test-12",
+      "question": "How are compulsory and elective credits split in semester one of DNTU's English Language program?",
+      "language": "en",
+      "target_language": "mixed",
+      "pair": "en->mixed",
+      "domain": "university",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "The first semester requires 16 compulsory credits. The first semester requires three elective credits.",
+      "claims": [
+        {
+          "claim": "The first semester requires 16 compulsory credits.",
+          "evidence": [
+            "dntu:008"
+          ]
+        },
+        {
+          "claim": "The first semester requires three elective credits.",
+          "evidence": [
+            "dntu:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dntu:008",
+          "document_id": "dntu",
+          "version": "Kiểm kê công khai Ngôn ngữ Anh",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "29e54c85abc458871a685fae0551bb9262739d52399296c473cd2855bef9847a"
+        }
+      ]
+    },
+    {
+      "id": "test-12-vi",
+      "group": "test-12",
+      "question": "Học kỳ một của ngành Ngôn ngữ Anh tại DNTU gồm bao nhiêu tín chỉ bắt buộc và tự chọn?",
+      "language": "vi",
+      "target_language": "mixed",
+      "pair": "vi->mixed",
+      "domain": "university",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "The first semester requires 16 compulsory credits. The first semester requires three elective credits.",
+      "claims": [
+        {
+          "claim": "The first semester requires 16 compulsory credits.",
+          "evidence": [
+            "dntu:008"
+          ]
+        },
+        {
+          "claim": "The first semester requires three elective credits.",
+          "evidence": [
+            "dntu:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dntu:008",
+          "document_id": "dntu",
+          "version": "Kiểm kê công khai Ngôn ngữ Anh",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "29e54c85abc458871a685fae0551bb9262739d52399296c473cd2855bef9847a"
+        }
+      ]
+    },
+    {
+      "id": "test-12-mixed",
+      "group": "test-12",
+      "question": "Kỳ đầu của ngành English Language ở DNTU chia compulsory và elective credits thế nào?",
+      "language": "mixed",
+      "target_language": "mixed",
+      "pair": "mixed->mixed",
+      "domain": "university",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "The first semester requires 16 compulsory credits. The first semester requires three elective credits.",
+      "claims": [
+        {
+          "claim": "The first semester requires 16 compulsory credits.",
+          "evidence": [
+            "dntu:008"
+          ]
+        },
+        {
+          "claim": "The first semester requires three elective credits.",
+          "evidence": [
+            "dntu:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dntu:008",
+          "document_id": "dntu",
+          "version": "Kiểm kê công khai Ngôn ngữ Anh",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "29e54c85abc458871a685fae0551bb9262739d52399296c473cd2855bef9847a"
+        }
+      ]
+    },
+    {
+      "id": "test-13-en",
+      "group": "test-13",
+      "question": "Compare the credits for English Grammar and English Pronunciation in DNTU's curriculum.",
+      "language": "en",
+      "target_language": "mixed",
+      "pair": "en->mixed",
+      "domain": "university",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "English Grammar is three credits. English Pronunciation is three credits.",
+      "claims": [
+        {
+          "claim": "English Grammar is three credits.",
+          "evidence": [
+            "dntu:014"
+          ]
+        },
+        {
+          "claim": "English Pronunciation is three credits.",
+          "evidence": [
+            "dntu:015"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dntu:014",
+          "document_id": "dntu",
+          "version": "Kiểm kê công khai Ngôn ngữ Anh",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "c62f56ab6821beaae7ee6c9b36dce066839feafdd5f93c83d142bdb4347def65"
+        },
+        {
+          "id": "dntu:015",
+          "document_id": "dntu",
+          "version": "Kiểm kê công khai Ngôn ngữ Anh",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "444b4520a4909471fb6d549b6d36dd098bcea10548d2afef8c53a8467e763a86"
+        }
+      ]
+    },
+    {
+      "id": "test-13-vi",
+      "group": "test-13",
+      "question": "So sánh số tín chỉ của Ngữ pháp tiếng Anh và Ngữ âm tiếng Anh trong chương trình DNTU.",
+      "language": "vi",
+      "target_language": "mixed",
+      "pair": "vi->mixed",
+      "domain": "university",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "English Grammar is three credits. English Pronunciation is three credits.",
+      "claims": [
+        {
+          "claim": "English Grammar is three credits.",
+          "evidence": [
+            "dntu:014"
+          ]
+        },
+        {
+          "claim": "English Pronunciation is three credits.",
+          "evidence": [
+            "dntu:015"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dntu:014",
+          "document_id": "dntu",
+          "version": "Kiểm kê công khai Ngôn ngữ Anh",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "c62f56ab6821beaae7ee6c9b36dce066839feafdd5f93c83d142bdb4347def65"
+        },
+        {
+          "id": "dntu:015",
+          "document_id": "dntu",
+          "version": "Kiểm kê công khai Ngôn ngữ Anh",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "444b4520a4909471fb6d549b6d36dd098bcea10548d2afef8c53a8467e763a86"
+        }
+      ]
+    },
+    {
+      "id": "test-13-mixed",
+      "group": "test-13",
+      "question": "Ở DNTU, English Grammar với English Pronunciation có cùng số credits không?",
+      "language": "mixed",
+      "target_language": "mixed",
+      "pair": "mixed->mixed",
+      "domain": "university",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "English Grammar is three credits. English Pronunciation is three credits.",
+      "claims": [
+        {
+          "claim": "English Grammar is three credits.",
+          "evidence": [
+            "dntu:014"
+          ]
+        },
+        {
+          "claim": "English Pronunciation is three credits.",
+          "evidence": [
+            "dntu:015"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dntu:014",
+          "document_id": "dntu",
+          "version": "Kiểm kê công khai Ngôn ngữ Anh",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "c62f56ab6821beaae7ee6c9b36dce066839feafdd5f93c83d142bdb4347def65"
+        },
+        {
+          "id": "dntu:015",
+          "document_id": "dntu",
+          "version": "Kiểm kê công khai Ngôn ngữ Anh",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "444b4520a4909471fb6d549b6d36dd098bcea10548d2afef8c53a8467e763a86"
+        }
+      ]
+    },
+    {
+      "id": "test-14-en",
+      "group": "test-14",
+      "question": "What are the two language proficiency levels named in Hong Duc University's PO3?",
+      "language": "en",
+      "target_language": "vi",
+      "pair": "en->vi",
+      "domain": "university",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Hong Duc University's English Language outcome PO3 sets English proficiency at level 5. PO3 sets the second foreign language at level 3.",
+      "claims": [
+        {
+          "claim": "Hong Duc University's English Language outcome PO3 sets English proficiency at level 5.",
+          "evidence": [
+            "hdu:008"
+          ]
+        },
+        {
+          "claim": "PO3 sets the second foreign language at level 3.",
+          "evidence": [
+            "hdu:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "hdu:008",
+          "document_id": "hdu",
+          "version": "2023 curriculum",
+          "page": 3,
+          "section": "Source PDF page 3",
+          "text_sha256": "b9c9ec3b0324d08b4e88c9fccb8cd604f2090e0c83a487a12887a5eb1da85d02"
+        }
+      ]
+    },
+    {
+      "id": "test-14-vi",
+      "group": "test-14",
+      "question": "Chuẩn PO3 của ngành Ngôn ngữ Anh trường Hồng Đức quy định hai ngoại ngữ đạt bậc mấy?",
+      "language": "vi",
+      "target_language": "vi",
+      "pair": "vi->vi",
+      "domain": "university",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Hong Duc University's English Language outcome PO3 sets English proficiency at level 5. PO3 sets the second foreign language at level 3.",
+      "claims": [
+        {
+          "claim": "Hong Duc University's English Language outcome PO3 sets English proficiency at level 5.",
+          "evidence": [
+            "hdu:008"
+          ]
+        },
+        {
+          "claim": "PO3 sets the second foreign language at level 3.",
+          "evidence": [
+            "hdu:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "hdu:008",
+          "document_id": "hdu",
+          "version": "2023 curriculum",
+          "page": 3,
+          "section": "Source PDF page 3",
+          "text_sha256": "b9c9ec3b0324d08b4e88c9fccb8cd604f2090e0c83a487a12887a5eb1da85d02"
+        }
+      ]
+    },
+    {
+      "id": "test-14-mixed",
+      "group": "test-14",
+      "question": "Theo PO3 của Hồng Đức, English proficiency và ngoại ngữ thứ hai phải đạt bậc nào?",
+      "language": "mixed",
+      "target_language": "vi",
+      "pair": "mixed->vi",
+      "domain": "university",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Hong Duc University's English Language outcome PO3 sets English proficiency at level 5. PO3 sets the second foreign language at level 3.",
+      "claims": [
+        {
+          "claim": "Hong Duc University's English Language outcome PO3 sets English proficiency at level 5.",
+          "evidence": [
+            "hdu:008"
+          ]
+        },
+        {
+          "claim": "PO3 sets the second foreign language at level 3.",
+          "evidence": [
+            "hdu:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "hdu:008",
+          "document_id": "hdu",
+          "version": "2023 curriculum",
+          "page": 3,
+          "section": "Source PDF page 3",
+          "text_sha256": "b9c9ec3b0324d08b4e88c9fccb8cd604f2090e0c83a487a12887a5eb1da85d02"
+        }
+      ]
+    },
+    {
+      "id": "test-15-en",
+      "group": "test-15",
+      "question": "What practical competency does PLO7 describe for Hong Duc University's English Language program?",
+      "language": "en",
+      "target_language": "vi",
+      "pair": "en->vi",
+      "domain": "university",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "PLO7 concerns applying translation theory and methods to translation and interpreting tasks.",
+      "claims": [
+        {
+          "claim": "PLO7 concerns applying translation theory and methods to translation and interpreting tasks.",
+          "evidence": [
+            "hdu:013"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "hdu:013",
+          "document_id": "hdu",
+          "version": "2023 curriculum",
+          "page": 4,
+          "section": "Source PDF page 4",
+          "text_sha256": "1bd6ba1da7d13abc4538eaf233e06cf86b05a8dd348569559ea3e065fd132f2c"
+        }
+      ]
+    },
+    {
+      "id": "test-15-vi",
+      "group": "test-15",
+      "question": "Chuẩn đầu ra PLO7 của ngành Ngôn ngữ Anh tại Hồng Đức nhấn mạnh năng lực gì?",
+      "language": "vi",
+      "target_language": "vi",
+      "pair": "vi->vi",
+      "domain": "university",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "PLO7 concerns applying translation theory and methods to translation and interpreting tasks.",
+      "claims": [
+        {
+          "claim": "PLO7 concerns applying translation theory and methods to translation and interpreting tasks.",
+          "evidence": [
+            "hdu:013"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "hdu:013",
+          "document_id": "hdu",
+          "version": "2023 curriculum",
+          "page": 4,
+          "section": "Source PDF page 4",
+          "text_sha256": "1bd6ba1da7d13abc4538eaf233e06cf86b05a8dd348569559ea3e065fd132f2c"
+        }
+      ]
+    },
+    {
+      "id": "test-15-mixed",
+      "group": "test-15",
+      "question": "PLO7 ở Hồng Đức yêu cầu áp dụng theory và methods vào task chuyên môn nào?",
+      "language": "mixed",
+      "target_language": "vi",
+      "pair": "mixed->vi",
+      "domain": "university",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "PLO7 concerns applying translation theory and methods to translation and interpreting tasks.",
+      "claims": [
+        {
+          "claim": "PLO7 concerns applying translation theory and methods to translation and interpreting tasks.",
+          "evidence": [
+            "hdu:013"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "hdu:013",
+          "document_id": "hdu",
+          "version": "2023 curriculum",
+          "page": 4,
+          "section": "Source PDF page 4",
+          "text_sha256": "1bd6ba1da7d13abc4538eaf233e06cf86b05a8dd348569559ea3e065fd132f2c"
+        }
+      ]
+    },
+    {
+      "id": "test-16-en",
+      "group": "test-16",
+      "question": "Give the total credits for DNTU English Language and the second-language level in Hong Duc's PO3.",
+      "language": "en",
+      "target_language": "mixed",
+      "pair": "en->mixed",
+      "domain": "university",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "DNTU's English Language curriculum totals 122 credits. Hong Duc's PO3 expects level 3 in the second foreign language.",
+      "claims": [
+        {
+          "claim": "DNTU's English Language curriculum totals 122 credits.",
+          "evidence": [
+            "dntu:006"
+          ]
+        },
+        {
+          "claim": "Hong Duc's PO3 expects level 3 in the second foreign language.",
+          "evidence": [
+            "hdu:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dntu:006",
+          "document_id": "dntu",
+          "version": "Kiểm kê công khai Ngôn ngữ Anh",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "6f8f4fc746e90e6232f614a3845236ae88e8cff807c8b71e43aef2c735330615"
+        },
+        {
+          "id": "hdu:008",
+          "document_id": "hdu",
+          "version": "2023 curriculum",
+          "page": 3,
+          "section": "Source PDF page 3",
+          "text_sha256": "b9c9ec3b0324d08b4e88c9fccb8cd604f2090e0c83a487a12887a5eb1da85d02"
+        }
+      ]
+    },
+    {
+      "id": "test-16-vi",
+      "group": "test-16",
+      "question": "Nêu tổng tín chỉ ngành Ngôn ngữ Anh tại DNTU và bậc ngoại ngữ thứ hai theo PO3 của Hồng Đức.",
+      "language": "vi",
+      "target_language": "mixed",
+      "pair": "vi->mixed",
+      "domain": "university",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "DNTU's English Language curriculum totals 122 credits. Hong Duc's PO3 expects level 3 in the second foreign language.",
+      "claims": [
+        {
+          "claim": "DNTU's English Language curriculum totals 122 credits.",
+          "evidence": [
+            "dntu:006"
+          ]
+        },
+        {
+          "claim": "Hong Duc's PO3 expects level 3 in the second foreign language.",
+          "evidence": [
+            "hdu:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dntu:006",
+          "document_id": "dntu",
+          "version": "Kiểm kê công khai Ngôn ngữ Anh",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "6f8f4fc746e90e6232f614a3845236ae88e8cff807c8b71e43aef2c735330615"
+        },
+        {
+          "id": "hdu:008",
+          "document_id": "hdu",
+          "version": "2023 curriculum",
+          "page": 3,
+          "section": "Source PDF page 3",
+          "text_sha256": "b9c9ec3b0324d08b4e88c9fccb8cd604f2090e0c83a487a12887a5eb1da85d02"
+        }
+      ]
+    },
+    {
+      "id": "test-16-mixed",
+      "group": "test-16",
+      "question": "Ngành English Language ở DNTU cần tổng bao nhiêu credits, còn second language theo PO3 Hồng Đức đạt bậc mấy?",
+      "language": "mixed",
+      "target_language": "mixed",
+      "pair": "mixed->mixed",
+      "domain": "university",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "DNTU's English Language curriculum totals 122 credits. Hong Duc's PO3 expects level 3 in the second foreign language.",
+      "claims": [
+        {
+          "claim": "DNTU's English Language curriculum totals 122 credits.",
+          "evidence": [
+            "dntu:006"
+          ]
+        },
+        {
+          "claim": "Hong Duc's PO3 expects level 3 in the second foreign language.",
+          "evidence": [
+            "hdu:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dntu:006",
+          "document_id": "dntu",
+          "version": "Kiểm kê công khai Ngôn ngữ Anh",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "6f8f4fc746e90e6232f614a3845236ae88e8cff807c8b71e43aef2c735330615"
+        },
+        {
+          "id": "hdu:008",
+          "document_id": "hdu",
+          "version": "2023 curriculum",
+          "page": 3,
+          "section": "Source PDF page 3",
+          "text_sha256": "b9c9ec3b0324d08b4e88c9fccb8cd604f2090e0c83a487a12887a5eb1da85d02"
+        }
+      ]
+    },
+    {
+      "id": "test-17-en",
+      "group": "test-17",
+      "question": "What 2024 net export revenue does Vinamilk report?",
+      "language": "en",
+      "target_language": "vi",
+      "pair": "en->vi",
+      "domain": "annual_report",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Vinamilk's net export revenue in 2024 was VND 5,664 billion.",
+      "claims": [
+        {
+          "claim": "Vinamilk's net export revenue in 2024 was VND 5,664 billion.",
+          "evidence": [
+            "vnm-vi:035"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vnm-vi:035",
+          "document_id": "vnm-vi",
+          "version": "FY2024",
+          "page": 47,
+          "section": "Source PDF page 47",
+          "text_sha256": "f53872c6c773ea288ac54cf2fc498f8a6aad3d381ca1315306969ede16f84b04"
+        }
+      ]
+    },
+    {
+      "id": "test-17-vi",
+      "group": "test-17",
+      "question": "Doanh thu thuần xuất khẩu năm 2024 của Vinamilk đạt bao nhiêu?",
+      "language": "vi",
+      "target_language": "vi",
+      "pair": "vi->vi",
+      "domain": "annual_report",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Vinamilk's net export revenue in 2024 was VND 5,664 billion.",
+      "claims": [
+        {
+          "claim": "Vinamilk's net export revenue in 2024 was VND 5,664 billion.",
+          "evidence": [
+            "vnm-vi:035"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vnm-vi:035",
+          "document_id": "vnm-vi",
+          "version": "FY2024",
+          "page": 47,
+          "section": "Source PDF page 47",
+          "text_sha256": "f53872c6c773ea288ac54cf2fc498f8a6aad3d381ca1315306969ede16f84b04"
+        }
+      ]
+    },
+    {
+      "id": "test-17-mixed",
+      "group": "test-17",
+      "question": "Net export revenue 2024 của Vinamilk là bao nhiêu tỷ đồng?",
+      "language": "mixed",
+      "target_language": "vi",
+      "pair": "mixed->vi",
+      "domain": "annual_report",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Vinamilk's net export revenue in 2024 was VND 5,664 billion.",
+      "claims": [
+        {
+          "claim": "Vinamilk's net export revenue in 2024 was VND 5,664 billion.",
+          "evidence": [
+            "vnm-vi:035"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vnm-vi:035",
+          "document_id": "vnm-vi",
+          "version": "FY2024",
+          "page": 47,
+          "section": "Source PDF page 47",
+          "text_sha256": "f53872c6c773ea288ac54cf2fc498f8a6aad3d381ca1315306969ede16f84b04"
+        }
+      ]
+    },
+    {
+      "id": "test-18-en",
+      "group": "test-18",
+      "question": "What lower bound does Vinamilk give for its trade promotion programs in 2024?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "annual_report",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Vinamilk carried out more than 26 trade promotion programs in 2024.",
+      "claims": [
+        {
+          "claim": "Vinamilk carried out more than 26 trade promotion programs in 2024.",
+          "evidence": [
+            "vnm-en:030"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vnm-en:030",
+          "document_id": "vnm-en",
+          "version": "FY2024",
+          "page": 47,
+          "section": "Source PDF page 47",
+          "text_sha256": "24d4623ca8375da24f1e95ece78707cace3041e32f8a8a9a10a6f254484351d1"
+        }
+      ]
+    },
+    {
+      "id": "test-18-vi",
+      "group": "test-18",
+      "question": "Vinamilk cho biết đã thực hiện hơn bao nhiêu chương trình xúc tiến thương mại trong năm 2024?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "annual_report",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Vinamilk carried out more than 26 trade promotion programs in 2024.",
+      "claims": [
+        {
+          "claim": "Vinamilk carried out more than 26 trade promotion programs in 2024.",
+          "evidence": [
+            "vnm-en:030"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vnm-en:030",
+          "document_id": "vnm-en",
+          "version": "FY2024",
+          "page": 47,
+          "section": "Source PDF page 47",
+          "text_sha256": "24d4623ca8375da24f1e95ece78707cace3041e32f8a8a9a10a6f254484351d1"
+        }
+      ]
+    },
+    {
+      "id": "test-18-mixed",
+      "group": "test-18",
+      "question": "Số trade promotion programs năm 2024 của Vinamilk vượt mốc bao nhiêu?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "annual_report",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Vinamilk carried out more than 26 trade promotion programs in 2024.",
+      "claims": [
+        {
+          "claim": "Vinamilk carried out more than 26 trade promotion programs in 2024.",
+          "evidence": [
+            "vnm-en:030"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vnm-en:030",
+          "document_id": "vnm-en",
+          "version": "FY2024",
+          "page": 47,
+          "section": "Source PDF page 47",
+          "text_sha256": "24d4623ca8375da24f1e95ece78707cace3041e32f8a8a9a10a6f254484351d1"
+        }
+      ]
+    },
+    {
+      "id": "test-19-en",
+      "group": "test-19",
+      "question": "How many markets had Vinamilk products reached in total and how many new countries did it add?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "annual_report",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Vinamilk-branded products had reached 63 countries and territories. Vinamilk expanded exports to three new countries.",
+      "claims": [
+        {
+          "claim": "Vinamilk-branded products had reached 63 countries and territories.",
+          "evidence": [
+            "vnm-en:028"
+          ]
+        },
+        {
+          "claim": "Vinamilk expanded exports to three new countries.",
+          "evidence": [
+            "vnm-en:032"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vnm-en:028",
+          "document_id": "vnm-en",
+          "version": "FY2024",
+          "page": 47,
+          "section": "Source PDF page 47",
+          "text_sha256": "078e39fed540b90b03e1637f98994bdbbcdeb502b9648ebe4b8abf5896adc686"
+        },
+        {
+          "id": "vnm-en:032",
+          "document_id": "vnm-en",
+          "version": "FY2024",
+          "page": 47,
+          "section": "Source PDF page 47",
+          "text_sha256": "6a6acb941f499b24810c23b6f257658c71a184c2c8f23ee14c21c354d77bb109"
+        }
+      ]
+    },
+    {
+      "id": "test-19-vi",
+      "group": "test-19",
+      "question": "Sản phẩm Vinamilk đã xuất khẩu đến bao nhiêu quốc gia và vùng lãnh thổ, và hãng mở thêm bao nhiêu nước?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "annual_report",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Vinamilk-branded products had reached 63 countries and territories. Vinamilk expanded exports to three new countries.",
+      "claims": [
+        {
+          "claim": "Vinamilk-branded products had reached 63 countries and territories.",
+          "evidence": [
+            "vnm-en:028"
+          ]
+        },
+        {
+          "claim": "Vinamilk expanded exports to three new countries.",
+          "evidence": [
+            "vnm-en:032"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vnm-en:028",
+          "document_id": "vnm-en",
+          "version": "FY2024",
+          "page": 47,
+          "section": "Source PDF page 47",
+          "text_sha256": "078e39fed540b90b03e1637f98994bdbbcdeb502b9648ebe4b8abf5896adc686"
+        },
+        {
+          "id": "vnm-en:032",
+          "document_id": "vnm-en",
+          "version": "FY2024",
+          "page": 47,
+          "section": "Source PDF page 47",
+          "text_sha256": "6a6acb941f499b24810c23b6f257658c71a184c2c8f23ee14c21c354d77bb109"
+        }
+      ]
+    },
+    {
+      "id": "test-19-mixed",
+      "group": "test-19",
+      "question": "Vinamilk có total export reach bao nhiêu quốc gia/vùng lãnh thổ và thêm bao nhiêu new countries?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "annual_report",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Vinamilk-branded products had reached 63 countries and territories. Vinamilk expanded exports to three new countries.",
+      "claims": [
+        {
+          "claim": "Vinamilk-branded products had reached 63 countries and territories.",
+          "evidence": [
+            "vnm-en:028"
+          ]
+        },
+        {
+          "claim": "Vinamilk expanded exports to three new countries.",
+          "evidence": [
+            "vnm-en:032"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vnm-en:028",
+          "document_id": "vnm-en",
+          "version": "FY2024",
+          "page": 47,
+          "section": "Source PDF page 47",
+          "text_sha256": "078e39fed540b90b03e1637f98994bdbbcdeb502b9648ebe4b8abf5896adc686"
+        },
+        {
+          "id": "vnm-en:032",
+          "document_id": "vnm-en",
+          "version": "FY2024",
+          "page": 47,
+          "section": "Source PDF page 47",
+          "text_sha256": "6a6acb941f499b24810c23b6f257658c71a184c2c8f23ee14c21c354d77bb109"
+        }
+      ]
+    },
+    {
+      "id": "test-20-en",
+      "group": "test-20",
+      "question": "Compare Ha Tien's reported bagged domestic cement and bulk cement market shares.",
+      "language": "en",
+      "target_language": "mixed",
+      "pair": "en->mixed",
+      "domain": "annual_report",
+      "category": "numerical",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "VICEM Ha Tien reported 39.6% domestic bag cement share. VICEM Ha Tien reported 30.6% bulk cement share.",
+      "claims": [
+        {
+          "claim": "VICEM Ha Tien reported 39.6% domestic bag cement share.",
+          "evidence": [
+            "ht1:002"
+          ]
+        },
+        {
+          "claim": "VICEM Ha Tien reported 30.6% bulk cement share.",
+          "evidence": [
+            "ht1:002"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "ht1:002",
+          "document_id": "ht1",
+          "version": "FY2024 disclosure of 2025-04-03",
+          "page": 7,
+          "section": "Source PDF page 7",
+          "text_sha256": "b198ea1c314b310289395514c9b68bcd506f0728b0386ccb7a9989892e8b4f44"
+        }
+      ]
+    },
+    {
+      "id": "test-20-vi",
+      "group": "test-20",
+      "question": "Thị phần xi măng bao nội địa và xi măng rời của Hà Tiên lần lượt là bao nhiêu?",
+      "language": "vi",
+      "target_language": "mixed",
+      "pair": "vi->mixed",
+      "domain": "annual_report",
+      "category": "numerical",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "VICEM Ha Tien reported 39.6% domestic bag cement share. VICEM Ha Tien reported 30.6% bulk cement share.",
+      "claims": [
+        {
+          "claim": "VICEM Ha Tien reported 39.6% domestic bag cement share.",
+          "evidence": [
+            "ht1:002"
+          ]
+        },
+        {
+          "claim": "VICEM Ha Tien reported 30.6% bulk cement share.",
+          "evidence": [
+            "ht1:002"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "ht1:002",
+          "document_id": "ht1",
+          "version": "FY2024 disclosure of 2025-04-03",
+          "page": 7,
+          "section": "Source PDF page 7",
+          "text_sha256": "b198ea1c314b310289395514c9b68bcd506f0728b0386ccb7a9989892e8b4f44"
+        }
+      ]
+    },
+    {
+      "id": "test-20-mixed",
+      "group": "test-20",
+      "question": "Domestic bag cement và bulk cement có market share bao nhiêu theo Hà Tiên?",
+      "language": "mixed",
+      "target_language": "mixed",
+      "pair": "mixed->mixed",
+      "domain": "annual_report",
+      "category": "numerical",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "VICEM Ha Tien reported 39.6% domestic bag cement share. VICEM Ha Tien reported 30.6% bulk cement share.",
+      "claims": [
+        {
+          "claim": "VICEM Ha Tien reported 39.6% domestic bag cement share.",
+          "evidence": [
+            "ht1:002"
+          ]
+        },
+        {
+          "claim": "VICEM Ha Tien reported 30.6% bulk cement share.",
+          "evidence": [
+            "ht1:002"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "ht1:002",
+          "document_id": "ht1",
+          "version": "FY2024 disclosure of 2025-04-03",
+          "page": 7,
+          "section": "Source PDF page 7",
+          "text_sha256": "b198ea1c314b310289395514c9b68bcd506f0728b0386ccb7a9989892e8b4f44"
+        }
+      ]
+    },
+    {
+      "id": "test-21-en",
+      "group": "test-21",
+      "question": "What monthly average pay per employee did Ha Tien report?",
+      "language": "en",
+      "target_language": "mixed",
+      "pair": "en->mixed",
+      "domain": "annual_report",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Ha Tien's reported average employee pay was VND 20.85 million per person per month.",
+      "claims": [
+        {
+          "claim": "Ha Tien's reported average employee pay was VND 20.85 million per person per month.",
+          "evidence": [
+            "ht1:005"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "ht1:005",
+          "document_id": "ht1",
+          "version": "FY2024 disclosure of 2025-04-03",
+          "page": 7,
+          "section": "Source PDF page 7",
+          "text_sha256": "00ec918d8632655277048989c569e72108ff8e4d00b1b5ebfb39012c912b495a"
+        }
+      ]
+    },
+    {
+      "id": "test-21-vi",
+      "group": "test-21",
+      "question": "Hà Tiên báo cáo lương bình quân một người lao động mỗi tháng là bao nhiêu?",
+      "language": "vi",
+      "target_language": "mixed",
+      "pair": "vi->mixed",
+      "domain": "annual_report",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Ha Tien's reported average employee pay was VND 20.85 million per person per month.",
+      "claims": [
+        {
+          "claim": "Ha Tien's reported average employee pay was VND 20.85 million per person per month.",
+          "evidence": [
+            "ht1:005"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "ht1:005",
+          "document_id": "ht1",
+          "version": "FY2024 disclosure of 2025-04-03",
+          "page": 7,
+          "section": "Source PDF page 7",
+          "text_sha256": "00ec918d8632655277048989c569e72108ff8e4d00b1b5ebfb39012c912b495a"
+        }
+      ]
+    },
+    {
+      "id": "test-21-mixed",
+      "group": "test-21",
+      "question": "Average monthly salary mỗi nhân viên của Hà Tiên là bao nhiêu?",
+      "language": "mixed",
+      "target_language": "mixed",
+      "pair": "mixed->mixed",
+      "domain": "annual_report",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Ha Tien's reported average employee pay was VND 20.85 million per person per month.",
+      "claims": [
+        {
+          "claim": "Ha Tien's reported average employee pay was VND 20.85 million per person per month.",
+          "evidence": [
+            "ht1:005"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "ht1:005",
+          "document_id": "ht1",
+          "version": "FY2024 disclosure of 2025-04-03",
+          "page": 7,
+          "section": "Source PDF page 7",
+          "text_sha256": "00ec918d8632655277048989c569e72108ff8e4d00b1b5ebfb39012c912b495a"
+        }
+      ]
+    },
+    {
+      "id": "test-22-en",
+      "group": "test-22",
+      "question": "What was Ha Tien's overall share and Vinamilk's net export growth rate in 2024?",
+      "language": "en",
+      "target_language": "mixed",
+      "pair": "en->mixed",
+      "domain": "annual_report",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "Ha Tien reported 35.5% overall market share in 2024. Vinamilk reported 12.4% growth in net export revenue in 2024.",
+      "claims": [
+        {
+          "claim": "Ha Tien reported 35.5% overall market share in 2024.",
+          "evidence": [
+            "ht1:002"
+          ]
+        },
+        {
+          "claim": "Vinamilk reported 12.4% growth in net export revenue in 2024.",
+          "evidence": [
+            "vnm-vi:035"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "ht1:002",
+          "document_id": "ht1",
+          "version": "FY2024 disclosure of 2025-04-03",
+          "page": 7,
+          "section": "Source PDF page 7",
+          "text_sha256": "b198ea1c314b310289395514c9b68bcd506f0728b0386ccb7a9989892e8b4f44"
+        },
+        {
+          "id": "vnm-vi:035",
+          "document_id": "vnm-vi",
+          "version": "FY2024",
+          "page": 47,
+          "section": "Source PDF page 47",
+          "text_sha256": "f53872c6c773ea288ac54cf2fc498f8a6aad3d381ca1315306969ede16f84b04"
+        }
+      ]
+    },
+    {
+      "id": "test-22-vi",
+      "group": "test-22",
+      "question": "Năm 2024, thị phần chung của Hà Tiên và tăng trưởng doanh thu thuần xuất khẩu Vinamilk là bao nhiêu?",
+      "language": "vi",
+      "target_language": "mixed",
+      "pair": "vi->mixed",
+      "domain": "annual_report",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "Ha Tien reported 35.5% overall market share in 2024. Vinamilk reported 12.4% growth in net export revenue in 2024.",
+      "claims": [
+        {
+          "claim": "Ha Tien reported 35.5% overall market share in 2024.",
+          "evidence": [
+            "ht1:002"
+          ]
+        },
+        {
+          "claim": "Vinamilk reported 12.4% growth in net export revenue in 2024.",
+          "evidence": [
+            "vnm-vi:035"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "ht1:002",
+          "document_id": "ht1",
+          "version": "FY2024 disclosure of 2025-04-03",
+          "page": 7,
+          "section": "Source PDF page 7",
+          "text_sha256": "b198ea1c314b310289395514c9b68bcd506f0728b0386ccb7a9989892e8b4f44"
+        },
+        {
+          "id": "vnm-vi:035",
+          "document_id": "vnm-vi",
+          "version": "FY2024",
+          "page": 47,
+          "section": "Source PDF page 47",
+          "text_sha256": "f53872c6c773ea288ac54cf2fc498f8a6aad3d381ca1315306969ede16f84b04"
+        }
+      ]
+    },
+    {
+      "id": "test-22-mixed",
+      "group": "test-22",
+      "question": "Cho mình overall market share 2024 của Hà Tiên và export revenue growth của Vinamilk.",
+      "language": "mixed",
+      "target_language": "mixed",
+      "pair": "mixed->mixed",
+      "domain": "annual_report",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "Ha Tien reported 35.5% overall market share in 2024. Vinamilk reported 12.4% growth in net export revenue in 2024.",
+      "claims": [
+        {
+          "claim": "Ha Tien reported 35.5% overall market share in 2024.",
+          "evidence": [
+            "ht1:002"
+          ]
+        },
+        {
+          "claim": "Vinamilk reported 12.4% growth in net export revenue in 2024.",
+          "evidence": [
+            "vnm-vi:035"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "ht1:002",
+          "document_id": "ht1",
+          "version": "FY2024 disclosure of 2025-04-03",
+          "page": 7,
+          "section": "Source PDF page 7",
+          "text_sha256": "b198ea1c314b310289395514c9b68bcd506f0728b0386ccb7a9989892e8b4f44"
+        },
+        {
+          "id": "vnm-vi:035",
+          "document_id": "vnm-vi",
+          "version": "FY2024",
+          "page": 47,
+          "section": "Source PDF page 47",
+          "text_sha256": "f53872c6c773ea288ac54cf2fc498f8a6aad3d381ca1315306969ede16f84b04"
+        }
+      ]
+    },
+    {
+      "id": "test-23-en",
+      "group": "test-23",
+      "question": "What does a Kubernetes Service expose over the network?",
+      "language": "en",
+      "target_language": "vi",
+      "pair": "en->vi",
+      "domain": "technical",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "A Service exposes an application running on a group of Pods as a network service.",
+      "claims": [
+        {
+          "claim": "A Service exposes an application running on a group of Pods as a network service.",
+          "evidence": [
+            "k-svc:003"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-svc:003",
+          "document_id": "k-svc",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Service",
+          "text_sha256": "e606e8717731163e49fb7e1a5a623f5d50e6afd62e03a659964d9c0d7a3b417e"
+        }
+      ]
+    },
+    {
+      "id": "test-23-vi",
+      "group": "test-23",
+      "question": "Đối tượng Service trong Kubernetes đưa đối tượng nào ra dưới dạng dịch vụ mạng?",
+      "language": "vi",
+      "target_language": "vi",
+      "pair": "vi->vi",
+      "domain": "technical",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "A Service exposes an application running on a group of Pods as a network service.",
+      "claims": [
+        {
+          "claim": "A Service exposes an application running on a group of Pods as a network service.",
+          "evidence": [
+            "k-svc:003"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-svc:003",
+          "document_id": "k-svc",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Service",
+          "text_sha256": "e606e8717731163e49fb7e1a5a623f5d50e6afd62e03a659964d9c0d7a3b417e"
+        }
+      ]
+    },
+    {
+      "id": "test-23-mixed",
+      "group": "test-23",
+      "question": "Kubernetes Service expose workload nào dưới dạng network service?",
+      "language": "mixed",
+      "target_language": "vi",
+      "pair": "mixed->vi",
+      "domain": "technical",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "A Service exposes an application running on a group of Pods as a network service.",
+      "claims": [
+        {
+          "claim": "A Service exposes an application running on a group of Pods as a network service.",
+          "evidence": [
+            "k-svc:003"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-svc:003",
+          "document_id": "k-svc",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Service",
+          "text_sha256": "e606e8717731163e49fb7e1a5a623f5d50e6afd62e03a659964d9c0d7a3b417e"
+        }
+      ]
+    },
+    {
+      "id": "test-24-en",
+      "group": "test-24",
+      "question": "What network address does each Kubernetes Pod have?",
+      "language": "en",
+      "target_language": "vi",
+      "pair": "en->vi",
+      "domain": "technical",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Each Kubernetes Pod has its own IP address.",
+      "claims": [
+        {
+          "claim": "Each Kubernetes Pod has its own IP address.",
+          "evidence": [
+            "k-svc:006"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-svc:006",
+          "document_id": "k-svc",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Service",
+          "text_sha256": "b34c9257fb5e6e1dc9fab655834858733131c51a08b6dca6aed50273014f9b0d"
+        }
+      ]
+    },
+    {
+      "id": "test-24-vi",
+      "group": "test-24",
+      "question": "Mỗi Pod trong Kubernetes có địa chỉ mạng được cấp như thế nào?",
+      "language": "vi",
+      "target_language": "vi",
+      "pair": "vi->vi",
+      "domain": "technical",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Each Kubernetes Pod has its own IP address.",
+      "claims": [
+        {
+          "claim": "Each Kubernetes Pod has its own IP address.",
+          "evidence": [
+            "k-svc:006"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-svc:006",
+          "document_id": "k-svc",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Service",
+          "text_sha256": "b34c9257fb5e6e1dc9fab655834858733131c51a08b6dca6aed50273014f9b0d"
+        }
+      ]
+    },
+    {
+      "id": "test-24-mixed",
+      "group": "test-24",
+      "question": "Trong Kubernetes, IP address của mỗi Pod được cấp riêng hay dùng chung?",
+      "language": "mixed",
+      "target_language": "vi",
+      "pair": "mixed->vi",
+      "domain": "technical",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Each Kubernetes Pod has its own IP address.",
+      "claims": [
+        {
+          "claim": "Each Kubernetes Pod has its own IP address.",
+          "evidence": [
+            "k-svc:006"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-svc:006",
+          "document_id": "k-svc",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Service",
+          "text_sha256": "b34c9257fb5e6e1dc9fab655834858733131c51a08b6dca6aed50273014f9b0d"
+        }
+      ]
+    },
+    {
+      "id": "test-25-en",
+      "group": "test-25",
+      "question": "Why are application Pod names and membership potentially unstable under a Deployment?",
+      "language": "en",
+      "target_language": "vi",
+      "pair": "en->vi",
+      "domain": "technical",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "A Kubernetes Deployment may dynamically create and destroy Pods.",
+      "claims": [
+        {
+          "claim": "A Kubernetes Deployment may dynamically create and destroy Pods.",
+          "evidence": [
+            "k-svc:005"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-svc:005",
+          "document_id": "k-svc",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Service",
+          "text_sha256": "11c9d365f7f87ead8278435b4aad1a185ac4234530dbfa15630a7a4d8c0e616d"
+        }
+      ]
+    },
+    {
+      "id": "test-25-vi",
+      "group": "test-25",
+      "question": "Vì sao tập Pod chạy ứng dụng bằng Deployment có thể thay đổi theo thời gian?",
+      "language": "vi",
+      "target_language": "vi",
+      "pair": "vi->vi",
+      "domain": "technical",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "A Kubernetes Deployment may dynamically create and destroy Pods.",
+      "claims": [
+        {
+          "claim": "A Kubernetes Deployment may dynamically create and destroy Pods.",
+          "evidence": [
+            "k-svc:005"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-svc:005",
+          "document_id": "k-svc",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Service",
+          "text_sha256": "11c9d365f7f87ead8278435b4aad1a185ac4234530dbfa15630a7a4d8c0e616d"
+        }
+      ]
+    },
+    {
+      "id": "test-25-mixed",
+      "group": "test-25",
+      "question": "Vì sao danh sách running Pods không cố định khi app chạy bằng Deployment?",
+      "language": "mixed",
+      "target_language": "vi",
+      "pair": "mixed->vi",
+      "domain": "technical",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "A Kubernetes Deployment may dynamically create and destroy Pods.",
+      "claims": [
+        {
+          "claim": "A Kubernetes Deployment may dynamically create and destroy Pods.",
+          "evidence": [
+            "k-svc:005"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-svc:005",
+          "document_id": "k-svc",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Service",
+          "text_sha256": "11c9d365f7f87ead8278435b4aad1a185ac4234530dbfa15630a7a4d8c0e616d"
+        }
+      ]
+    },
+    {
+      "id": "test-26-en",
+      "group": "test-26",
+      "question": "When can liveness and readiness checks run if a startup probe is configured?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "technical",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Liveness and readiness probes wait until the configured startup probe succeeds.",
+      "claims": [
+        {
+          "claim": "Liveness and readiness probes wait until the configured startup probe succeeds.",
+          "evidence": [
+            "k-probe:004"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-probe:004",
+          "document_id": "k-probe",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Startup probe",
+          "text_sha256": "9dd026a3659320c7388b18a819bcb08ef155ed0aee8b3c25264e3e3090ccb583"
+        }
+      ]
+    },
+    {
+      "id": "test-26-vi",
+      "group": "test-26",
+      "question": "Nếu có kiểm tra lúc khởi động, khi nào kiểm tra sống và sẵn sàng mới chạy?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "technical",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Liveness and readiness probes wait until the configured startup probe succeeds.",
+      "claims": [
+        {
+          "claim": "Liveness and readiness probes wait until the configured startup probe succeeds.",
+          "evidence": [
+            "k-probe:004"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-probe:004",
+          "document_id": "k-probe",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Startup probe",
+          "text_sha256": "9dd026a3659320c7388b18a819bcb08ef155ed0aee8b3c25264e3e3090ccb583"
+        }
+      ]
+    },
+    {
+      "id": "test-26-mixed",
+      "group": "test-26",
+      "question": "Nếu configure startup probe thì liveness và readiness probes bắt đầu khi nào?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "technical",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Liveness and readiness probes wait until the configured startup probe succeeds.",
+      "claims": [
+        {
+          "claim": "Liveness and readiness probes wait until the configured startup probe succeeds.",
+          "evidence": [
+            "k-probe:004"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-probe:004",
+          "document_id": "k-probe",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Startup probe",
+          "text_sha256": "9dd026a3659320c7388b18a819bcb08ef155ed0aee8b3c25264e3e3090ccb583"
+        }
+      ]
+    },
+    {
+      "id": "test-27-en",
+      "group": "test-27",
+      "question": "What happens to a container if its startup probe fails?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "technical",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "On startup probe failure the kubelet kills the container and its restart policy applies.",
+      "claims": [
+        {
+          "claim": "On startup probe failure the kubelet kills the container and its restart policy applies.",
+          "evidence": [
+            "k-probe:005"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-probe:005",
+          "document_id": "k-probe",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Startup probe",
+          "text_sha256": "f15449aef345cefa467132f46c1184b1afacf58ccbda2552eb97c13fa4f9ba4f"
+        }
+      ]
+    },
+    {
+      "id": "test-27-vi",
+      "group": "test-27",
+      "question": "Điều gì xảy ra với container khi kiểm tra khởi động thất bại?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "technical",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "On startup probe failure the kubelet kills the container and its restart policy applies.",
+      "claims": [
+        {
+          "claim": "On startup probe failure the kubelet kills the container and its restart policy applies.",
+          "evidence": [
+            "k-probe:005"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-probe:005",
+          "document_id": "k-probe",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Startup probe",
+          "text_sha256": "f15449aef345cefa467132f46c1184b1afacf58ccbda2552eb97c13fa4f9ba4f"
+        }
+      ]
+    },
+    {
+      "id": "test-27-mixed",
+      "group": "test-27",
+      "question": "Nếu startup probe fail thì kubelet xử lý container theo policy nào?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "technical",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "On startup probe failure the kubelet kills the container and its restart policy applies.",
+      "claims": [
+        {
+          "claim": "On startup probe failure the kubelet kills the container and its restart policy applies.",
+          "evidence": [
+            "k-probe:005"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-probe:005",
+          "document_id": "k-probe",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Startup probe",
+          "text_sha256": "f15449aef345cefa467132f46c1184b1afacf58ccbda2552eb97c13fa4f9ba4f"
+        }
+      ]
+    },
+    {
+      "id": "test-28-en",
+      "group": "test-28",
+      "question": "Contrast the purpose of liveness and startup probes.",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "technical",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Liveness probes determine when to restart a container. The startup probe checks whether the application has started.",
+      "claims": [
+        {
+          "claim": "Liveness probes determine when to restart a container.",
+          "evidence": [
+            "k-probe:006"
+          ]
+        },
+        {
+          "claim": "The startup probe checks whether the application has started.",
+          "evidence": [
+            "k-probe:004"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-probe:006",
+          "document_id": "k-probe",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Liveness probe",
+          "text_sha256": "e500291070cefeeb7db455bf21bf4052b5e497bb5963f1a423f88350525ebce0"
+        },
+        {
+          "id": "k-probe:004",
+          "document_id": "k-probe",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Startup probe",
+          "text_sha256": "9dd026a3659320c7388b18a819bcb08ef155ed0aee8b3c25264e3e3090ccb583"
+        }
+      ]
+    },
+    {
+      "id": "test-28-vi",
+      "group": "test-28",
+      "question": "Phân biệt mục đích của phép kiểm tra sống và phép kiểm tra khởi động.",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "technical",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Liveness probes determine when to restart a container. The startup probe checks whether the application has started.",
+      "claims": [
+        {
+          "claim": "Liveness probes determine when to restart a container.",
+          "evidence": [
+            "k-probe:006"
+          ]
+        },
+        {
+          "claim": "The startup probe checks whether the application has started.",
+          "evidence": [
+            "k-probe:004"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-probe:006",
+          "document_id": "k-probe",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Liveness probe",
+          "text_sha256": "e500291070cefeeb7db455bf21bf4052b5e497bb5963f1a423f88350525ebce0"
+        },
+        {
+          "id": "k-probe:004",
+          "document_id": "k-probe",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Startup probe",
+          "text_sha256": "9dd026a3659320c7388b18a819bcb08ef155ed0aee8b3c25264e3e3090ccb583"
+        }
+      ]
+    },
+    {
+      "id": "test-28-mixed",
+      "group": "test-28",
+      "question": "Liveness với startup probes kiểm tra hai trạng thái gì khác nhau?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "technical",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Liveness probes determine when to restart a container. The startup probe checks whether the application has started.",
+      "claims": [
+        {
+          "claim": "Liveness probes determine when to restart a container.",
+          "evidence": [
+            "k-probe:006"
+          ]
+        },
+        {
+          "claim": "The startup probe checks whether the application has started.",
+          "evidence": [
+            "k-probe:004"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-probe:006",
+          "document_id": "k-probe",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Liveness probe",
+          "text_sha256": "e500291070cefeeb7db455bf21bf4052b5e497bb5963f1a423f88350525ebce0"
+        },
+        {
+          "id": "k-probe:004",
+          "document_id": "k-probe",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Startup probe",
+          "text_sha256": "9dd026a3659320c7388b18a819bcb08ef155ed0aee8b3c25264e3e3090ccb583"
+        }
+      ]
+    },
+    {
+      "id": "test-29-en",
+      "group": "test-29",
+      "question": "In Kubernetes, what defines network endpoints, and what may happen to traffic when a container is not ready?",
+      "language": "en",
+      "target_language": "vi",
+      "pair": "en->vi",
+      "domain": "technical",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "A Kubernetes Service specifies logical endpoints and an access policy. Kubernetes can stop sending traffic to containers that are not ready.",
+      "claims": [
+        {
+          "claim": "A Kubernetes Service specifies logical endpoints and an access policy.",
+          "evidence": [
+            "k-svc:009"
+          ]
+        },
+        {
+          "claim": "Kubernetes can stop sending traffic to containers that are not ready.",
+          "evidence": [
+            "k-probe:002"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-svc:009",
+          "document_id": "k-svc",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Service trong Kubernetes",
+          "text_sha256": "057472f9ad058cfe688fe739242b7f424b300aa8664d15c2df8e57756fc4b068"
+        },
+        {
+          "id": "k-probe:002",
+          "document_id": "k-probe",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Liveness, Readiness, and Startup Probes",
+          "text_sha256": "6ff2d79d43ae71207e2c546c0f48edac31c9fae81812bf3e92bec196cad1eb5f"
+        }
+      ]
+    },
+    {
+      "id": "test-29-vi",
+      "group": "test-29",
+      "question": "Trong Kubernetes, thành phần nào xác định các điểm cuối mạng và lưu lượng sẽ ra sao nếu container chưa sẵn sàng?",
+      "language": "vi",
+      "target_language": "vi",
+      "pair": "vi->vi",
+      "domain": "technical",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "A Kubernetes Service specifies logical endpoints and an access policy. Kubernetes can stop sending traffic to containers that are not ready.",
+      "claims": [
+        {
+          "claim": "A Kubernetes Service specifies logical endpoints and an access policy.",
+          "evidence": [
+            "k-svc:009"
+          ]
+        },
+        {
+          "claim": "Kubernetes can stop sending traffic to containers that are not ready.",
+          "evidence": [
+            "k-probe:002"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-svc:009",
+          "document_id": "k-svc",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Service trong Kubernetes",
+          "text_sha256": "057472f9ad058cfe688fe739242b7f424b300aa8664d15c2df8e57756fc4b068"
+        },
+        {
+          "id": "k-probe:002",
+          "document_id": "k-probe",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Liveness, Readiness, and Startup Probes",
+          "text_sha256": "6ff2d79d43ae71207e2c546c0f48edac31c9fae81812bf3e92bec196cad1eb5f"
+        }
+      ]
+    },
+    {
+      "id": "test-29-mixed",
+      "group": "test-29",
+      "question": "Kubernetes component nào define endpoints, và traffic có thể bị xử lý sao nếu container not ready?",
+      "language": "mixed",
+      "target_language": "vi",
+      "pair": "mixed->vi",
+      "domain": "technical",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "A Kubernetes Service specifies logical endpoints and an access policy. Kubernetes can stop sending traffic to containers that are not ready.",
+      "claims": [
+        {
+          "claim": "A Kubernetes Service specifies logical endpoints and an access policy.",
+          "evidence": [
+            "k-svc:009"
+          ]
+        },
+        {
+          "claim": "Kubernetes can stop sending traffic to containers that are not ready.",
+          "evidence": [
+            "k-probe:002"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "k-svc:009",
+          "document_id": "k-svc",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Service trong Kubernetes",
+          "text_sha256": "057472f9ad058cfe688fe739242b7f424b300aa8664d15c2df8e57756fc4b068"
+        },
+        {
+          "id": "k-probe:002",
+          "document_id": "k-probe",
+          "version": "upstream snapshot",
+          "page": null,
+          "section": "Liveness, Readiness, and Startup Probes",
+          "text_sha256": "6ff2d79d43ae71207e2c546c0f48edac31c9fae81812bf3e92bec196cad1eb5f"
+        }
+      ]
+    },
+    {
+      "id": "test-30-en",
+      "group": "test-30",
+      "question": "What language is the VnCoreNLP toolkit implemented in and which human language does it process?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "research",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "VnCoreNLP is a Java annotation pipeline for Vietnamese.",
+      "claims": [
+        {
+          "claim": "VnCoreNLP is a Java annotation pipeline for Vietnamese.",
+          "evidence": [
+            "vncore:005"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vncore:005",
+          "document_id": "vncore",
+          "version": "NAACL 2018",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "4722a4d2bb967874ae1df81a3c6499511d230358189543fb9ebd60581e35353b"
+        }
+      ]
+    },
+    {
+      "id": "test-30-vi",
+      "group": "test-30",
+      "question": "VnCoreNLP triển khai bằng ngôn ngữ lập trình gì và xử lý ngôn ngữ tự nhiên nào?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "research",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "VnCoreNLP is a Java annotation pipeline for Vietnamese.",
+      "claims": [
+        {
+          "claim": "VnCoreNLP is a Java annotation pipeline for Vietnamese.",
+          "evidence": [
+            "vncore:005"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vncore:005",
+          "document_id": "vncore",
+          "version": "NAACL 2018",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "4722a4d2bb967874ae1df81a3c6499511d230358189543fb9ebd60581e35353b"
+        }
+      ]
+    },
+    {
+      "id": "test-30-mixed",
+      "group": "test-30",
+      "question": "VnCoreNLP dùng programming language gì để annotate human language nào?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "research",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "VnCoreNLP is a Java annotation pipeline for Vietnamese.",
+      "claims": [
+        {
+          "claim": "VnCoreNLP is a Java annotation pipeline for Vietnamese.",
+          "evidence": [
+            "vncore:005"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vncore:005",
+          "document_id": "vncore",
+          "version": "NAACL 2018",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "4722a4d2bb967874ae1df81a3c6499511d230358189543fb9ebd60581e35353b"
+        }
+      ]
+    },
+    {
+      "id": "test-31-en",
+      "group": "test-31",
+      "question": "How is VnCoreNLP packaged and how can users invoke it?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "research",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "VnCoreNLP ships its components in one JAR. Its pipeline may be used from the command line or Java API.",
+      "claims": [
+        {
+          "claim": "VnCoreNLP ships its components in one JAR.",
+          "evidence": [
+            "vncore:009"
+          ]
+        },
+        {
+          "claim": "Its pipeline may be used from the command line or Java API.",
+          "evidence": [
+            "vncore:009"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vncore:009",
+          "document_id": "vncore",
+          "version": "NAACL 2018",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "ec75d1ffddf09c158ac79fc37af900372ac97d09b1d9ee443fb62d5179976db0"
+        }
+      ]
+    },
+    {
+      "id": "test-31-vi",
+      "group": "test-31",
+      "question": "VnCoreNLP được đóng gói ra sao và người dùng gọi pipeline qua những cách nào?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "research",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "VnCoreNLP ships its components in one JAR. Its pipeline may be used from the command line or Java API.",
+      "claims": [
+        {
+          "claim": "VnCoreNLP ships its components in one JAR.",
+          "evidence": [
+            "vncore:009"
+          ]
+        },
+        {
+          "claim": "Its pipeline may be used from the command line or Java API.",
+          "evidence": [
+            "vncore:009"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vncore:009",
+          "document_id": "vncore",
+          "version": "NAACL 2018",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "ec75d1ffddf09c158ac79fc37af900372ac97d09b1d9ee443fb62d5179976db0"
+        }
+      ]
+    },
+    {
+      "id": "test-31-mixed",
+      "group": "test-31",
+      "question": "VnCoreNLP package thành dạng gì và gọi bằng CLI hay Java API được không?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "research",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "VnCoreNLP ships its components in one JAR. Its pipeline may be used from the command line or Java API.",
+      "claims": [
+        {
+          "claim": "VnCoreNLP ships its components in one JAR.",
+          "evidence": [
+            "vncore:009"
+          ]
+        },
+        {
+          "claim": "Its pipeline may be used from the command line or Java API.",
+          "evidence": [
+            "vncore:009"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vncore:009",
+          "document_id": "vncore",
+          "version": "NAACL 2018",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "ec75d1ffddf09c158ac79fc37af900372ac97d09b1d9ee443fb62d5179976db0"
+        }
+      ]
+    },
+    {
+      "id": "test-32-en",
+      "group": "test-32",
+      "question": "How many downstream social media datasets did the ViSoBERT study use?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "research",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "The ViSoBERT study used five Vietnamese social media datasets for downstream evaluation.",
+      "claims": [
+        {
+          "claim": "The ViSoBERT study used five Vietnamese social media datasets for downstream evaluation.",
+          "evidence": [
+            "viso:044"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "viso:044",
+          "document_id": "viso",
+          "version": "EMNLP 2023",
+          "page": 4,
+          "section": "Source PDF page 4",
+          "text_sha256": "631644abe4c3520ae94d4072f82e0a1e69191bd0e8632393f7b9056efe4222a3"
+        }
+      ]
+    },
+    {
+      "id": "test-32-vi",
+      "group": "test-32",
+      "question": "Nghiên cứu ViSoBERT dùng bao nhiêu bộ dữ liệu mạng xã hội để đánh giá tác vụ hạ nguồn?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "research",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "The ViSoBERT study used five Vietnamese social media datasets for downstream evaluation.",
+      "claims": [
+        {
+          "claim": "The ViSoBERT study used five Vietnamese social media datasets for downstream evaluation.",
+          "evidence": [
+            "viso:044"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "viso:044",
+          "document_id": "viso",
+          "version": "EMNLP 2023",
+          "page": 4,
+          "section": "Source PDF page 4",
+          "text_sha256": "631644abe4c3520ae94d4072f82e0a1e69191bd0e8632393f7b9056efe4222a3"
+        }
+      ]
+    },
+    {
+      "id": "test-32-mixed",
+      "group": "test-32",
+      "question": "ViSoBERT benchmark trên mấy downstream social media datasets?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "research",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "The ViSoBERT study used five Vietnamese social media datasets for downstream evaluation.",
+      "claims": [
+        {
+          "claim": "The ViSoBERT study used five Vietnamese social media datasets for downstream evaluation.",
+          "evidence": [
+            "viso:044"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "viso:044",
+          "document_id": "viso",
+          "version": "EMNLP 2023",
+          "page": 4,
+          "section": "Source PDF page 4",
+          "text_sha256": "631644abe4c3520ae94d4072f82e0a1e69191bd0e8632393f7b9056efe4222a3"
+        }
+      ]
+    },
+    {
+      "id": "test-33-en",
+      "group": "test-33",
+      "question": "Which three platforms supplied crawled text for ViSoBERT?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "research",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "ViSoBERT collected Vietnamese social text from Facebook, TikTok and YouTube.",
+      "claims": [
+        {
+          "claim": "ViSoBERT collected Vietnamese social text from Facebook, TikTok and YouTube.",
+          "evidence": [
+            "viso:036"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "viso:036",
+          "document_id": "viso",
+          "version": "EMNLP 2023",
+          "page": 3,
+          "section": "Source PDF page 3",
+          "text_sha256": "c9cff1fc26d283df9b67b1791421559f13b68e79c50e3fa8e4d39ec39dc23629"
+        }
+      ]
+    },
+    {
+      "id": "test-33-vi",
+      "group": "test-33",
+      "question": "ViSoBERT thu thập văn bản từ ba nền tảng nào?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "research",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "ViSoBERT collected Vietnamese social text from Facebook, TikTok and YouTube.",
+      "claims": [
+        {
+          "claim": "ViSoBERT collected Vietnamese social text from Facebook, TikTok and YouTube.",
+          "evidence": [
+            "viso:036"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "viso:036",
+          "document_id": "viso",
+          "version": "EMNLP 2023",
+          "page": 3,
+          "section": "Source PDF page 3",
+          "text_sha256": "c9cff1fc26d283df9b67b1791421559f13b68e79c50e3fa8e4d39ec39dc23629"
+        }
+      ]
+    },
+    {
+      "id": "test-33-mixed",
+      "group": "test-33",
+      "question": "Ba social platforms được crawl cho ViSoBERT là gì?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "research",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "ViSoBERT collected Vietnamese social text from Facebook, TikTok and YouTube.",
+      "claims": [
+        {
+          "claim": "ViSoBERT collected Vietnamese social text from Facebook, TikTok and YouTube.",
+          "evidence": [
+            "viso:036"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "viso:036",
+          "document_id": "viso",
+          "version": "EMNLP 2023",
+          "page": 3,
+          "section": "Source PDF page 3",
+          "text_sha256": "c9cff1fc26d283df9b67b1791421559f13b68e79c50e3fa8e4d39ec39dc23629"
+        }
+      ]
+    },
+    {
+      "id": "test-34-en",
+      "group": "test-34",
+      "question": "Which tool offers Vietnamese NER and which model targets Vietnamese social media using XLM-R?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "research",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "VnCoreNLP provides Vietnamese named entity recognition. ViSoBERT targets Vietnamese social media text using XLM-R.",
+      "claims": [
+        {
+          "claim": "VnCoreNLP provides Vietnamese named entity recognition.",
+          "evidence": [
+            "vncore:005"
+          ]
+        },
+        {
+          "claim": "ViSoBERT targets Vietnamese social media text using XLM-R.",
+          "evidence": [
+            "viso:018"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vncore:005",
+          "document_id": "vncore",
+          "version": "NAACL 2018",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "4722a4d2bb967874ae1df81a3c6499511d230358189543fb9ebd60581e35353b"
+        },
+        {
+          "id": "viso:018",
+          "document_id": "viso",
+          "version": "EMNLP 2023",
+          "page": 2,
+          "section": "Source PDF page 2",
+          "text_sha256": "58af75a5279ef89ec7a61db8251f2146749bb6b21438564f436f06a474e51dad"
+        }
+      ]
+    },
+    {
+      "id": "test-34-vi",
+      "group": "test-34",
+      "question": "Công cụ nào hỗ trợ nhận dạng thực thể tiếng Việt và mô hình nào dùng XLM-R để xử lý mạng xã hội tiếng Việt?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "research",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "VnCoreNLP provides Vietnamese named entity recognition. ViSoBERT targets Vietnamese social media text using XLM-R.",
+      "claims": [
+        {
+          "claim": "VnCoreNLP provides Vietnamese named entity recognition.",
+          "evidence": [
+            "vncore:005"
+          ]
+        },
+        {
+          "claim": "ViSoBERT targets Vietnamese social media text using XLM-R.",
+          "evidence": [
+            "viso:018"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vncore:005",
+          "document_id": "vncore",
+          "version": "NAACL 2018",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "4722a4d2bb967874ae1df81a3c6499511d230358189543fb9ebd60581e35353b"
+        },
+        {
+          "id": "viso:018",
+          "document_id": "viso",
+          "version": "EMNLP 2023",
+          "page": 2,
+          "section": "Source PDF page 2",
+          "text_sha256": "58af75a5279ef89ec7a61db8251f2146749bb6b21438564f436f06a474e51dad"
+        }
+      ]
+    },
+    {
+      "id": "test-34-mixed",
+      "group": "test-34",
+      "question": "Tool nào hỗ trợ Vietnamese NER và model nào dùng XLM-R cho social media text tiếng Việt?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "research",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "VnCoreNLP provides Vietnamese named entity recognition. ViSoBERT targets Vietnamese social media text using XLM-R.",
+      "claims": [
+        {
+          "claim": "VnCoreNLP provides Vietnamese named entity recognition.",
+          "evidence": [
+            "vncore:005"
+          ]
+        },
+        {
+          "claim": "ViSoBERT targets Vietnamese social media text using XLM-R.",
+          "evidence": [
+            "viso:018"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vncore:005",
+          "document_id": "vncore",
+          "version": "NAACL 2018",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "4722a4d2bb967874ae1df81a3c6499511d230358189543fb9ebd60581e35353b"
+        },
+        {
+          "id": "viso:018",
+          "document_id": "viso",
+          "version": "EMNLP 2023",
+          "page": 2,
+          "section": "Source PDF page 2",
+          "text_sha256": "58af75a5279ef89ec7a61db8251f2146749bb6b21438564f436f06a474e51dad"
+        }
+      ]
+    },
+    {
+      "id": "test-35-en",
+      "group": "test-35",
+      "question": "What are the program horizon and longer-term orientation in Vietnam's Decision 749?",
+      "language": "en",
+      "target_language": "vi",
+      "pair": "en->vi",
+      "domain": "administrative",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Decision 749/QĐ-TTg approves a program to 2025 with orientation to 2030.",
+      "claims": [
+        {
+          "claim": "Decision 749/QĐ-TTg approves a program to 2025 with orientation to 2030.",
+          "evidence": [
+            "vn-749:004"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vn-749:004",
+          "document_id": "vn-749",
+          "version": "749/QĐ-TTg 2020-06-03",
+          "page": null,
+          "section": "",
+          "text_sha256": "378dc5a07a871ade9e6cd3c716415113f8f16779362ade8062fe90fd272aa822"
+        }
+      ]
+    },
+    {
+      "id": "test-35-vi",
+      "group": "test-35",
+      "question": "Hai mốc thời gian của chương trình tại Quyết định 749/QĐ-TTg là năm nào?",
+      "language": "vi",
+      "target_language": "vi",
+      "pair": "vi->vi",
+      "domain": "administrative",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Decision 749/QĐ-TTg approves a program to 2025 with orientation to 2030.",
+      "claims": [
+        {
+          "claim": "Decision 749/QĐ-TTg approves a program to 2025 with orientation to 2030.",
+          "evidence": [
+            "vn-749:004"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vn-749:004",
+          "document_id": "vn-749",
+          "version": "749/QĐ-TTg 2020-06-03",
+          "page": null,
+          "section": "",
+          "text_sha256": "378dc5a07a871ade9e6cd3c716415113f8f16779362ade8062fe90fd272aa822"
+        }
+      ]
+    },
+    {
+      "id": "test-35-mixed",
+      "group": "test-35",
+      "question": "Quyết định 749 đặt program horizon và long-term orientation vào hai năm nào?",
+      "language": "mixed",
+      "target_language": "vi",
+      "pair": "mixed->vi",
+      "domain": "administrative",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Decision 749/QĐ-TTg approves a program to 2025 with orientation to 2030.",
+      "claims": [
+        {
+          "claim": "Decision 749/QĐ-TTg approves a program to 2025 with orientation to 2030.",
+          "evidence": [
+            "vn-749:004"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vn-749:004",
+          "document_id": "vn-749",
+          "version": "749/QĐ-TTg 2020-06-03",
+          "page": null,
+          "section": "",
+          "text_sha256": "378dc5a07a871ade9e6cd3c716415113f8f16779362ade8062fe90fd272aa822"
+        }
+      ]
+    },
+    {
+      "id": "test-36-en",
+      "group": "test-36",
+      "question": "On what date was Vietnamese Decision 749/QĐ-TTg issued?",
+      "language": "en",
+      "target_language": "vi",
+      "pair": "en->vi",
+      "domain": "administrative",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Decision 749/QĐ-TTg was issued on 3 June 2020.",
+      "claims": [
+        {
+          "claim": "Decision 749/QĐ-TTg was issued on 3 June 2020.",
+          "evidence": [
+            "vn-749:004"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vn-749:004",
+          "document_id": "vn-749",
+          "version": "749/QĐ-TTg 2020-06-03",
+          "page": null,
+          "section": "",
+          "text_sha256": "378dc5a07a871ade9e6cd3c716415113f8f16779362ade8062fe90fd272aa822"
+        }
+      ]
+    },
+    {
+      "id": "test-36-vi",
+      "group": "test-36",
+      "question": "Quyết định 749/QĐ-TTg được ban hành ngày nào?",
+      "language": "vi",
+      "target_language": "vi",
+      "pair": "vi->vi",
+      "domain": "administrative",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Decision 749/QĐ-TTg was issued on 3 June 2020.",
+      "claims": [
+        {
+          "claim": "Decision 749/QĐ-TTg was issued on 3 June 2020.",
+          "evidence": [
+            "vn-749:004"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vn-749:004",
+          "document_id": "vn-749",
+          "version": "749/QĐ-TTg 2020-06-03",
+          "page": null,
+          "section": "",
+          "text_sha256": "378dc5a07a871ade9e6cd3c716415113f8f16779362ade8062fe90fd272aa822"
+        }
+      ]
+    },
+    {
+      "id": "test-36-mixed",
+      "group": "test-36",
+      "question": "Ngày issue chính thức của Decision 749/QĐ-TTg là ngày nào?",
+      "language": "mixed",
+      "target_language": "vi",
+      "pair": "mixed->vi",
+      "domain": "administrative",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Decision 749/QĐ-TTg was issued on 3 June 2020.",
+      "claims": [
+        {
+          "claim": "Decision 749/QĐ-TTg was issued on 3 June 2020.",
+          "evidence": [
+            "vn-749:004"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vn-749:004",
+          "document_id": "vn-749",
+          "version": "749/QĐ-TTg 2020-06-03",
+          "page": null,
+          "section": "",
+          "text_sha256": "378dc5a07a871ade9e6cd3c716415113f8f16779362ade8062fe90fd272aa822"
+        }
+      ]
+    },
+    {
+      "id": "test-37-en",
+      "group": "test-37",
+      "question": "Which four functions make up the NIST AI RMF Core?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "administrative",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "The NIST AI RMF Core names Govern, Map, Measure and Manage.",
+      "claims": [
+        {
+          "claim": "The NIST AI RMF Core names Govern, Map, Measure and Manage.",
+          "evidence": [
+            "nist-ai:029",
+            "nist-ai:030"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "nist-ai:029",
+          "document_id": "nist-ai",
+          "version": "NIST AI 100-1 January 2023",
+          "page": 8,
+          "section": "Source PDF page 8",
+          "text_sha256": "eaed393afc95a7350ef67874cff3f3640da9dcaf407b15dbd70cf67d5025b6f4"
+        },
+        {
+          "id": "nist-ai:030",
+          "document_id": "nist-ai",
+          "version": "NIST AI 100-1 January 2023",
+          "page": 8,
+          "section": "Source PDF page 8",
+          "text_sha256": "dfaa2d9a2d25813d613a21f40975ce706010ce21cb79223c4510eae80610dc9f"
+        }
+      ]
+    },
+    {
+      "id": "test-37-vi",
+      "group": "test-37",
+      "question": "Bốn chức năng nào cấu thành phần cốt lõi của khung quản trị rủi ro AI của NIST?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "administrative",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "The NIST AI RMF Core names Govern, Map, Measure and Manage.",
+      "claims": [
+        {
+          "claim": "The NIST AI RMF Core names Govern, Map, Measure and Manage.",
+          "evidence": [
+            "nist-ai:029",
+            "nist-ai:030"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "nist-ai:029",
+          "document_id": "nist-ai",
+          "version": "NIST AI 100-1 January 2023",
+          "page": 8,
+          "section": "Source PDF page 8",
+          "text_sha256": "eaed393afc95a7350ef67874cff3f3640da9dcaf407b15dbd70cf67d5025b6f4"
+        },
+        {
+          "id": "nist-ai:030",
+          "document_id": "nist-ai",
+          "version": "NIST AI 100-1 January 2023",
+          "page": 8,
+          "section": "Source PDF page 8",
+          "text_sha256": "dfaa2d9a2d25813d613a21f40975ce706010ce21cb79223c4510eae80610dc9f"
+        }
+      ]
+    },
+    {
+      "id": "test-37-mixed",
+      "group": "test-37",
+      "question": "Liệt kê bốn core functions của NIST AI RMF.",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "administrative",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "The NIST AI RMF Core names Govern, Map, Measure and Manage.",
+      "claims": [
+        {
+          "claim": "The NIST AI RMF Core names Govern, Map, Measure and Manage.",
+          "evidence": [
+            "nist-ai:029",
+            "nist-ai:030"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "nist-ai:029",
+          "document_id": "nist-ai",
+          "version": "NIST AI 100-1 January 2023",
+          "page": 8,
+          "section": "Source PDF page 8",
+          "text_sha256": "eaed393afc95a7350ef67874cff3f3640da9dcaf407b15dbd70cf67d5025b6f4"
+        },
+        {
+          "id": "nist-ai:030",
+          "document_id": "nist-ai",
+          "version": "NIST AI 100-1 January 2023",
+          "page": 8,
+          "section": "Source PDF page 8",
+          "text_sha256": "dfaa2d9a2d25813d613a21f40975ce706010ce21cb79223c4510eae80610dc9f"
+        }
+      ]
+    },
+    {
+      "id": "test-38-en",
+      "group": "test-38",
+      "question": "Which NIST AI RMF function applies across every stage of organizational risk management?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "administrative",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Govern applies across all stages of organizational AI risk management processes.",
+      "claims": [
+        {
+          "claim": "Govern applies across all stages of organizational AI risk management processes.",
+          "evidence": [
+            "nist-ai:030"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "nist-ai:030",
+          "document_id": "nist-ai",
+          "version": "NIST AI 100-1 January 2023",
+          "page": 8,
+          "section": "Source PDF page 8",
+          "text_sha256": "dfaa2d9a2d25813d613a21f40975ce706010ce21cb79223c4510eae80610dc9f"
+        }
+      ]
+    },
+    {
+      "id": "test-38-vi",
+      "group": "test-38",
+      "question": "Chức năng nào của AI RMF áp dụng cho mọi giai đoạn quản trị rủi ro AI của tổ chức?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "administrative",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Govern applies across all stages of organizational AI risk management processes.",
+      "claims": [
+        {
+          "claim": "Govern applies across all stages of organizational AI risk management processes.",
+          "evidence": [
+            "nist-ai:030"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "nist-ai:030",
+          "document_id": "nist-ai",
+          "version": "NIST AI 100-1 January 2023",
+          "page": 8,
+          "section": "Source PDF page 8",
+          "text_sha256": "dfaa2d9a2d25813d613a21f40975ce706010ce21cb79223c4510eae80610dc9f"
+        }
+      ]
+    },
+    {
+      "id": "test-38-mixed",
+      "group": "test-38",
+      "question": "Function nào của AI RMF áp dụng xuyên suốt mọi risk management stage?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "administrative",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Govern applies across all stages of organizational AI risk management processes.",
+      "claims": [
+        {
+          "claim": "Govern applies across all stages of organizational AI risk management processes.",
+          "evidence": [
+            "nist-ai:030"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "nist-ai:030",
+          "document_id": "nist-ai",
+          "version": "NIST AI 100-1 January 2023",
+          "page": 8,
+          "section": "Source PDF page 8",
+          "text_sha256": "dfaa2d9a2d25813d613a21f40975ce706010ce21cb79223c4510eae80610dc9f"
+        }
+      ]
+    },
+    {
+      "id": "test-39-en",
+      "group": "test-39",
+      "question": "What hierarchy does NIST CSF 2.0 use to organize Core outcomes?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "administrative",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "The CSF Core organizes cybersecurity outcomes into Functions, Categories and Subcategories.",
+      "claims": [
+        {
+          "claim": "The CSF Core organizes cybersecurity outcomes into Functions, Categories and Subcategories.",
+          "evidence": [
+            "nist-csf:026"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "nist-csf:026",
+          "document_id": "nist-csf",
+          "version": "NIST CSWP 29 February 2024",
+          "page": 6,
+          "section": "Source PDF page 6",
+          "text_sha256": "45ad6cc5bd579537a58a5a8fef14ecf5f79c9d75a7dd14d7507cbc3c78f478d2"
+        }
+      ]
+    },
+    {
+      "id": "test-39-vi",
+      "group": "test-39",
+      "question": "Kết quả an ninh mạng trong phần Core của NIST CSF 2.0 được phân cấp thế nào?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "administrative",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "The CSF Core organizes cybersecurity outcomes into Functions, Categories and Subcategories.",
+      "claims": [
+        {
+          "claim": "The CSF Core organizes cybersecurity outcomes into Functions, Categories and Subcategories.",
+          "evidence": [
+            "nist-csf:026"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "nist-csf:026",
+          "document_id": "nist-csf",
+          "version": "NIST CSWP 29 February 2024",
+          "page": 6,
+          "section": "Source PDF page 6",
+          "text_sha256": "45ad6cc5bd579537a58a5a8fef14ecf5f79c9d75a7dd14d7507cbc3c78f478d2"
+        }
+      ]
+    },
+    {
+      "id": "test-39-mixed",
+      "group": "test-39",
+      "question": "CSF Core dùng hierarchy ba cấp nào để tổ chức cybersecurity outcomes?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "administrative",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "The CSF Core organizes cybersecurity outcomes into Functions, Categories and Subcategories.",
+      "claims": [
+        {
+          "claim": "The CSF Core organizes cybersecurity outcomes into Functions, Categories and Subcategories.",
+          "evidence": [
+            "nist-csf:026"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "nist-csf:026",
+          "document_id": "nist-csf",
+          "version": "NIST CSWP 29 February 2024",
+          "page": 6,
+          "section": "Source PDF page 6",
+          "text_sha256": "45ad6cc5bd579537a58a5a8fef14ecf5f79c9d75a7dd14d7507cbc3c78f478d2"
+        }
+      ]
+    },
+    {
+      "id": "test-40-en",
+      "group": "test-40",
+      "question": "How do Organizational Profiles differ from Tiers in NIST CSF 2.0?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "administrative",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Organizational Profiles describe current or target cybersecurity posture. CSF Tiers characterize the rigor of cyber risk governance and management practices.",
+      "claims": [
+        {
+          "claim": "Organizational Profiles describe current or target cybersecurity posture.",
+          "evidence": [
+            "nist-csf:027"
+          ]
+        },
+        {
+          "claim": "CSF Tiers characterize the rigor of cyber risk governance and management practices.",
+          "evidence": [
+            "nist-csf:028"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "nist-csf:027",
+          "document_id": "nist-csf",
+          "version": "NIST CSWP 29 February 2024",
+          "page": 6,
+          "section": "Source PDF page 6",
+          "text_sha256": "87eaa98225e35f077ad0295e328feae97b4acad7e1e382c92dfbef17f2fb07d4"
+        },
+        {
+          "id": "nist-csf:028",
+          "document_id": "nist-csf",
+          "version": "NIST CSWP 29 February 2024",
+          "page": 6,
+          "section": "Source PDF page 6",
+          "text_sha256": "7930766ce82af30286b33d4732f6132174ec4206e6dbe228cf4b5358027f8275"
+        }
+      ]
+    },
+    {
+      "id": "test-40-vi",
+      "group": "test-40",
+      "question": "Hồ sơ tổ chức và cấp độ trong NIST CSF 2.0 khác nhau về chức năng ra sao?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "administrative",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Organizational Profiles describe current or target cybersecurity posture. CSF Tiers characterize the rigor of cyber risk governance and management practices.",
+      "claims": [
+        {
+          "claim": "Organizational Profiles describe current or target cybersecurity posture.",
+          "evidence": [
+            "nist-csf:027"
+          ]
+        },
+        {
+          "claim": "CSF Tiers characterize the rigor of cyber risk governance and management practices.",
+          "evidence": [
+            "nist-csf:028"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "nist-csf:027",
+          "document_id": "nist-csf",
+          "version": "NIST CSWP 29 February 2024",
+          "page": 6,
+          "section": "Source PDF page 6",
+          "text_sha256": "87eaa98225e35f077ad0295e328feae97b4acad7e1e382c92dfbef17f2fb07d4"
+        },
+        {
+          "id": "nist-csf:028",
+          "document_id": "nist-csf",
+          "version": "NIST CSWP 29 February 2024",
+          "page": 6,
+          "section": "Source PDF page 6",
+          "text_sha256": "7930766ce82af30286b33d4732f6132174ec4206e6dbe228cf4b5358027f8275"
+        }
+      ]
+    },
+    {
+      "id": "test-40-mixed",
+      "group": "test-40",
+      "question": "CSF Organizational Profiles khác Tiers như thế nào khi đánh giá tổ chức?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "administrative",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Organizational Profiles describe current or target cybersecurity posture. CSF Tiers characterize the rigor of cyber risk governance and management practices.",
+      "claims": [
+        {
+          "claim": "Organizational Profiles describe current or target cybersecurity posture.",
+          "evidence": [
+            "nist-csf:027"
+          ]
+        },
+        {
+          "claim": "CSF Tiers characterize the rigor of cyber risk governance and management practices.",
+          "evidence": [
+            "nist-csf:028"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "nist-csf:027",
+          "document_id": "nist-csf",
+          "version": "NIST CSWP 29 February 2024",
+          "page": 6,
+          "section": "Source PDF page 6",
+          "text_sha256": "87eaa98225e35f077ad0295e328feae97b4acad7e1e382c92dfbef17f2fb07d4"
+        },
+        {
+          "id": "nist-csf:028",
+          "document_id": "nist-csf",
+          "version": "NIST CSWP 29 February 2024",
+          "page": 6,
+          "section": "Source PDF page 6",
+          "text_sha256": "7930766ce82af30286b33d4732f6132174ec4206e6dbe228cf4b5358027f8275"
+        }
+      ]
+    },
+    {
+      "id": "test-41-en",
+      "group": "test-41",
+      "question": "Contrast how the NIST AI RMF applies Govern with what CSF Tiers describe.",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "administrative",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "AI RMF Govern spans organizational AI risk management. CSF Tiers characterize rigor of cybersecurity risk governance and management practices.",
+      "claims": [
+        {
+          "claim": "AI RMF Govern spans organizational AI risk management.",
+          "evidence": [
+            "nist-ai:030"
+          ]
+        },
+        {
+          "claim": "CSF Tiers characterize rigor of cybersecurity risk governance and management practices.",
+          "evidence": [
+            "nist-csf:028"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "nist-ai:030",
+          "document_id": "nist-ai",
+          "version": "NIST AI 100-1 January 2023",
+          "page": 8,
+          "section": "Source PDF page 8",
+          "text_sha256": "dfaa2d9a2d25813d613a21f40975ce706010ce21cb79223c4510eae80610dc9f"
+        },
+        {
+          "id": "nist-csf:028",
+          "document_id": "nist-csf",
+          "version": "NIST CSWP 29 February 2024",
+          "page": 6,
+          "section": "Source PDF page 6",
+          "text_sha256": "7930766ce82af30286b33d4732f6132174ec4206e6dbe228cf4b5358027f8275"
+        }
+      ]
+    },
+    {
+      "id": "test-41-vi",
+      "group": "test-41",
+      "question": "So sánh cách AI RMF áp dụng Govern với đặc điểm mà các Tier của NIST CSF mô tả.",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "administrative",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "AI RMF Govern spans organizational AI risk management. CSF Tiers characterize rigor of cybersecurity risk governance and management practices.",
+      "claims": [
+        {
+          "claim": "AI RMF Govern spans organizational AI risk management.",
+          "evidence": [
+            "nist-ai:030"
+          ]
+        },
+        {
+          "claim": "CSF Tiers characterize rigor of cybersecurity risk governance and management practices.",
+          "evidence": [
+            "nist-csf:028"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "nist-ai:030",
+          "document_id": "nist-ai",
+          "version": "NIST AI 100-1 January 2023",
+          "page": 8,
+          "section": "Source PDF page 8",
+          "text_sha256": "dfaa2d9a2d25813d613a21f40975ce706010ce21cb79223c4510eae80610dc9f"
+        },
+        {
+          "id": "nist-csf:028",
+          "document_id": "nist-csf",
+          "version": "NIST CSWP 29 February 2024",
+          "page": 6,
+          "section": "Source PDF page 6",
+          "text_sha256": "7930766ce82af30286b33d4732f6132174ec4206e6dbe228cf4b5358027f8275"
+        }
+      ]
+    },
+    {
+      "id": "test-41-mixed",
+      "group": "test-41",
+      "question": "AI RMF Govern function áp dụng ở đâu, còn CSF Tiers mô tả điều gì?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "administrative",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "AI RMF Govern spans organizational AI risk management. CSF Tiers characterize rigor of cybersecurity risk governance and management practices.",
+      "claims": [
+        {
+          "claim": "AI RMF Govern spans organizational AI risk management.",
+          "evidence": [
+            "nist-ai:030"
+          ]
+        },
+        {
+          "claim": "CSF Tiers characterize rigor of cybersecurity risk governance and management practices.",
+          "evidence": [
+            "nist-csf:028"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "nist-ai:030",
+          "document_id": "nist-ai",
+          "version": "NIST AI 100-1 January 2023",
+          "page": 8,
+          "section": "Source PDF page 8",
+          "text_sha256": "dfaa2d9a2d25813d613a21f40975ce706010ce21cb79223c4510eae80610dc9f"
+        },
+        {
+          "id": "nist-csf:028",
+          "document_id": "nist-csf",
+          "version": "NIST CSWP 29 February 2024",
+          "page": 6,
+          "section": "Source PDF page 6",
+          "text_sha256": "7930766ce82af30286b33d4732f6132174ec4206e6dbe228cf4b5358027f8275"
+        }
+      ]
+    },
+    {
+      "id": "test-42-en",
+      "group": "test-42",
+      "question": "Must a new Wikimedia account holder provide their name or email?",
+      "language": "en",
+      "target_language": "vi",
+      "pair": "en->vi",
+      "domain": "policy",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Wikimedia does not require a name or email address to create an account.",
+      "claims": [
+        {
+          "claim": "Wikimedia does not require a name or email address to create an account.",
+          "evidence": [
+            "wiki-privacy:059"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "wiki-privacy:059",
+          "document_id": "wiki-privacy",
+          "version": "Wikimedia Privacy Policy localized snapshot",
+          "page": null,
+          "section": "Thông tin và đăng ký tài khoản",
+          "text_sha256": "130f6c18495178b989406e4d4ce0d12358f28029eb39d37e79628b1a763e0ce6"
+        }
+      ]
+    },
+    {
+      "id": "test-42-vi",
+      "group": "test-42",
+      "question": "Khi đăng ký tài khoản Wikimedia, có bắt buộc khai tên hoặc email không?",
+      "language": "vi",
+      "target_language": "vi",
+      "pair": "vi->vi",
+      "domain": "policy",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Wikimedia does not require a name or email address to create an account.",
+      "claims": [
+        {
+          "claim": "Wikimedia does not require a name or email address to create an account.",
+          "evidence": [
+            "wiki-privacy:059"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "wiki-privacy:059",
+          "document_id": "wiki-privacy",
+          "version": "Wikimedia Privacy Policy localized snapshot",
+          "page": null,
+          "section": "Thông tin và đăng ký tài khoản",
+          "text_sha256": "130f6c18495178b989406e4d4ce0d12358f28029eb39d37e79628b1a763e0ce6"
+        }
+      ]
+    },
+    {
+      "id": "test-42-mixed",
+      "group": "test-42",
+      "question": "Tạo Wikimedia account có mandatory name hay email không?",
+      "language": "mixed",
+      "target_language": "vi",
+      "pair": "mixed->vi",
+      "domain": "policy",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "Wikimedia does not require a name or email address to create an account.",
+      "claims": [
+        {
+          "claim": "Wikimedia does not require a name or email address to create an account.",
+          "evidence": [
+            "wiki-privacy:059"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "wiki-privacy:059",
+          "document_id": "wiki-privacy",
+          "version": "Wikimedia Privacy Policy localized snapshot",
+          "page": null,
+          "section": "Thông tin và đăng ký tài khoản",
+          "text_sha256": "130f6c18495178b989406e4d4ce0d12358f28029eb39d37e79628b1a763e0ce6"
+        }
+      ]
+    },
+    {
+      "id": "test-43-en",
+      "group": "test-43",
+      "question": "What does Wikimedia's privacy policy say about advertising-related sharing?",
+      "language": "en",
+      "target_language": "vi",
+      "pair": "en->vi",
+      "domain": "policy",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Wikimedia does not sell or share user information with third parties for advertising.",
+      "claims": [
+        {
+          "claim": "Wikimedia does not sell or share user information with third parties for advertising.",
+          "evidence": [
+            "wiki-privacy:015"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "wiki-privacy:015",
+          "document_id": "wiki-privacy",
+          "version": "Wikimedia Privacy Policy localized snapshot",
+          "page": null,
+          "section": "",
+          "text_sha256": "f3e029e13eb782677a781dbf5a1290a63c25719c7588b0ec5a486e9659b78c66"
+        }
+      ]
+    },
+    {
+      "id": "test-43-vi",
+      "group": "test-43",
+      "question": "Chính sách riêng tư Wikimedia nói gì về chia sẻ dữ liệu để quảng cáo?",
+      "language": "vi",
+      "target_language": "vi",
+      "pair": "vi->vi",
+      "domain": "policy",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Wikimedia does not sell or share user information with third parties for advertising.",
+      "claims": [
+        {
+          "claim": "Wikimedia does not sell or share user information with third parties for advertising.",
+          "evidence": [
+            "wiki-privacy:015"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "wiki-privacy:015",
+          "document_id": "wiki-privacy",
+          "version": "Wikimedia Privacy Policy localized snapshot",
+          "page": null,
+          "section": "",
+          "text_sha256": "f3e029e13eb782677a781dbf5a1290a63c25719c7588b0ec5a486e9659b78c66"
+        }
+      ]
+    },
+    {
+      "id": "test-43-mixed",
+      "group": "test-43",
+      "question": "Wikimedia có share user data cho third-party advertising không?",
+      "language": "mixed",
+      "target_language": "vi",
+      "pair": "mixed->vi",
+      "domain": "policy",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "Wikimedia does not sell or share user information with third parties for advertising.",
+      "claims": [
+        {
+          "claim": "Wikimedia does not sell or share user information with third parties for advertising.",
+          "evidence": [
+            "wiki-privacy:015"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "wiki-privacy:015",
+          "document_id": "wiki-privacy",
+          "version": "Wikimedia Privacy Policy localized snapshot",
+          "page": null,
+          "section": "",
+          "text_sha256": "f3e029e13eb782677a781dbf5a1290a63c25719c7588b0ec5a486e9659b78c66"
+        }
+      ]
+    },
+    {
+      "id": "test-44-en",
+      "group": "test-44",
+      "question": "Which two places associated with an edit can be used to disclose that it is paid?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "policy",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "A talk-page statement is one route for revealing a paid contribution. An edit-summary statement is another route for paid-contribution disclosure.",
+      "claims": [
+        {
+          "claim": "A talk-page statement is one route for revealing a paid contribution.",
+          "evidence": [
+            "wiki-terms:048"
+          ]
+        },
+        {
+          "claim": "An edit-summary statement is another route for paid-contribution disclosure.",
+          "evidence": [
+            "wiki-terms:049"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "wiki-terms:048",
+          "document_id": "wiki-terms",
+          "version": "Wikimedia Terms of Use snapshot",
+          "page": null,
+          "section": "4. Refraining from Certain Activities",
+          "text_sha256": "d1682359007bb38303c5900a8b4013a5e85959d23921760caa895198e5fa08a9"
+        },
+        {
+          "id": "wiki-terms:049",
+          "document_id": "wiki-terms",
+          "version": "Wikimedia Terms of Use snapshot",
+          "page": null,
+          "section": "4. Refraining from Certain Activities",
+          "text_sha256": "eef63908e1ee6d02385007bd5a87f9fa10eb504f3f7ec1800ce463d630296f8f"
+        }
+      ]
+    },
+    {
+      "id": "test-44-vi",
+      "group": "test-44",
+      "question": "Có thể công khai một đóng góp được trả tiền ở hai vị trí nào liên quan đến lần sửa?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "policy",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "A talk-page statement is one route for revealing a paid contribution. An edit-summary statement is another route for paid-contribution disclosure.",
+      "claims": [
+        {
+          "claim": "A talk-page statement is one route for revealing a paid contribution.",
+          "evidence": [
+            "wiki-terms:048"
+          ]
+        },
+        {
+          "claim": "An edit-summary statement is another route for paid-contribution disclosure.",
+          "evidence": [
+            "wiki-terms:049"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "wiki-terms:048",
+          "document_id": "wiki-terms",
+          "version": "Wikimedia Terms of Use snapshot",
+          "page": null,
+          "section": "4. Refraining from Certain Activities",
+          "text_sha256": "d1682359007bb38303c5900a8b4013a5e85959d23921760caa895198e5fa08a9"
+        },
+        {
+          "id": "wiki-terms:049",
+          "document_id": "wiki-terms",
+          "version": "Wikimedia Terms of Use snapshot",
+          "page": null,
+          "section": "4. Refraining from Certain Activities",
+          "text_sha256": "eef63908e1ee6d02385007bd5a87f9fa10eb504f3f7ec1800ce463d630296f8f"
+        }
+      ]
+    },
+    {
+      "id": "test-44-mixed",
+      "group": "test-44",
+      "question": "Khi làm paid edit, edit summary và chỗ nào khác có thể dùng để disclose?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "policy",
+      "category": "multi_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "A talk-page statement is one route for revealing a paid contribution. An edit-summary statement is another route for paid-contribution disclosure.",
+      "claims": [
+        {
+          "claim": "A talk-page statement is one route for revealing a paid contribution.",
+          "evidence": [
+            "wiki-terms:048"
+          ]
+        },
+        {
+          "claim": "An edit-summary statement is another route for paid-contribution disclosure.",
+          "evidence": [
+            "wiki-terms:049"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "wiki-terms:048",
+          "document_id": "wiki-terms",
+          "version": "Wikimedia Terms of Use snapshot",
+          "page": null,
+          "section": "4. Refraining from Certain Activities",
+          "text_sha256": "d1682359007bb38303c5900a8b4013a5e85959d23921760caa895198e5fa08a9"
+        },
+        {
+          "id": "wiki-terms:049",
+          "document_id": "wiki-terms",
+          "version": "Wikimedia Terms of Use snapshot",
+          "page": null,
+          "section": "4. Refraining from Certain Activities",
+          "text_sha256": "eef63908e1ee6d02385007bd5a87f9fa10eb504f3f7ec1800ce463d630296f8f"
+        }
+      ]
+    },
+    {
+      "id": "test-45-en",
+      "group": "test-45",
+      "question": "Does the Wikimedia UCoC cover in-person activities as well as online interactions?",
+      "language": "en",
+      "target_language": "vi",
+      "pair": "en->vi",
+      "domain": "policy",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "The Wikimedia Universal Code of Conduct applies to online and offline spaces.",
+      "claims": [
+        {
+          "claim": "The Wikimedia Universal Code of Conduct applies to online and offline spaces.",
+          "evidence": [
+            "wiki-ucoc:010"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "wiki-ucoc:010",
+          "document_id": "wiki-ucoc",
+          "version": "Wikimedia Universal Code of Conduct localized snapshot",
+          "page": null,
+          "section": "Tại sao chúng ta có Bộ Quy tắc Ứng xử Chung",
+          "text_sha256": "2b7419a69e60916a2cf2d3fa1e2814dc23b4f7fceaab1d72cfb950485da21061"
+        }
+      ]
+    },
+    {
+      "id": "test-45-vi",
+      "group": "test-45",
+      "question": "Bộ Quy tắc Ứng xử Chung Wikimedia áp dụng cả hoạt động trực tiếp và trực tuyến không?",
+      "language": "vi",
+      "target_language": "vi",
+      "pair": "vi->vi",
+      "domain": "policy",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "The Wikimedia Universal Code of Conduct applies to online and offline spaces.",
+      "claims": [
+        {
+          "claim": "The Wikimedia Universal Code of Conduct applies to online and offline spaces.",
+          "evidence": [
+            "wiki-ucoc:010"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "wiki-ucoc:010",
+          "document_id": "wiki-ucoc",
+          "version": "Wikimedia Universal Code of Conduct localized snapshot",
+          "page": null,
+          "section": "Tại sao chúng ta có Bộ Quy tắc Ứng xử Chung",
+          "text_sha256": "2b7419a69e60916a2cf2d3fa1e2814dc23b4f7fceaab1d72cfb950485da21061"
+        }
+      ]
+    },
+    {
+      "id": "test-45-mixed",
+      "group": "test-45",
+      "question": "Wikimedia UCoC cover cả offline events hay chỉ online interactions?",
+      "language": "mixed",
+      "target_language": "vi",
+      "pair": "mixed->vi",
+      "domain": "policy",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "The Wikimedia Universal Code of Conduct applies to online and offline spaces.",
+      "claims": [
+        {
+          "claim": "The Wikimedia Universal Code of Conduct applies to online and offline spaces.",
+          "evidence": [
+            "wiki-ucoc:010"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "wiki-ucoc:010",
+          "document_id": "wiki-ucoc",
+          "version": "Wikimedia Universal Code of Conduct localized snapshot",
+          "page": null,
+          "section": "Tại sao chúng ta có Bộ Quy tắc Ứng xử Chung",
+          "text_sha256": "2b7419a69e60916a2cf2d3fa1e2814dc23b4f7fceaab1d72cfb950485da21061"
+        }
+      ]
+    },
+    {
+      "id": "test-46-en",
+      "group": "test-46",
+      "question": "Does the UCoC cover offline events, and is email required to create a Wikimedia account?",
+      "language": "en",
+      "target_language": "vi",
+      "pair": "en->vi",
+      "domain": "policy",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "The UCoC applies in both online and offline Wikimedia spaces. An email address or name is optional for Wikimedia account creation.",
+      "claims": [
+        {
+          "claim": "The UCoC applies in both online and offline Wikimedia spaces.",
+          "evidence": [
+            "wiki-ucoc:010"
+          ]
+        },
+        {
+          "claim": "An email address or name is optional for Wikimedia account creation.",
+          "evidence": [
+            "wiki-privacy:059"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "wiki-ucoc:010",
+          "document_id": "wiki-ucoc",
+          "version": "Wikimedia Universal Code of Conduct localized snapshot",
+          "page": null,
+          "section": "Tại sao chúng ta có Bộ Quy tắc Ứng xử Chung",
+          "text_sha256": "2b7419a69e60916a2cf2d3fa1e2814dc23b4f7fceaab1d72cfb950485da21061"
+        },
+        {
+          "id": "wiki-privacy:059",
+          "document_id": "wiki-privacy",
+          "version": "Wikimedia Privacy Policy localized snapshot",
+          "page": null,
+          "section": "Thông tin và đăng ký tài khoản",
+          "text_sha256": "130f6c18495178b989406e4d4ce0d12358f28029eb39d37e79628b1a763e0ce6"
+        }
+      ]
+    },
+    {
+      "id": "test-46-vi",
+      "group": "test-46",
+      "question": "UCoC có áp dụng sự kiện trực tiếp không và người đăng ký Wikimedia có nhất thiết khai email không?",
+      "language": "vi",
+      "target_language": "vi",
+      "pair": "vi->vi",
+      "domain": "policy",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "The UCoC applies in both online and offline Wikimedia spaces. An email address or name is optional for Wikimedia account creation.",
+      "claims": [
+        {
+          "claim": "The UCoC applies in both online and offline Wikimedia spaces.",
+          "evidence": [
+            "wiki-ucoc:010"
+          ]
+        },
+        {
+          "claim": "An email address or name is optional for Wikimedia account creation.",
+          "evidence": [
+            "wiki-privacy:059"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "wiki-ucoc:010",
+          "document_id": "wiki-ucoc",
+          "version": "Wikimedia Universal Code of Conduct localized snapshot",
+          "page": null,
+          "section": "Tại sao chúng ta có Bộ Quy tắc Ứng xử Chung",
+          "text_sha256": "2b7419a69e60916a2cf2d3fa1e2814dc23b4f7fceaab1d72cfb950485da21061"
+        },
+        {
+          "id": "wiki-privacy:059",
+          "document_id": "wiki-privacy",
+          "version": "Wikimedia Privacy Policy localized snapshot",
+          "page": null,
+          "section": "Thông tin và đăng ký tài khoản",
+          "text_sha256": "130f6c18495178b989406e4d4ce0d12358f28029eb39d37e79628b1a763e0ce6"
+        }
+      ]
+    },
+    {
+      "id": "test-46-mixed",
+      "group": "test-46",
+      "question": "UCoC cover offline events không, và signup Wikimedia có bắt buộc email không?",
+      "language": "mixed",
+      "target_language": "vi",
+      "pair": "mixed->vi",
+      "domain": "policy",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "The UCoC applies in both online and offline Wikimedia spaces. An email address or name is optional for Wikimedia account creation.",
+      "claims": [
+        {
+          "claim": "The UCoC applies in both online and offline Wikimedia spaces.",
+          "evidence": [
+            "wiki-ucoc:010"
+          ]
+        },
+        {
+          "claim": "An email address or name is optional for Wikimedia account creation.",
+          "evidence": [
+            "wiki-privacy:059"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "wiki-ucoc:010",
+          "document_id": "wiki-ucoc",
+          "version": "Wikimedia Universal Code of Conduct localized snapshot",
+          "page": null,
+          "section": "Tại sao chúng ta có Bộ Quy tắc Ứng xử Chung",
+          "text_sha256": "2b7419a69e60916a2cf2d3fa1e2814dc23b4f7fceaab1d72cfb950485da21061"
+        },
+        {
+          "id": "wiki-privacy:059",
+          "document_id": "wiki-privacy",
+          "version": "Wikimedia Privacy Policy localized snapshot",
+          "page": null,
+          "section": "Thông tin và đăng ký tài khoản",
+          "text_sha256": "130f6c18495178b989406e4d4ce0d12358f28029eb39d37e79628b1a763e0ce6"
+        }
+      ]
+    },
+    {
+      "id": "test-47-en",
+      "group": "test-47",
+      "question": "What was the batch number of Ha Tien's first 50 kg PCB40 bag sold online?",
+      "language": "en",
+      "target_language": "mixed",
+      "pair": "en->mixed",
+      "domain": "annual_report",
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "gold_answer": null,
+      "claims": [],
+      "gold_evidence": []
+    },
+    {
+      "id": "test-47-vi",
+      "group": "test-47",
+      "question": "Mã lô bao xi măng PCB40 50 kg đầu tiên Hà Tiên bán trực tuyến là số nào?",
+      "language": "vi",
+      "target_language": "mixed",
+      "pair": "vi->mixed",
+      "domain": "annual_report",
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "gold_answer": null,
+      "claims": [],
+      "gold_evidence": []
+    },
+    {
+      "id": "test-47-mixed",
+      "group": "test-47",
+      "question": "Batch number của bao PCB40 50 kg đầu tiên Hà Tiên bán online là gì?",
+      "language": "mixed",
+      "target_language": "mixed",
+      "pair": "mixed->mixed",
+      "domain": "annual_report",
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "gold_answer": null,
+      "claims": [],
+      "gold_evidence": []
+    },
+    {
+      "id": "test-48-en",
+      "group": "test-48",
+      "question": "What time did the Wikimedia Foundation board begin the meeting that approved the UCoC?",
+      "language": "en",
+      "target_language": "vi",
+      "pair": "en->vi",
+      "domain": "policy",
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "gold_answer": null,
+      "claims": [],
+      "gold_evidence": []
+    },
+    {
+      "id": "test-48-vi",
+      "group": "test-48",
+      "question": "Hội đồng Wikimedia bắt đầu cuộc họp phê duyệt UCoC vào mấy giờ?",
+      "language": "vi",
+      "target_language": "vi",
+      "pair": "vi->vi",
+      "domain": "policy",
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "gold_answer": null,
+      "claims": [],
+      "gold_evidence": []
+    },
+    {
+      "id": "test-48-mixed",
+      "group": "test-48",
+      "question": "Board meeting phê duyệt UCoC của Wikimedia bắt đầu lúc mấy giờ?",
+      "language": "mixed",
+      "target_language": "vi",
+      "pair": "mixed->vi",
+      "domain": "policy",
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "gold_answer": null,
+      "claims": [],
+      "gold_evidence": []
+    },
+    {
+      "id": "test-49-en",
+      "group": "test-49",
+      "question": "How many credits does the TDTU joint program assign to History of Vietnamese Communist Party?",
+      "language": "en",
+      "target_language": "mixed",
+      "pair": "en->mixed",
+      "domain": "university",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "TDTU's joint program lists two credits for History of Vietnamese Communist Party.",
+      "claims": [
+        {
+          "claim": "TDTU's joint program lists two credits for History of Vietnamese Communist Party.",
+          "evidence": [
+            "tdtu:037"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "tdtu:037",
+          "document_id": "tdtu",
+          "version": "TDTU international curriculum web snapshot",
+          "page": null,
+          "section": "Chương trình liên kết đào tạo quốc tế",
+          "text_sha256": "8ac591ecfbf0790e3274d1524e6d32dfe84787eb2a6893869e4bf1818e57510e"
+        }
+      ]
+    },
+    {
+      "id": "test-49-vi",
+      "group": "test-49",
+      "question": "Môn Lịch sử Đảng Cộng sản Việt Nam trong chương trình liên kết của Tôn Đức Thắng có bao nhiêu tín chỉ?",
+      "language": "vi",
+      "target_language": "mixed",
+      "pair": "vi->mixed",
+      "domain": "university",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "TDTU's joint program lists two credits for History of Vietnamese Communist Party.",
+      "claims": [
+        {
+          "claim": "TDTU's joint program lists two credits for History of Vietnamese Communist Party.",
+          "evidence": [
+            "tdtu:037"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "tdtu:037",
+          "document_id": "tdtu",
+          "version": "TDTU international curriculum web snapshot",
+          "page": null,
+          "section": "Chương trình liên kết đào tạo quốc tế",
+          "text_sha256": "8ac591ecfbf0790e3274d1524e6d32dfe84787eb2a6893869e4bf1818e57510e"
+        }
+      ]
+    },
+    {
+      "id": "test-49-mixed",
+      "group": "test-49",
+      "question": "Trong joint program TDTU, môn History of Vietnamese Communist Party có mấy credits?",
+      "language": "mixed",
+      "target_language": "mixed",
+      "pair": "mixed->mixed",
+      "domain": "university",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "TDTU's joint program lists two credits for History of Vietnamese Communist Party.",
+      "claims": [
+        {
+          "claim": "TDTU's joint program lists two credits for History of Vietnamese Communist Party.",
+          "evidence": [
+            "tdtu:037"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "tdtu:037",
+          "document_id": "tdtu",
+          "version": "TDTU international curriculum web snapshot",
+          "page": null,
+          "section": "Chương trình liên kết đào tạo quốc tế",
+          "text_sha256": "8ac591ecfbf0790e3274d1524e6d32dfe84787eb2a6893869e4bf1818e57510e"
+        }
+      ]
+    },
+    {
+      "id": "test-50-en",
+      "group": "test-50",
+      "question": "Do FPT's results and AGM announcements give the same full-year 2024 profit before tax? Give both published values.",
+      "language": "en",
+      "target_language": "vi",
+      "pair": "en->vi",
+      "domain": "annual_report",
+      "category": "conflict",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "FPT's FY2024 results announcement reports VND 11,071 billion of pre-tax profit. FPT's 2025 AGM announcement gives VND 11,070 billion for FY2024 pre-tax profit.",
+      "claims": [
+        {
+          "claim": "FPT's FY2024 results announcement reports VND 11,071 billion of pre-tax profit.",
+          "evidence": [
+            "fpt-release:001"
+          ]
+        },
+        {
+          "claim": "FPT's 2025 AGM announcement gives VND 11,070 billion for FY2024 pre-tax profit.",
+          "evidence": [
+            "fpt-agm:017"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "fpt-release:001",
+          "document_id": "fpt-release",
+          "version": "FPT FY2024 results announcement",
+          "page": null,
+          "section": "2024 lần đầu công bố chiến lược AI - Bán - Xe - Số - Xanh, FPT tăng trưởng lợi nhuận trên 20%",
+          "text_sha256": "0ca1403e6e7d1b4b3df1395e57f797371dbb2193f05f42d468ca5c28b6e07c19"
+        },
+        {
+          "id": "fpt-agm:017",
+          "document_id": "fpt-agm",
+          "version": "FPT FY2024 comparative figures in 2025 AGM announcement",
+          "page": null,
+          "section": "FPT đặt mục tiêu tăng trưởng 20% doanh thu và 21% lợi nhuận trước thuế năm 2025",
+          "text_sha256": "564269301364fc6a578d542794a0de4f4d73cc105b48d33fcafa9d667cc2c4a6"
+        }
+      ]
+    },
+    {
+      "id": "test-50-vi",
+      "group": "test-50",
+      "question": "Hai thông báo kết quả và đại hội cổ đông của FPT có đưa cùng một con số lợi nhuận trước thuế 2024 không? Nêu hai số liệu công bố.",
+      "language": "vi",
+      "target_language": "vi",
+      "pair": "vi->vi",
+      "domain": "annual_report",
+      "category": "conflict",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "FPT's FY2024 results announcement reports VND 11,071 billion of pre-tax profit. FPT's 2025 AGM announcement gives VND 11,070 billion for FY2024 pre-tax profit.",
+      "claims": [
+        {
+          "claim": "FPT's FY2024 results announcement reports VND 11,071 billion of pre-tax profit.",
+          "evidence": [
+            "fpt-release:001"
+          ]
+        },
+        {
+          "claim": "FPT's 2025 AGM announcement gives VND 11,070 billion for FY2024 pre-tax profit.",
+          "evidence": [
+            "fpt-agm:017"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "fpt-release:001",
+          "document_id": "fpt-release",
+          "version": "FPT FY2024 results announcement",
+          "page": null,
+          "section": "2024 lần đầu công bố chiến lược AI - Bán - Xe - Số - Xanh, FPT tăng trưởng lợi nhuận trên 20%",
+          "text_sha256": "0ca1403e6e7d1b4b3df1395e57f797371dbb2193f05f42d468ca5c28b6e07c19"
+        },
+        {
+          "id": "fpt-agm:017",
+          "document_id": "fpt-agm",
+          "version": "FPT FY2024 comparative figures in 2025 AGM announcement",
+          "page": null,
+          "section": "FPT đặt mục tiêu tăng trưởng 20% doanh thu và 21% lợi nhuận trước thuế năm 2025",
+          "text_sha256": "564269301364fc6a578d542794a0de4f4d73cc105b48d33fcafa9d667cc2c4a6"
+        }
+      ]
+    },
+    {
+      "id": "test-50-mixed",
+      "group": "test-50",
+      "question": "FPT results announcement và AGM announcement có cùng số FY2024 pre-tax profit không? Cho mình hai số công bố.",
+      "language": "mixed",
+      "target_language": "vi",
+      "pair": "mixed->vi",
+      "domain": "annual_report",
+      "category": "conflict",
+      "difficulty": "hard",
+      "answerable": true,
+      "gold_answer": "FPT's FY2024 results announcement reports VND 11,071 billion of pre-tax profit. FPT's 2025 AGM announcement gives VND 11,070 billion for FY2024 pre-tax profit.",
+      "claims": [
+        {
+          "claim": "FPT's FY2024 results announcement reports VND 11,071 billion of pre-tax profit.",
+          "evidence": [
+            "fpt-release:001"
+          ]
+        },
+        {
+          "claim": "FPT's 2025 AGM announcement gives VND 11,070 billion for FY2024 pre-tax profit.",
+          "evidence": [
+            "fpt-agm:017"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "fpt-release:001",
+          "document_id": "fpt-release",
+          "version": "FPT FY2024 results announcement",
+          "page": null,
+          "section": "2024 lần đầu công bố chiến lược AI - Bán - Xe - Số - Xanh, FPT tăng trưởng lợi nhuận trên 20%",
+          "text_sha256": "0ca1403e6e7d1b4b3df1395e57f797371dbb2193f05f42d468ca5c28b6e07c19"
+        },
+        {
+          "id": "fpt-agm:017",
+          "document_id": "fpt-agm",
+          "version": "FPT FY2024 comparative figures in 2025 AGM announcement",
+          "page": null,
+          "section": "FPT đặt mục tiêu tăng trưởng 20% doanh thu và 21% lợi nhuận trước thuế năm 2025",
+          "text_sha256": "564269301364fc6a578d542794a0de4f4d73cc105b48d33fcafa9d667cc2c4a6"
+        }
+      ]
+    }
+  ],
+  "verification": [
+    {
+      "id": "gold-11-0",
+      "claim": "Dong Nai Technology University's English Language curriculum requires 122 accumulated credits.",
+      "evidence": [
+        "dntu:006"
+      ],
+      "sources": [
+        "dntu:006"
+      ],
+      "label": "SUPPORTED",
+      "category": "numerical"
+    },
+    {
+      "id": "gold-12-0",
+      "claim": "The first semester requires 16 compulsory credits.",
+      "evidence": [
+        "dntu:008"
+      ],
+      "sources": [
+        "dntu:008"
+      ],
+      "label": "SUPPORTED",
+      "category": "multi_fact"
+    },
+    {
+      "id": "gold-12-1",
+      "claim": "The first semester requires three elective credits.",
+      "evidence": [
+        "dntu:008"
+      ],
+      "sources": [
+        "dntu:008"
+      ],
+      "label": "SUPPORTED",
+      "category": "multi_fact"
+    },
+    {
+      "id": "gold-13-0",
+      "claim": "English Grammar is three credits.",
+      "evidence": [
+        "dntu:014"
+      ],
+      "sources": [
+        "dntu:014"
+      ],
+      "label": "SUPPORTED",
+      "category": "multi_fact"
+    },
+    {
+      "id": "gold-13-1",
+      "claim": "English Pronunciation is three credits.",
+      "evidence": [
+        "dntu:015"
+      ],
+      "sources": [
+        "dntu:015"
+      ],
+      "label": "SUPPORTED",
+      "category": "multi_fact"
+    },
+    {
+      "id": "gold-14-0",
+      "claim": "Hong Duc University's English Language outcome PO3 sets English proficiency at level 5.",
+      "evidence": [
+        "hdu:008"
+      ],
+      "sources": [
+        "hdu:008"
+      ],
+      "label": "SUPPORTED",
+      "category": "multi_fact"
+    },
+    {
+      "id": "gold-14-1",
+      "claim": "PO3 sets the second foreign language at level 3.",
+      "evidence": [
+        "hdu:008"
+      ],
+      "sources": [
+        "hdu:008"
+      ],
+      "label": "SUPPORTED",
+      "category": "multi_fact"
+    },
+    {
+      "id": "gold-15-0",
+      "claim": "PLO7 concerns applying translation theory and methods to translation and interpreting tasks.",
+      "evidence": [
+        "hdu:013"
+      ],
+      "sources": [
+        "hdu:013"
+      ],
+      "label": "SUPPORTED",
+      "category": "single"
+    },
+    {
+      "id": "gold-16-0",
+      "claim": "DNTU's English Language curriculum totals 122 credits.",
+      "evidence": [
+        "dntu:006"
+      ],
+      "sources": [
+        "dntu:006"
+      ],
+      "label": "SUPPORTED",
+      "category": "cross_document"
+    },
+    {
+      "id": "gold-16-1",
+      "claim": "Hong Duc's PO3 expects level 3 in the second foreign language.",
+      "evidence": [
+        "hdu:008"
+      ],
+      "sources": [
+        "hdu:008"
+      ],
+      "label": "SUPPORTED",
+      "category": "cross_document"
+    },
+    {
+      "id": "gold-17-0",
+      "claim": "Vinamilk's net export revenue in 2024 was VND 5,664 billion.",
+      "evidence": [
+        "vnm-vi:035"
+      ],
+      "sources": [
+        "vnm-vi:035"
+      ],
+      "label": "SUPPORTED",
+      "category": "numerical"
+    },
+    {
+      "id": "gold-18-0",
+      "claim": "Vinamilk carried out more than 26 trade promotion programs in 2024.",
+      "evidence": [
+        "vnm-en:030"
+      ],
+      "sources": [
+        "vnm-en:030"
+      ],
+      "label": "SUPPORTED",
+      "category": "numerical"
+    },
+    {
+      "id": "gold-19-0",
+      "claim": "Vinamilk-branded products had reached 63 countries and territories.",
+      "evidence": [
+        "vnm-en:028"
+      ],
+      "sources": [
+        "vnm-en:028"
+      ],
+      "label": "SUPPORTED",
+      "category": "multi_fact"
+    },
+    {
+      "id": "gold-19-1",
+      "claim": "Vinamilk expanded exports to three new countries.",
+      "evidence": [
+        "vnm-en:032"
+      ],
+      "sources": [
+        "vnm-en:032"
+      ],
+      "label": "SUPPORTED",
+      "category": "multi_fact"
+    },
+    {
+      "id": "gold-20-0",
+      "claim": "VICEM Ha Tien reported 39.6% domestic bag cement share.",
+      "evidence": [
+        "ht1:002"
+      ],
+      "sources": [
+        "ht1:002"
+      ],
+      "label": "SUPPORTED",
+      "category": "numerical"
+    },
+    {
+      "id": "gold-20-1",
+      "claim": "VICEM Ha Tien reported 30.6% bulk cement share.",
+      "evidence": [
+        "ht1:002"
+      ],
+      "sources": [
+        "ht1:002"
+      ],
+      "label": "SUPPORTED",
+      "category": "numerical"
+    },
+    {
+      "id": "gold-21-0",
+      "claim": "Ha Tien's reported average employee pay was VND 20.85 million per person per month.",
+      "evidence": [
+        "ht1:005"
+      ],
+      "sources": [
+        "ht1:005"
+      ],
+      "label": "SUPPORTED",
+      "category": "numerical"
+    },
+    {
+      "id": "gold-22-0",
+      "claim": "Ha Tien reported 35.5% overall market share in 2024.",
+      "evidence": [
+        "ht1:002"
+      ],
+      "sources": [
+        "ht1:002"
+      ],
+      "label": "SUPPORTED",
+      "category": "cross_document"
+    },
+    {
+      "id": "gold-22-1",
+      "claim": "Vinamilk reported 12.4% growth in net export revenue in 2024.",
+      "evidence": [
+        "vnm-vi:035"
+      ],
+      "sources": [
+        "vnm-vi:035"
+      ],
+      "label": "SUPPORTED",
+      "category": "cross_document"
+    },
+    {
+      "id": "gold-23-0",
+      "claim": "A Service exposes an application running on a group of Pods as a network service.",
+      "evidence": [
+        "k-svc:003"
+      ],
+      "sources": [
+        "k-svc:003"
+      ],
+      "label": "SUPPORTED",
+      "category": "single"
+    },
+    {
+      "id": "gold-24-0",
+      "claim": "Each Kubernetes Pod has its own IP address.",
+      "evidence": [
+        "k-svc:006"
+      ],
+      "sources": [
+        "k-svc:006"
+      ],
+      "label": "SUPPORTED",
+      "category": "single"
+    },
+    {
+      "id": "gold-25-0",
+      "claim": "A Kubernetes Deployment may dynamically create and destroy Pods.",
+      "evidence": [
+        "k-svc:005"
+      ],
+      "sources": [
+        "k-svc:005"
+      ],
+      "label": "SUPPORTED",
+      "category": "conditional"
+    },
+    {
+      "id": "gold-26-0",
+      "claim": "Liveness and readiness probes wait until the configured startup probe succeeds.",
+      "evidence": [
+        "k-probe:004"
+      ],
+      "sources": [
+        "k-probe:004"
+      ],
+      "label": "SUPPORTED",
+      "category": "conditional"
+    },
+    {
+      "id": "gold-27-0",
+      "claim": "On startup probe failure the kubelet kills the container and its restart policy applies.",
+      "evidence": [
+        "k-probe:005"
+      ],
+      "sources": [
+        "k-probe:005"
+      ],
+      "label": "SUPPORTED",
+      "category": "conditional"
+    },
+    {
+      "id": "gold-28-0",
+      "claim": "Liveness probes determine when to restart a container.",
+      "evidence": [
+        "k-probe:006"
+      ],
+      "sources": [
+        "k-probe:006"
+      ],
+      "label": "SUPPORTED",
+      "category": "multi_fact"
+    },
+    {
+      "id": "gold-28-1",
+      "claim": "The startup probe checks whether the application has started.",
+      "evidence": [
+        "k-probe:004"
+      ],
+      "sources": [
+        "k-probe:004"
+      ],
+      "label": "SUPPORTED",
+      "category": "multi_fact"
+    },
+    {
+      "id": "gold-29-0",
+      "claim": "A Kubernetes Service specifies logical endpoints and an access policy.",
+      "evidence": [
+        "k-svc:009"
+      ],
+      "sources": [
+        "k-svc:009"
+      ],
+      "label": "SUPPORTED",
+      "category": "cross_document"
+    },
+    {
+      "id": "gold-29-1",
+      "claim": "Kubernetes can stop sending traffic to containers that are not ready.",
+      "evidence": [
+        "k-probe:002"
+      ],
+      "sources": [
+        "k-probe:002"
+      ],
+      "label": "SUPPORTED",
+      "category": "cross_document"
+    },
+    {
+      "id": "gold-30-0",
+      "claim": "VnCoreNLP is a Java annotation pipeline for Vietnamese.",
+      "evidence": [
+        "vncore:005"
+      ],
+      "sources": [
+        "vncore:005"
+      ],
+      "label": "SUPPORTED",
+      "category": "single"
+    },
+    {
+      "id": "gold-31-0",
+      "claim": "VnCoreNLP ships its components in one JAR.",
+      "evidence": [
+        "vncore:009"
+      ],
+      "sources": [
+        "vncore:009"
+      ],
+      "label": "SUPPORTED",
+      "category": "multi_fact"
+    },
+    {
+      "id": "gold-31-1",
+      "claim": "Its pipeline may be used from the command line or Java API.",
+      "evidence": [
+        "vncore:009"
+      ],
+      "sources": [
+        "vncore:009"
+      ],
+      "label": "SUPPORTED",
+      "category": "multi_fact"
+    },
+    {
+      "id": "gold-32-0",
+      "claim": "The ViSoBERT study used five Vietnamese social media datasets for downstream evaluation.",
+      "evidence": [
+        "viso:044"
+      ],
+      "sources": [
+        "viso:044"
+      ],
+      "label": "SUPPORTED",
+      "category": "numerical"
+    },
+    {
+      "id": "gold-33-0",
+      "claim": "ViSoBERT collected Vietnamese social text from Facebook, TikTok and YouTube.",
+      "evidence": [
+        "viso:036"
+      ],
+      "sources": [
+        "viso:036"
+      ],
+      "label": "SUPPORTED",
+      "category": "single"
+    },
+    {
+      "id": "gold-34-0",
+      "claim": "VnCoreNLP provides Vietnamese named entity recognition.",
+      "evidence": [
+        "vncore:005"
+      ],
+      "sources": [
+        "vncore:005"
+      ],
+      "label": "SUPPORTED",
+      "category": "cross_document"
+    },
+    {
+      "id": "gold-34-1",
+      "claim": "ViSoBERT targets Vietnamese social media text using XLM-R.",
+      "evidence": [
+        "viso:018"
+      ],
+      "sources": [
+        "viso:018"
+      ],
+      "label": "SUPPORTED",
+      "category": "cross_document"
+    },
+    {
+      "id": "gold-35-0",
+      "claim": "Decision 749/QĐ-TTg approves a program to 2025 with orientation to 2030.",
+      "evidence": [
+        "vn-749:004"
+      ],
+      "sources": [
+        "vn-749:004"
+      ],
+      "label": "SUPPORTED",
+      "category": "numerical"
+    },
+    {
+      "id": "gold-36-0",
+      "claim": "Decision 749/QĐ-TTg was issued on 3 June 2020.",
+      "evidence": [
+        "vn-749:004"
+      ],
+      "sources": [
+        "vn-749:004"
+      ],
+      "label": "SUPPORTED",
+      "category": "single"
+    },
+    {
+      "id": "gold-37-0",
+      "claim": "The NIST AI RMF Core names Govern, Map, Measure and Manage.",
+      "evidence": [
+        "nist-ai:029",
+        "nist-ai:030"
+      ],
+      "sources": [
+        "nist-ai:029",
+        "nist-ai:030"
+      ],
+      "label": "SUPPORTED",
+      "category": "multi_fact"
+    },
+    {
+      "id": "gold-38-0",
+      "claim": "Govern applies across all stages of organizational AI risk management processes.",
+      "evidence": [
+        "nist-ai:030"
+      ],
+      "sources": [
+        "nist-ai:030"
+      ],
+      "label": "SUPPORTED",
+      "category": "conditional"
+    },
+    {
+      "id": "gold-39-0",
+      "claim": "The CSF Core organizes cybersecurity outcomes into Functions, Categories and Subcategories.",
+      "evidence": [
+        "nist-csf:026"
+      ],
+      "sources": [
+        "nist-csf:026"
+      ],
+      "label": "SUPPORTED",
+      "category": "single"
+    },
+    {
+      "id": "gold-40-0",
+      "claim": "Organizational Profiles describe current or target cybersecurity posture.",
+      "evidence": [
+        "nist-csf:027"
+      ],
+      "sources": [
+        "nist-csf:027"
+      ],
+      "label": "SUPPORTED",
+      "category": "multi_fact"
+    },
+    {
+      "id": "gold-40-1",
+      "claim": "CSF Tiers characterize the rigor of cyber risk governance and management practices.",
+      "evidence": [
+        "nist-csf:028"
+      ],
+      "sources": [
+        "nist-csf:028"
+      ],
+      "label": "SUPPORTED",
+      "category": "multi_fact"
+    },
+    {
+      "id": "gold-41-0",
+      "claim": "AI RMF Govern spans organizational AI risk management.",
+      "evidence": [
+        "nist-ai:030"
+      ],
+      "sources": [
+        "nist-ai:030"
+      ],
+      "label": "SUPPORTED",
+      "category": "cross_document"
+    },
+    {
+      "id": "gold-41-1",
+      "claim": "CSF Tiers characterize rigor of cybersecurity risk governance and management practices.",
+      "evidence": [
+        "nist-csf:028"
+      ],
+      "sources": [
+        "nist-csf:028"
+      ],
+      "label": "SUPPORTED",
+      "category": "cross_document"
+    },
+    {
+      "id": "gold-42-0",
+      "claim": "Wikimedia does not require a name or email address to create an account.",
+      "evidence": [
+        "wiki-privacy:059"
+      ],
+      "sources": [
+        "wiki-privacy:059"
+      ],
+      "label": "SUPPORTED",
+      "category": "conditional"
+    },
+    {
+      "id": "gold-43-0",
+      "claim": "Wikimedia does not sell or share user information with third parties for advertising.",
+      "evidence": [
+        "wiki-privacy:015"
+      ],
+      "sources": [
+        "wiki-privacy:015"
+      ],
+      "label": "SUPPORTED",
+      "category": "single"
+    },
+    {
+      "id": "gold-44-0",
+      "claim": "A talk-page statement is one route for revealing a paid contribution.",
+      "evidence": [
+        "wiki-terms:048"
+      ],
+      "sources": [
+        "wiki-terms:048"
+      ],
+      "label": "SUPPORTED",
+      "category": "multi_fact"
+    },
+    {
+      "id": "gold-44-1",
+      "claim": "An edit-summary statement is another route for paid-contribution disclosure.",
+      "evidence": [
+        "wiki-terms:049"
+      ],
+      "sources": [
+        "wiki-terms:049"
+      ],
+      "label": "SUPPORTED",
+      "category": "multi_fact"
+    },
+    {
+      "id": "gold-45-0",
+      "claim": "The Wikimedia Universal Code of Conduct applies to online and offline spaces.",
+      "evidence": [
+        "wiki-ucoc:010"
+      ],
+      "sources": [
+        "wiki-ucoc:010"
+      ],
+      "label": "SUPPORTED",
+      "category": "single"
+    },
+    {
+      "id": "gold-46-0",
+      "claim": "The UCoC applies in both online and offline Wikimedia spaces.",
+      "evidence": [
+        "wiki-ucoc:010"
+      ],
+      "sources": [
+        "wiki-ucoc:010"
+      ],
+      "label": "SUPPORTED",
+      "category": "cross_document"
+    },
+    {
+      "id": "gold-46-1",
+      "claim": "An email address or name is optional for Wikimedia account creation.",
+      "evidence": [
+        "wiki-privacy:059"
+      ],
+      "sources": [
+        "wiki-privacy:059"
+      ],
+      "label": "SUPPORTED",
+      "category": "cross_document"
+    },
+    {
+      "id": "gold-49-0",
+      "claim": "TDTU's joint program lists two credits for History of Vietnamese Communist Party.",
+      "evidence": [
+        "tdtu:037"
+      ],
+      "sources": [
+        "tdtu:037"
+      ],
+      "label": "SUPPORTED",
+      "category": "single"
+    },
+    {
+      "id": "manual-vn-depth",
+      "claim": "Chương trình Ngôn ngữ Anh của Hồng Đức kéo dài bốn năm.",
+      "sources": [
+        "hdu:005"
+      ],
+      "label": "SUPPORTED",
+      "category": "multilingual_paraphrase"
+    },
+    {
+      "id": "manual-mixed-credits",
+      "claim": "English Grammar ở DNTU có 3 tín chỉ.",
+      "sources": [
+        "dntu:014"
+      ],
+      "label": "SUPPORTED",
+      "category": "code_switch"
+    },
+    {
+      "id": "manual-english-credits",
+      "claim": "The DNTU English Language degree has a 122-credit requirement.",
+      "sources": [
+        "dntu:006"
+      ],
+      "label": "SUPPORTED",
+      "category": "entity_alias"
+    },
+    {
+      "id": "manual-startup",
+      "claim": "Nếu đã configure startup probe, readiness check phải chờ nó thành công.",
+      "sources": [
+        "k-probe:004"
+      ],
+      "label": "SUPPORTED",
+      "category": "scope"
+    },
+    {
+      "id": "manual-liveness",
+      "claim": "When liveness-check failures exceed tolerance, kubelet restarts the container.",
+      "sources": [
+        "k-probe:007"
+      ],
+      "label": "SUPPORTED",
+      "category": "constraint"
+    },
+    {
+      "id": "manual-liveness-equality",
+      "claim": "Kubelet restarts a container as soon as the liveness failure count equals its configured tolerance.",
+      "sources": [
+        "k-probe:007"
+      ],
+      "label": "INSUFFICIENT",
+      "category": "boundary_alteration"
+    },
+    {
+      "id": "manual-numeric",
+      "claim": "Năm 2024, doanh thu thuần xuất khẩu của Vinamilk đạt 5.664 tỷ đồng.",
+      "sources": [
+        "vnm-en:031"
+      ],
+      "label": "SUPPORTED",
+      "category": "cross_language_quantity"
+    },
+    {
+      "id": "manual-currency",
+      "claim": "Vinamilk's 2024 net export revenue was USD 5,664 billion.",
+      "sources": [
+        "vnm-en:031"
+      ],
+      "label": "INSUFFICIENT",
+      "category": "currency_alteration"
+    },
+    {
+      "id": "manual-exact-count",
+      "claim": "Vinamilk organized exactly 26 trade promotion programs in 2024.",
+      "sources": [
+        "vnm-en:030"
+      ],
+      "label": "INSUFFICIENT",
+      "category": "bound_to_exact"
+    },
+    {
+      "id": "manual-false-entity",
+      "claim": "Ha Tien spent 2024 conducting more than 26 trade promotion programs.",
+      "sources": [
+        "vnm-en:030"
+      ],
+      "label": "INSUFFICIENT",
+      "category": "entity_substitution"
+    },
+    {
+      "id": "manual-negation",
+      "claim": "Wikimedia requires your name and email address to create an account.",
+      "sources": [
+        "wiki-privacy:059"
+      ],
+      "label": "CONTRADICTED",
+      "category": "explicit_negation"
+    },
+    {
+      "id": "manual-stale",
+      "claim": "The CSF Core categories organize cybersecurity outcomes.",
+      "sources": [
+        "nist-csf:026"
+      ],
+      "valid_citation": false,
+      "label": "INSUFFICIENT",
+      "category": "stale_citation"
+    },
+    {
+      "id": "manual-irrelevant",
+      "claim": "The CSF Core has a hierarchy of functions, categories and subcategories.",
+      "sources": [
+        "vncore:005"
+      ],
+      "label": "INSUFFICIENT",
+      "category": "irrelevant_citation"
+    },
+    {
+      "id": "manual-date",
+      "claim": "Decision 749/QĐ-TTg dates to June 3, 2020.",
+      "sources": [
+        "vn-749:004"
+      ],
+      "label": "SUPPORTED",
+      "category": "date_equivalence"
+    },
+    {
+      "id": "manual-date-altered",
+      "claim": "Decision 749/QĐ-TTg was issued on June 3, 2021.",
+      "sources": [
+        "vn-749:004"
+      ],
+      "label": "CONTRADICTED",
+      "category": "date_alteration"
+    },
+    {
+      "id": "manual-fpt-discrepancy",
+      "claim": "FPT's pre-tax profit in 2024 was VND 11071 billion.",
+      "sources": [
+        "fpt-release:001",
+        "fpt-agm:017"
+      ],
+      "label": "CONFLICTING",
+      "category": "published_discrepancy"
+    },
+    {
+      "id": "manual-conditional-policy",
+      "claim": "Every Wikimedia project must allow exactly the same paid contribution disclosure procedures.",
+      "sources": [
+        "wiki-terms:052"
+      ],
+      "label": "CONTRADICTED",
+      "category": "conditional_applicability"
+    },
+    {
+      "id": "manual-predicate",
+      "claim": "Một JAR duy nhất chứa tất cả thành phần VnCoreNLP.",
+      "sources": [
+        "vncore:009"
+      ],
+      "label": "SUPPORTED",
+      "category": "multilingual_paraphrase"
+    }
+  ],
+  "manifest_sha256": "e3cbc2b5a2ad5800ca7dd1db9934214c2b1ebb5553ea23c91dfd5c2155675f6a"
+}

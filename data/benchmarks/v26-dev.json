@@ -1,0 +1,911 @@
+{
+  "label_author": "Single bilingual assistant curator",
+  "independent_review": false,
+  "passage_limit_per_source": 64,
+  "dev_source_groups": [
+    "dfvn",
+    "pho",
+    "python",
+    "vinuni"
+  ],
+  "test_source_groups": [
+    "dntu",
+    "fpt",
+    "hatien",
+    "hdu",
+    "k-probe",
+    "k-svc",
+    "nist-ai",
+    "nist-csf",
+    "tdtu",
+    "vinamilk",
+    "viso",
+    "vn-digital",
+    "vncore",
+    "wikimedia"
+  ],
+  "questions": [
+    {
+      "id": "dev-01-en",
+      "group": "dev-01",
+      "question": "Who is covered by VinUniversity's graduation English regulation?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "university",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "VinUniversity's graduation English regulation applies to full-time undergraduate and graduate students.",
+      "claims": [
+        {
+          "claim": "VinUniversity's graduation English regulation applies to full-time undergraduate and graduate students.",
+          "evidence": [
+            "vin-grad:007"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vin-grad:007",
+          "document_id": "vin-grad",
+          "version": "VUNI.78 2024-08-03",
+          "page": 2,
+          "section": "Source PDF page 2",
+          "text_sha256": "568e35e3407cc210252066513e9024e54d362c4500e6e316bc47df0b14805440"
+        }
+      ]
+    },
+    {
+      "id": "dev-01-vi",
+      "group": "dev-01",
+      "question": "Quy định tiếng Anh khi tốt nghiệp của VinUniversity áp dụng cho những sinh viên nào?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "university",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "VinUniversity's graduation English regulation applies to full-time undergraduate and graduate students.",
+      "claims": [
+        {
+          "claim": "VinUniversity's graduation English regulation applies to full-time undergraduate and graduate students.",
+          "evidence": [
+            "vin-grad:007"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vin-grad:007",
+          "document_id": "vin-grad",
+          "version": "VUNI.78 2024-08-03",
+          "page": 2,
+          "section": "Source PDF page 2",
+          "text_sha256": "568e35e3407cc210252066513e9024e54d362c4500e6e316bc47df0b14805440"
+        }
+      ]
+    },
+    {
+      "id": "dev-01-mixed",
+      "group": "dev-01",
+      "question": "English graduation policy ở VinUniversity áp dụng cho đối tượng nào?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "university",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "VinUniversity's graduation English regulation applies to full-time undergraduate and graduate students.",
+      "claims": [
+        {
+          "claim": "VinUniversity's graduation English regulation applies to full-time undergraduate and graduate students.",
+          "evidence": [
+            "vin-grad:007"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vin-grad:007",
+          "document_id": "vin-grad",
+          "version": "VUNI.78 2024-08-03",
+          "page": 2,
+          "section": "Source PDF page 2",
+          "text_sha256": "568e35e3407cc210252066513e9024e54d362c4500e6e316bc47df0b14805440"
+        }
+      ]
+    },
+    {
+      "id": "dev-02-en",
+      "group": "dev-02",
+      "question": "What prior education can satisfy the English entry rule for VinUniversity master's or doctoral students?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "university",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "A degree at bachelor's level or higher taught primarily in English can satisfy the entry requirement for master's or doctoral students.",
+      "claims": [
+        {
+          "claim": "A degree at bachelor's level or higher taught primarily in English can satisfy the entry requirement for master's or doctoral students.",
+          "evidence": [
+            "vin-grad:013"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vin-grad:013",
+          "document_id": "vin-grad",
+          "version": "VUNI.78 2024-08-03",
+          "page": 2,
+          "section": "Source PDF page 2",
+          "text_sha256": "eb479082fe6cb86ea9260e1fb76afda135d902a42d084c40c84019d8af1c4432"
+        }
+      ]
+    },
+    {
+      "id": "dev-02-vi",
+      "group": "dev-02",
+      "question": "Bằng cấp trước đó phải có điều kiện gì để học viên cao học VinUniversity đáp ứng yêu cầu tiếng Anh đầu vào?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "university",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "A degree at bachelor's level or higher taught primarily in English can satisfy the entry requirement for master's or doctoral students.",
+      "claims": [
+        {
+          "claim": "A degree at bachelor's level or higher taught primarily in English can satisfy the entry requirement for master's or doctoral students.",
+          "evidence": [
+            "vin-grad:013"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vin-grad:013",
+          "document_id": "vin-grad",
+          "version": "VUNI.78 2024-08-03",
+          "page": 2,
+          "section": "Source PDF page 2",
+          "text_sha256": "eb479082fe6cb86ea9260e1fb76afda135d902a42d084c40c84019d8af1c4432"
+        }
+      ]
+    },
+    {
+      "id": "dev-02-mixed",
+      "group": "dev-02",
+      "question": "Với master's và doctoral students của VinUniversity, bằng học trước đó đáp ứng English requirement khi nào?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "university",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "A degree at bachelor's level or higher taught primarily in English can satisfy the entry requirement for master's or doctoral students.",
+      "claims": [
+        {
+          "claim": "A degree at bachelor's level or higher taught primarily in English can satisfy the entry requirement for master's or doctoral students.",
+          "evidence": [
+            "vin-grad:013"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "vin-grad:013",
+          "document_id": "vin-grad",
+          "version": "VUNI.78 2024-08-03",
+          "page": 2,
+          "section": "Source PDF page 2",
+          "text_sha256": "eb479082fe6cb86ea9260e1fb76afda135d902a42d084c40c84019d8af1c4432"
+        }
+      ]
+    },
+    {
+      "id": "dev-03-en",
+      "group": "dev-03",
+      "question": "What type does a Python CSV reader normally return for a row?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "technical",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "A Python CSV reader normally returns each row as a list of strings.",
+      "claims": [
+        {
+          "claim": "A Python CSV reader normally returns each row as a list of strings.",
+          "evidence": [
+            "python-csv:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "python-csv:008",
+          "document_id": "python-csv",
+          "version": "Python 3.11",
+          "page": null,
+          "section": "Module Contents ¶",
+          "text_sha256": "3a68beeeaa734914a8fd330782913b1932ad45115cb576fbbb7b6334949ca770"
+        }
+      ]
+    },
+    {
+      "id": "dev-03-vi",
+      "group": "dev-03",
+      "question": "Mỗi dòng đọc bằng trình đọc CSV của Python thường có kiểu dữ liệu gì?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "technical",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "A Python CSV reader normally returns each row as a list of strings.",
+      "claims": [
+        {
+          "claim": "A Python CSV reader normally returns each row as a list of strings.",
+          "evidence": [
+            "python-csv:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "python-csv:008",
+          "document_id": "python-csv",
+          "version": "Python 3.11",
+          "page": null,
+          "section": "Module Contents ¶",
+          "text_sha256": "3a68beeeaa734914a8fd330782913b1932ad45115cb576fbbb7b6334949ca770"
+        }
+      ]
+    },
+    {
+      "id": "dev-03-mixed",
+      "group": "dev-03",
+      "question": "Dùng Python CSV reader thì mỗi row mặc định trả về kiểu gì?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "technical",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "A Python CSV reader normally returns each row as a list of strings.",
+      "claims": [
+        {
+          "claim": "A Python CSV reader normally returns each row as a list of strings.",
+          "evidence": [
+            "python-csv:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "python-csv:008",
+          "document_id": "python-csv",
+          "version": "Python 3.11",
+          "page": null,
+          "section": "Module Contents ¶",
+          "text_sha256": "3a68beeeaa734914a8fd330782913b1932ad45115cb576fbbb7b6334949ca770"
+        }
+      ]
+    },
+    {
+      "id": "dev-04-en",
+      "group": "dev-04",
+      "question": "Which Python CSV setting converts unquoted values to floats?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "technical",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "QUOTE_NONNUMERIC converts unquoted CSV fields to floating-point numbers.",
+      "claims": [
+        {
+          "claim": "QUOTE_NONNUMERIC converts unquoted CSV fields to floating-point numbers.",
+          "evidence": [
+            "python-csv:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "python-csv:008",
+          "document_id": "python-csv",
+          "version": "Python 3.11",
+          "page": null,
+          "section": "Module Contents ¶",
+          "text_sha256": "3a68beeeaa734914a8fd330782913b1932ad45115cb576fbbb7b6334949ca770"
+        }
+      ]
+    },
+    {
+      "id": "dev-04-vi",
+      "group": "dev-04",
+      "question": "Tùy chọn nào của Python CSV chuyển trường không có dấu nháy thành số thực?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "technical",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "QUOTE_NONNUMERIC converts unquoted CSV fields to floating-point numbers.",
+      "claims": [
+        {
+          "claim": "QUOTE_NONNUMERIC converts unquoted CSV fields to floating-point numbers.",
+          "evidence": [
+            "python-csv:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "python-csv:008",
+          "document_id": "python-csv",
+          "version": "Python 3.11",
+          "page": null,
+          "section": "Module Contents ¶",
+          "text_sha256": "3a68beeeaa734914a8fd330782913b1932ad45115cb576fbbb7b6334949ca770"
+        }
+      ]
+    },
+    {
+      "id": "dev-04-mixed",
+      "group": "dev-04",
+      "question": "File CSV có unquoted fields thì setting nào của Python đổi chúng thành float?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "technical",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "QUOTE_NONNUMERIC converts unquoted CSV fields to floating-point numbers.",
+      "claims": [
+        {
+          "claim": "QUOTE_NONNUMERIC converts unquoted CSV fields to floating-point numbers.",
+          "evidence": [
+            "python-csv:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "python-csv:008",
+          "document_id": "python-csv",
+          "version": "Python 3.11",
+          "page": null,
+          "section": "Module Contents ¶",
+          "text_sha256": "3a68beeeaa734914a8fd330782913b1932ad45115cb576fbbb7b6334949ca770"
+        }
+      ]
+    },
+    {
+      "id": "dev-05-en",
+      "group": "dev-05",
+      "question": "Where does DictReader get its keys if I omit fieldnames?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "technical",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "DictReader gets its field names from the first input row when fieldnames is omitted.",
+      "claims": [
+        {
+          "claim": "DictReader gets its field names from the first input row when fieldnames is omitted.",
+          "evidence": [
+            "python-csv:019"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "python-csv:019",
+          "document_id": "python-csv",
+          "version": "Python 3.11",
+          "page": null,
+          "section": "Module Contents ¶",
+          "text_sha256": "d6c8c31ae2989deba0c7f1b5bfa0fc6f096764314bbfdb02a35f9a3b592f514b"
+        }
+      ]
+    },
+    {
+      "id": "dev-05-vi",
+      "group": "dev-05",
+      "question": "Khi bỏ tham số fieldnames, DictReader lấy tên trường ở đâu?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "technical",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "DictReader gets its field names from the first input row when fieldnames is omitted.",
+      "claims": [
+        {
+          "claim": "DictReader gets its field names from the first input row when fieldnames is omitted.",
+          "evidence": [
+            "python-csv:019"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "python-csv:019",
+          "document_id": "python-csv",
+          "version": "Python 3.11",
+          "page": null,
+          "section": "Module Contents ¶",
+          "text_sha256": "d6c8c31ae2989deba0c7f1b5bfa0fc6f096764314bbfdb02a35f9a3b592f514b"
+        }
+      ]
+    },
+    {
+      "id": "dev-05-mixed",
+      "group": "dev-05",
+      "question": "DictReader lấy keys từ đâu nếu không set fieldnames?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "technical",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "DictReader gets its field names from the first input row when fieldnames is omitted.",
+      "claims": [
+        {
+          "claim": "DictReader gets its field names from the first input row when fieldnames is omitted.",
+          "evidence": [
+            "python-csv:019"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "python-csv:019",
+          "document_id": "python-csv",
+          "version": "Python 3.11",
+          "page": null,
+          "section": "Module Contents ¶",
+          "text_sha256": "d6c8c31ae2989deba0c7f1b5bfa0fc6f096764314bbfdb02a35f9a3b592f514b"
+        }
+      ]
+    },
+    {
+      "id": "dev-06-en",
+      "group": "dev-06",
+      "question": "How large was the word-level corpus used to pretrain PhoBERT?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "research",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "The PhoBERT models were trained on a 20 GB Vietnamese word-level corpus.",
+      "claims": [
+        {
+          "claim": "The PhoBERT models were trained on a 20 GB Vietnamese word-level corpus.",
+          "evidence": [
+            "pho-bert:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "pho-bert:008",
+          "document_id": "pho-bert",
+          "version": "Findings EMNLP 2020",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "0d547eb475ff399da819ce4cc0a5e18330c8ed2351ac9e2a89a7e1f9886bd47a"
+        }
+      ]
+    },
+    {
+      "id": "dev-06-vi",
+      "group": "dev-06",
+      "question": "Kho ngữ liệu tiếng Việt cấp từ dùng huấn luyện trước PhoBERT lớn bao nhiêu?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "research",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "The PhoBERT models were trained on a 20 GB Vietnamese word-level corpus.",
+      "claims": [
+        {
+          "claim": "The PhoBERT models were trained on a 20 GB Vietnamese word-level corpus.",
+          "evidence": [
+            "pho-bert:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "pho-bert:008",
+          "document_id": "pho-bert",
+          "version": "Findings EMNLP 2020",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "0d547eb475ff399da819ce4cc0a5e18330c8ed2351ac9e2a89a7e1f9886bd47a"
+        }
+      ]
+    },
+    {
+      "id": "dev-06-mixed",
+      "group": "dev-06",
+      "question": "Pretraining corpus của PhoBERT ở word level có size bao nhiêu?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "research",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "The PhoBERT models were trained on a 20 GB Vietnamese word-level corpus.",
+      "claims": [
+        {
+          "claim": "The PhoBERT models were trained on a 20 GB Vietnamese word-level corpus.",
+          "evidence": [
+            "pho-bert:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "pho-bert:008",
+          "document_id": "pho-bert",
+          "version": "Findings EMNLP 2020",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "0d547eb475ff399da819ce4cc0a5e18330c8ed2351ac9e2a89a7e1f9886bd47a"
+        }
+      ]
+    },
+    {
+      "id": "dev-07-en",
+      "group": "dev-07",
+      "question": "How many sentence pairs does the PhoMT paper introduce?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "research",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "PhoMT contains 3.02 million Vietnamese–English sentence pairs.",
+      "claims": [
+        {
+          "claim": "PhoMT contains 3.02 million Vietnamese–English sentence pairs.",
+          "evidence": [
+            "pho-mt:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "pho-mt:008",
+          "document_id": "pho-mt",
+          "version": "EMNLP 2021",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "2956aca4abd96fb57194fe3b5fbbcfd81f57b494391731a4013a67fcda03082f"
+        }
+      ]
+    },
+    {
+      "id": "dev-07-vi",
+      "group": "dev-07",
+      "question": "Bộ dữ liệu PhoMT có bao nhiêu cặp câu Việt–Anh?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "research",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "PhoMT contains 3.02 million Vietnamese–English sentence pairs.",
+      "claims": [
+        {
+          "claim": "PhoMT contains 3.02 million Vietnamese–English sentence pairs.",
+          "evidence": [
+            "pho-mt:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "pho-mt:008",
+          "document_id": "pho-mt",
+          "version": "EMNLP 2021",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "2956aca4abd96fb57194fe3b5fbbcfd81f57b494391731a4013a67fcda03082f"
+        }
+      ]
+    },
+    {
+      "id": "dev-07-mixed",
+      "group": "dev-07",
+      "question": "Dataset PhoMT có bao nhiêu Vietnamese–English sentence pairs?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "research",
+      "category": "numerical",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "PhoMT contains 3.02 million Vietnamese–English sentence pairs.",
+      "claims": [
+        {
+          "claim": "PhoMT contains 3.02 million Vietnamese–English sentence pairs.",
+          "evidence": [
+            "pho-mt:008"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "pho-mt:008",
+          "document_id": "pho-mt",
+          "version": "EMNLP 2021",
+          "page": 1,
+          "section": "Source PDF page 1",
+          "text_sha256": "2956aca4abd96fb57194fe3b5fbbcfd81f57b494391731a4013a67fcda03082f"
+        }
+      ]
+    },
+    {
+      "id": "dev-08-en",
+      "group": "dev-08",
+      "question": "Which investor segment is targeted by DFVN's product development?",
+      "language": "en",
+      "target_language": "mixed",
+      "pair": "en->mixed",
+      "domain": "annual_report",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "DFVN focuses on investment products for domestic individual customers.",
+      "claims": [
+        {
+          "claim": "DFVN focuses on investment products for domestic individual customers.",
+          "evidence": [
+            "dfvn:003"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dfvn:003",
+          "document_id": "dfvn",
+          "version": "FY2024",
+          "page": 5,
+          "section": "Source PDF page 5",
+          "text_sha256": "e62730ad5336a3f33a3f0161c5e9dd54a6972590af25f3962f877fcad51548f8"
+        }
+      ]
+    },
+    {
+      "id": "dev-08-vi",
+      "group": "dev-08",
+      "question": "DFVN tập trung phát triển sản phẩm đầu tư cho nhóm khách hàng nào?",
+      "language": "vi",
+      "target_language": "mixed",
+      "pair": "vi->mixed",
+      "domain": "annual_report",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "DFVN focuses on investment products for domestic individual customers.",
+      "claims": [
+        {
+          "claim": "DFVN focuses on investment products for domestic individual customers.",
+          "evidence": [
+            "dfvn:003"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dfvn:003",
+          "document_id": "dfvn",
+          "version": "FY2024",
+          "page": 5,
+          "section": "Source PDF page 5",
+          "text_sha256": "e62730ad5336a3f33a3f0161c5e9dd54a6972590af25f3962f877fcad51548f8"
+        }
+      ]
+    },
+    {
+      "id": "dev-08-mixed",
+      "group": "dev-08",
+      "question": "Product development của DFVN hướng tới investor segment nào?",
+      "language": "mixed",
+      "target_language": "mixed",
+      "pair": "mixed->mixed",
+      "domain": "annual_report",
+      "category": "single",
+      "difficulty": "easy",
+      "answerable": true,
+      "gold_answer": "DFVN focuses on investment products for domestic individual customers.",
+      "claims": [
+        {
+          "claim": "DFVN focuses on investment products for domestic individual customers.",
+          "evidence": [
+            "dfvn:003"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dfvn:003",
+          "document_id": "dfvn",
+          "version": "FY2024",
+          "page": 5,
+          "section": "Source PDF page 5",
+          "text_sha256": "e62730ad5336a3f33a3f0161c5e9dd54a6972590af25f3962f877fcad51548f8"
+        }
+      ]
+    },
+    {
+      "id": "dev-09-en",
+      "group": "dev-09",
+      "question": "What initiative did DFVN prepare after establishing its open-ended fund?",
+      "language": "en",
+      "target_language": "mixed",
+      "pair": "en->mixed",
+      "domain": "annual_report",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "After establishing its open-ended fund, DFVN continued preparing an additional voluntary pension fund.",
+      "claims": [
+        {
+          "claim": "After establishing its open-ended fund, DFVN continued preparing an additional voluntary pension fund.",
+          "evidence": [
+            "dfvn:006"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dfvn:006",
+          "document_id": "dfvn",
+          "version": "FY2024",
+          "page": 6,
+          "section": "Source PDF page 6",
+          "text_sha256": "a17128909efdc354d7f725d3a40f60cc4eacdcd6cc167ec1e18e2dc0f2f69bfa"
+        }
+      ]
+    },
+    {
+      "id": "dev-09-vi",
+      "group": "dev-09",
+      "question": "Sau khi thành lập quỹ mở, DFVN tiếp tục chuẩn bị quỹ nào?",
+      "language": "vi",
+      "target_language": "mixed",
+      "pair": "vi->mixed",
+      "domain": "annual_report",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "After establishing its open-ended fund, DFVN continued preparing an additional voluntary pension fund.",
+      "claims": [
+        {
+          "claim": "After establishing its open-ended fund, DFVN continued preparing an additional voluntary pension fund.",
+          "evidence": [
+            "dfvn:006"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dfvn:006",
+          "document_id": "dfvn",
+          "version": "FY2024",
+          "page": 6,
+          "section": "Source PDF page 6",
+          "text_sha256": "a17128909efdc354d7f725d3a40f60cc4eacdcd6cc167ec1e18e2dc0f2f69bfa"
+        }
+      ]
+    },
+    {
+      "id": "dev-09-mixed",
+      "group": "dev-09",
+      "question": "Sau khi open-ended fund thành lập, DFVN chuẩn bị thêm loại fund nào?",
+      "language": "mixed",
+      "target_language": "mixed",
+      "pair": "mixed->mixed",
+      "domain": "annual_report",
+      "category": "conditional",
+      "difficulty": "medium",
+      "answerable": true,
+      "gold_answer": "After establishing its open-ended fund, DFVN continued preparing an additional voluntary pension fund.",
+      "claims": [
+        {
+          "claim": "After establishing its open-ended fund, DFVN continued preparing an additional voluntary pension fund.",
+          "evidence": [
+            "dfvn:006"
+          ]
+        }
+      ],
+      "gold_evidence": [
+        {
+          "id": "dfvn:006",
+          "document_id": "dfvn",
+          "version": "FY2024",
+          "page": 6,
+          "section": "Source PDF page 6",
+          "text_sha256": "a17128909efdc354d7f725d3a40f60cc4eacdcd6cc167ec1e18e2dc0f2f69bfa"
+        }
+      ]
+    },
+    {
+      "id": "dev-10-en",
+      "group": "dev-10",
+      "question": "What was the street address of the lab where Python's CSV module was first implemented?",
+      "language": "en",
+      "target_language": "en",
+      "pair": "en->en",
+      "domain": "technical",
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "gold_answer": null,
+      "claims": [],
+      "gold_evidence": []
+    },
+    {
+      "id": "dev-10-vi",
+      "group": "dev-10",
+      "question": "Phòng thí nghiệm nơi mô-đun CSV của Python được viết lần đầu nằm ở địa chỉ nào?",
+      "language": "vi",
+      "target_language": "en",
+      "pair": "vi->en",
+      "domain": "technical",
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "gold_answer": null,
+      "claims": [],
+      "gold_evidence": []
+    },
+    {
+      "id": "dev-10-mixed",
+      "group": "dev-10",
+      "question": "CSV module của Python lần đầu được implement ở lab có street address nào?",
+      "language": "mixed",
+      "target_language": "en",
+      "pair": "mixed->en",
+      "domain": "technical",
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "gold_answer": null,
+      "claims": [],
+      "gold_evidence": []
+    }
+  ]
+}

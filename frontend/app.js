@@ -79,6 +79,15 @@ function renderAsk(data, output) {
     node("p", `${data.provider} · ${data.model ?? ""} · ${data.timing_ms.total} ms`, "meta"), citations(data.citations));
   for (const warning of data.warnings ?? []) card.append(node("p", warning));
   output.append(card);
+  if (data.evidence_experiment?.validated.length) {
+    const records = node("details");
+    records.append(node("summary", "Validated evidence records"));
+    for (const item of data.evidence_experiment.validated) {
+      records.append(node("p", item.assertion), node("blockquote", item.quote),
+        node("p", `${item.id} · ${item.source_id} · characters ${item.start}–${item.end}`, "meta"));
+    }
+    output.append(records);
+  }
   if (data.unresolved_claims?.length) {
     const review = node("article");
     review.append(node("h2", "Unresolved claims for review"));

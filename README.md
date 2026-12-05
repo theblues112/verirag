@@ -90,3 +90,15 @@ The full verifier classified all 103 offline diagnostic cases correctly. Disabli
 ### V2.5 verification recovery
 
 V2.5 adds guarded recovery for multilingual factual paraphrases and uses dense retrieval by default in the tested configuration. All four retrieval modes remain selectable. Strict answering remains the default. Assisted review lists unresolved claims separately with sources for inspection. See the [offline replay and new evaluation cases](docs/evaluation-v25.md).
+
+### V2.6 authentic multilingual evaluation
+
+The [authentic document evaluation](docs/evaluation-v26.md) compares the V2.5 baseline on 120 frozen test questions over 27 public source documents and snapshots. Dense retrieval led at Recall@5 with 68.4% and found every required passage in 10 of 39 multi-passage queries. In the live audit, standard RAG answered 61 of 113 answerable cases strictly correctly, compared with 33 after verification and bounded correction. Citation support precision rose from 77.8% to 89.1%. False abstention, incomplete cross-document retrieval, and missed conflicts remain release blockers.
+
+### V2.7 verification reliability
+
+V2.7 rechecks changed citation sets, guards explicit entity and reporting-period alignment, and distinguishes evidence expansion from scoped regeneration. See the [V2.7 diagnosis and offline evaluation](docs/evaluation-v27.md).
+
+### V2.8 evidence-first experiment
+
+The Ask form can run an optional evidence-first architecture that validates extracted facts and original source spans before drafting and independently checking an answer. V2.7 remains the default. See the [experimental design and portfolio demonstration](docs/evaluation-v28.md).

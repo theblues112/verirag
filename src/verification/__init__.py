@@ -5,6 +5,7 @@ from src.query import normalize
 from src.retrieval.ranking import Unavailable
 
 from src.verification.facts import POTENTIAL_CONSTRAINT, POTENTIAL_MEASUREMENT, compare, parse_fact, romanized
+from src.verification.alignment import alignment_issue
 from src.verification.recovery import EXPLICIT_TIME, canonical, recovered_fact
 
 LIMITING_CONTEXT = re.compile(r"^(?:this (?:only )?applies|only (?:if|for|when)|except|"
@@ -30,7 +31,50 @@ def predicate(text):
     return None
 
 
-def verify(claim, ids, authorized, candidates, nli=None, threshold=0.90, model_required=False, strategy="combined"):
+def verify(claim, ids, authorized, candidates, nli=None, threshold=0.90, model_required=False, strategy="combined",
+           *, question=""):
+    ids, candidates = list(dict.fromkeys(ids)), tuple(candidates)
+
+    def evaluate(text, citations):
+        return verify_v25(text, citations, authorized, candidates, nli, threshold, model_required, strategy)
+
+    result = evaluate(claim, ids)
+    if strategy != "combined" or not ids or any(cid not in authorized for cid in ids):
+        return result
+    if result["status"] in {"SUPPORTED", "INSUFFICIENT"} and result["method"] != "atomicity" and len(ids) > 1:
+        clauses = re.split(r",?\s+(?:and|và)\s+", claim)
+        if (len(clauses) == 2 and all(predicate(piece) or parse_fact(piece) for piece in clauses)
+                and not YEARS.search(claim)
+                and not re.search(r"\b(?:if|unless|except|only|than|because|when|under|provided|"
+                                  r"nếu|trừ|chỉ|vì|khi|đối với|trong trường hợp)\b", claim, re.I)):
+            proofs = [verify(piece, ids, authorized, candidates, nli, threshold, model_required, question=question)
+                      for piece in clauses]
+            if all(proof["status"] == "SUPPORTED" for proof in proofs):
+                retained = {cid for proof in proofs for cid in proof["evidence_ids"]}
+                return decision("SUPPORTED", "joint_clauses", "Retained citations support each independent conjunct",
+                                [cid for cid in ids if cid in retained])
+            for status in ("CONFLICTING", "CONTRADICTED"):
+                if contrary := next((proof for proof in proofs if proof["status"] == status), None):
+                    return contrary | {"method": "joint_clauses"}
+            return decision("INSUFFICIENT", "joint_clauses", "At least one independent conjunct lacks support")
+    if result["status"] == "SUPPORTED":
+        kept = result["evidence_ids"]
+        if kept != ids:
+            checked = evaluate(claim, kept)
+            if checked["status"] == "SUPPORTED" and checked["evidence_ids"] != kept:
+                return decision("INSUFFICIENT", "citation_consistency", "Citation support changed during final verification")
+            result = checked if checked["status"] != "INSUFFICIENT" else decision(
+                "INSUFFICIENT", "citation_consistency", "Retained citations do not independently support the original claim")
+        if result["status"] == "SUPPORTED":
+            issue = alignment_issue(claim, [authorized[cid].raw_text for cid in kept], question,
+                                    require_anchors=result["method"] in {"nli", "sentence_nli"})
+            if issue:
+                return decision("INSUFFICIENT", "entity_scope", issue)
+        return result
+    return result
+
+
+def verify_v25(claim, ids, authorized, candidates, nli=None, threshold=0.90, model_required=False, strategy="combined"):
     candidates = tuple(candidates)
     base = baseline_verify(claim, ids, authorized, candidates, nli, threshold, model_required, strategy)
     if strategy != "combined" or base["status"] == "CONFLICTING" or base["method"] not in {
