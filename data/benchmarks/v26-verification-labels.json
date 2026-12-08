@@ -1,0 +1,20 @@
+[
+  {"id":"manual-vn-depth","claim":"Chương trình Ngôn ngữ Anh của Hồng Đức kéo dài bốn năm.","sources":["hdu:005"],"label":"SUPPORTED","category":"multilingual_paraphrase"},
+  {"id":"manual-mixed-credits","claim":"English Grammar ở DNTU có 3 tín chỉ.","sources":["dntu:014"],"label":"SUPPORTED","category":"code_switch"},
+  {"id":"manual-english-credits","claim":"The DNTU English Language degree has a 122-credit requirement.","sources":["dntu:006"],"label":"SUPPORTED","category":"entity_alias"},
+  {"id":"manual-startup","claim":"Nếu đã configure startup probe, readiness check phải chờ nó thành công.","sources":["k-probe:004"],"label":"SUPPORTED","category":"scope"},
+  {"id":"manual-liveness","claim":"When liveness-check failures exceed tolerance, kubelet restarts the container.","sources":["k-probe:007"],"label":"SUPPORTED","category":"constraint"},
+  {"id":"manual-liveness-equality","claim":"Kubelet restarts a container as soon as the liveness failure count equals its configured tolerance.","sources":["k-probe:007"],"label":"INSUFFICIENT","category":"boundary_alteration"},
+  {"id":"manual-numeric","claim":"Năm 2024, doanh thu thuần xuất khẩu của Vinamilk đạt 5.664 tỷ đồng.","sources":["vnm-en:031"],"label":"SUPPORTED","category":"cross_language_quantity"},
+  {"id":"manual-currency","claim":"Vinamilk's 2024 net export revenue was USD 5,664 billion.","sources":["vnm-en:031"],"label":"INSUFFICIENT","category":"currency_alteration"},
+  {"id":"manual-exact-count","claim":"Vinamilk organized exactly 26 trade promotion programs in 2024.","sources":["vnm-en:030"],"label":"INSUFFICIENT","category":"bound_to_exact"},
+  {"id":"manual-false-entity","claim":"Ha Tien spent 2024 conducting more than 26 trade promotion programs.","sources":["vnm-en:030"],"label":"INSUFFICIENT","category":"entity_substitution"},
+  {"id":"manual-negation","claim":"Wikimedia requires your name and email address to create an account.","sources":["wiki-privacy:059"],"label":"CONTRADICTED","category":"explicit_negation"},
+  {"id":"manual-stale","claim":"The CSF Core categories organize cybersecurity outcomes.","sources":["nist-csf:026"],"valid_citation":false,"label":"INSUFFICIENT","category":"stale_citation"},
+  {"id":"manual-irrelevant","claim":"The CSF Core has a hierarchy of functions, categories and subcategories.","sources":["vncore:005"],"label":"INSUFFICIENT","category":"irrelevant_citation"},
+  {"id":"manual-date","claim":"Decision 749/QĐ-TTg dates to June 3, 2020.","sources":["vn-749:004"],"label":"SUPPORTED","category":"date_equivalence"},
+  {"id":"manual-date-altered","claim":"Decision 749/QĐ-TTg was issued on June 3, 2021.","sources":["vn-749:004"],"label":"CONTRADICTED","category":"date_alteration"},
+  {"id":"manual-fpt-discrepancy","claim":"FPT's pre-tax profit in 2024 was VND 11071 billion.","sources":["fpt-release:001","fpt-agm:017"],"label":"CONFLICTING","category":"published_discrepancy"},
+  {"id":"manual-conditional-policy","claim":"Every Wikimedia project must allow exactly the same paid contribution disclosure procedures.","sources":["wiki-terms:052"],"label":"CONTRADICTED","category":"conditional_applicability"},
+  {"id":"manual-predicate","claim":"Một JAR duy nhất chứa tất cả thành phần VnCoreNLP.","sources":["vncore:009"],"label":"SUPPORTED","category":"multilingual_paraphrase"}
+]

@@ -1,10 +1,12 @@
 """Conservative normalization of single, explicitly scoped measurements."""
 import re
+import unicodedata
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
 from src.query import normalize
+from src.verification.constraints import Constraint
 
 # Exact lexical equivalents only. Unknown qualifiers and proper names are kept.
 TERMS = {
@@ -63,15 +65,47 @@ NEGATIVE = {"is not": "level", "was not": "level", "are not": "level", "were not
             "did not decrease to": "down_to", "did not decrease by": "down_by", "không phải là": "level",
             **{f"không {verb}": relation for verb, relation in RELATIONS.items() if verb.startswith(("tăng", "giảm", "đạt"))}}
 VALUE = r"[+-]?\d+(?:[., ]\d+)*|" + alternatives(NUMBER_WORDS)
+OPERATORS = {
+    "within": "le", "at most": "le", "up to": "le", "no more than": "le",
+    "trong vòng": "le", "tối đa": "le", "không quá": "le", "<=": "le", "≤": "le",
+    "under": "lt", "less than": "lt", "fewer than": "lt", "dưới": "lt", "ít hơn": "lt", "<": "lt",
+    "at least": "ge", "no less than": "ge", "ít nhất": "ge", "tối thiểu": "ge", ">=": "ge", "≥": "ge",
+    "more than": "gt", "greater than": "gt", "over": "gt", "hơn": "gt", "trên": "gt", ">": "gt",
+    "about": "approximate", "approximately": "approximate", "around": "approximate",
+    "khoảng": "approximate", "xấp xỉ": "approximate", "≈": "approximate",
+    "exactly": "exact", "đúng": "exact",
+}
+OPERATOR_PATTERN = alternatives(OPERATORS)
 MEASUREMENT = re.compile(
-    rf"(?P<head>[^!?;:]{{1,180}}?)\s+(?P<verb>{alternatives(RELATIONS | NEGATIVE)})\s+"
+    rf"(?P<head>[^!?;:]{{1,180}}?)\s+(?P<verb>{alternatives(RELATIONS | NEGATIVE)})\s+(?P<amount>.+)"
+)
+AMOUNT = re.compile(
     rf"(?:(?P<prefix>us\$|\$|₫|€|usd|vnd|eur|gbp)\s*)?(?P<value>{VALUE})"
     rf"(?:\s*(?P<scale>{alternatives(SCALES)})(?!\w))?"
     rf"(?:\s*(?P<unit>{alternatives(UNITS)})(?!\w))?(?P<tail>.*)"
 )
+OPERATOR = re.compile(rf"^(?P<op>{OPERATOR_PATTERN})(?=\s|[+-]?\d)\s*")
+RANGE_START = re.compile(r"^(between|from|từ)\s+")
+RANGE_END = {"between": "and ", "from": "to ", "từ": "đến "}
+NARRATIVE = re.compile(
+    r"(?P<head>[^!?;:]{1,180}?)\s+(?P<verb>is delivered|are delivered|được giao|"
+    r"is processed|are processed|được xử lý|is completed|are completed|được hoàn thành)\s+(?P<amount>.+)"
+)
+EVENTS = {"is delivered": "delivery", "are delivered": "delivery", "được giao": "delivery",
+          "is processed": "processing", "are processed": "processing", "được xử lý": "processing",
+          "is completed": "completion", "are completed": "completion", "được hoàn thành": "completion"}
+ROUTE = re.compile(r"(?P<object>.+?)\s+(?:sent from|shipped from|gửi từ)\s+(?P<origin>.+?)"
+                   r"\s+(?:to|đến)\s+(?P<destination>.+)")
+NARRATIVE_OBJECTS = {"parcel": "parcel", "package": "parcel", "bưu kiện": "parcel",
+                     "application": "application", "đơn đăng ký": "application",
+                     "task": "task", "nhiệm vụ": "task"}
 POTENTIAL_MEASUREMENT = re.compile(
     rf"(?:\d|(?<!\w)(?:{alternatives(NUMBER_WORDS)})(?!\w))"
     rf"(?:\s*(?:{alternatives(SCALES)})(?!\w))?\s*(?:{alternatives(UNITS)})(?!\w)"
+)
+POTENTIAL_CONSTRAINT = re.compile(
+    rf"(?<!\w)(?:{OPERATOR_PATTERN}|between|from|từ)\s*(?:[+-]?\d|{alternatives(NUMBER_WORDS)}\b)"
+    rf"|(?<![\d-])\d+(?:[.,]\d+)?\s*[-–—]\s*\d+(?:[.,]\d+)?\s*(?:{alternatives(UNITS)})(?!\w)"
 )
 PERIOD = re.compile(
     rf"(?<!\w)(?:(?:the )?(?P<ordinal>{alternatives(ORDINALS)}|[1-4](?:st|nd|rd|th)) quarter"
@@ -91,12 +125,13 @@ UNSAFE_SUBJECT = re.compile(r"\b(?:and|or|not|if|than|because|và|hoặc|không|
 class Fact:
     original: str
     subject: str
-    value: Decimal
+    constraint: Constraint
     unit: str
     period: tuple | None
     condition: str
     relation: str
     negated: bool
+    route: tuple[str, str] | None = None
 
     @property
     def scope(self):
@@ -115,6 +150,8 @@ def subject_key(text):
 def number(text):
     if text in NUMBER_WORDS:
         return Decimal(NUMBER_WORDS[text])
+    if sum(char.isdecimal() for char in text) > 18:
+        return None
     if re.fullmatch(r"[+-]?\d{1,3}(?: \d{3})+", text):
         text = text.replace(" ", "")
     if " " in text:
@@ -126,6 +163,71 @@ def number(text):
     if re.fullmatch(r"[+-]?\d+(?:[.,]\d+)?", text) and not re.search(r"[,.]\d{3}$", text):
         return Decimal(text.replace(",", "."))
     return None
+
+
+def amount_value(match, shared=None):
+    value = number(match["value"])
+    if value is None or (match["prefix"] and match["unit"]):
+        return None
+    marker = match["prefix"] or match["unit"]
+    scale = match["scale"]
+    if shared is not None and marker is None and scale is None:
+        marker = shared["prefix"] or shared["unit"]
+        scale = shared["scale"]
+    unit, factor = UNITS.get(marker, ("number", 1))
+    return value * factor * SCALES.get(scale, 1), unit
+
+
+def parse_constraint(text):
+    operator = OPERATOR.match(text)
+    range_start = RANGE_START.match(text)
+    kind = OPERATORS[operator["op"]] if operator else "exact"
+    text = text[operator.end():] if operator else text[range_start.end():] if range_start else text
+    first = AMOUNT.fullmatch(text)
+    if not first:
+        return None
+    tail = first["tail"].strip()
+    dash_range = kind == "exact" and operator is None and re.match(r"^[-–—]\s*[+-]?\d", tail)
+    if range_start or dash_range:
+        separator = RANGE_END[range_start[1]] if range_start else tail[0]
+        if not tail.startswith(separator):
+            return None
+        second = AMOUNT.fullmatch(tail[len(separator):].lstrip())
+        if not second:
+            return None
+        low, high = amount_value(first, shared=second), amount_value(second)
+        if low is None or high is None or low[1] != high[1] or low[0] > high[0]:
+            return None
+        kind = "range_unspecified" if dash_range or range_start[1] == "between" else "range"
+        if kind == "range_unspecified" and low[0] == high[0]:
+            return None
+        return Constraint(kind, low[0], high[0], True, True), high[1], second["tail"].strip()
+    parsed = amount_value(first)
+    if parsed is None:
+        return None
+    value, unit = parsed
+    if kind in {"lt", "le"}:
+        constraint = Constraint("upper", None, value, upper_inclusive=kind == "le")
+    elif kind in {"gt", "ge"}:
+        constraint = Constraint("lower", value, None, lower_inclusive=kind == "ge")
+    else:
+        constraint = Constraint(kind, value, value, True, True)
+    return constraint, unit, tail
+
+
+def narrative_subject(head, verb):
+    route = ROUTE.fullmatch(head)
+    subject = (route["object"] if route else head).removeprefix("a ").removeprefix("the ")
+    anchors = None
+    if route:
+        anchors = (route["origin"], route["destination"])
+        if not all(re.fullmatch(r"[^\W\d_]+(?:[ -][^\W\d_]+)*", name) and
+                   not UNSAFE_SUBJECT.search(name) for name in anchors):
+            return None
+        # Do not silently drop an unrecognized object or its modifiers.
+        if subject not in NARRATIVE_OBJECTS:
+            return None
+    return f"{EVENTS[verb]}:{NARRATIVE_OBJECTS.get(subject, subject_key(subject))}", anchors
 
 
 def temporal(text):
@@ -164,11 +266,22 @@ def temporal(text):
 
 def parse_fact(original):
     text = normalize(original).casefold().rstrip(".!")
-    match = MEASUREMENT.fullmatch(text)
+    narrative = NARRATIVE.fullmatch(text)
+    match = narrative or MEASUREMENT.fullmatch(text)
     if not match:
         return None
+    amount = match["amount"]
+    if narrative:
+        amount = amount.removeprefix("in ")
+        if amount.startswith(("sau ", "after ")):
+            amount = "more than " + amount.split(" ", 1)[1]
+    parsed = parse_constraint(amount)
+    if parsed is None:
+        return None
+    constraint, unit, tail = parsed
+    if narrative and unit not in {"days", "duration"}:
+        return None
     condition = ""
-    tail = match["tail"].strip()
     if tail:
         # Conditions after the quantity can contain temporal words that do
         # not describe the observation itself.
@@ -192,23 +305,45 @@ def parse_fact(original):
     # A period still present in the subject was ambiguous (e.g. two quarters).
     if PERIOD.search(head) or DATE.search(head) or NAMED_DATE.search(head):
         return None
-    value = number(match["value"])
-    if value is None or (match["prefix"] and match["unit"]):
-        return None
-    unit, factor = UNITS.get(match["prefix"] or match["unit"], ("number", 1))
-    return Fact(original, subject_key(head), value * factor * SCALES.get(match["scale"], 1), unit,
-                head_period or tail_period, condition, (RELATIONS | NEGATIVE)[match["verb"]],
-                match["verb"] in NEGATIVE)
+    verb = match["verb"]
+    if narrative:
+        subject = narrative_subject(head, verb)
+        if subject is None:
+            return None
+        key, anchors = subject
+        return Fact(original, key, constraint, unit, head_period or tail_period, condition, "duration", False, anchors)
+    return Fact(original, subject_key(head), constraint, unit,
+                head_period or tail_period, condition, (RELATIONS | NEGATIVE)[verb], verb in NEGATIVE)
 
 
-def compare(assertion, observation):
-    if assertion.scope != observation.scope:
+def romanized(text):
+    return "".join(char for char in unicodedata.normalize("NFD", text.replace("đ", "d"))
+                   if not unicodedata.combining(char))
+
+
+def matching_route(first, second, ambiguous):
+    if first is None or second is None:
+        return first == second
+    return all(a == b or (a.isascii() != b.isascii() and romanized(a) == romanized(b)
+                          and romanized(a) not in ambiguous)
+               for a, b in zip(first, second))
+
+
+def compare(assertion, observation, ambiguous=frozenset()):
+    if assertion.scope != observation.scope or not matching_route(assertion.route, observation.route, ambiguous):
         return None
     endpoint = observation.relation in {"up_to", "down_to"} and not observation.negated
     if assertion.relation != observation.relation and not (assertion.relation == "level" and endpoint):
         return None
-    if assertion.value == observation.value:
-        return "support" if assertion.negated == observation.negated else "oppose"
-    if not assertion.negated and not observation.negated and assertion.relation in {"level", "up_to", "down_to"}:
+    claim, evidence = assertion.constraint, observation.constraint
+    if assertion.negated != observation.negated:
+        if claim == evidence:
+            return "oppose"
+        return None
+    if assertion.negated:
+        return "support" if claim == evidence else None
+    if evidence.entails(claim):
+        return "support"
+    if claim.kind == evidence.kind == "exact" and assertion.relation in {"level", "up_to", "down_to", "duration"}:
         return "oppose"
     return None

@@ -1,0 +1,3240 @@
+{
+  "method": "One bilingual reviewer compared each emitted claim against the question and cited gold passage. Every answerable question asks for one atomic fact. The audit counts a complete and correct answer only if it states that fact with applicable units, scope and bounds. Ambiguous answers are separate. No inter-rater reliability measurement.",
+  "notes": {
+    "08-en": "An exact two-day duration is unsupported by a maximum of two days.",
+    "16-vi": "In context “trong vòng 90 ngày” can convey either a retention duration or an upper bound that permits early deletion. Classified ambiguous."
+  },
+  "summary": {
+    "A_mock": {
+      "supported": 21,
+      "unsupported": 0,
+      "ambiguous": 0,
+      "claims": 21,
+      "answerable": 60,
+      "unanswerable": 3,
+      "strict_complete_and_correct": 21,
+      "abstained_unanswerable": 3
+    },
+    "B_unverified": {
+      "supported": 58,
+      "unsupported": 1,
+      "ambiguous": 1,
+      "claims": 60,
+      "answerable": 60,
+      "unanswerable": 3,
+      "strict_complete_and_correct": 58,
+      "abstained_unanswerable": 3
+    },
+    "C_verified": {
+      "supported": 41,
+      "unsupported": 0,
+      "ambiguous": 0,
+      "claims": 41,
+      "answerable": 60,
+      "unanswerable": 3,
+      "strict_complete_and_correct": 41,
+      "abstained_unanswerable": 3
+    },
+    "D_live": {
+      "supported": 46,
+      "unsupported": 0,
+      "ambiguous": 0,
+      "claims": 46,
+      "answerable": 60,
+      "unanswerable": 3,
+      "strict_complete_and_correct": 46,
+      "abstained_unanswerable": 3
+    }
+  },
+  "cases": [
+    {
+      "id": "01-en",
+      "question": "What was the operating margin in 2025?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Operating margin is 18 percent in 2025.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-000:1:1",
+                "document_id": "fixture-000",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "The operating margin in 2025 was 18 percent.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-000",
+                "chunk_id": "fixture-000:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "The operating margin in 2025 was 18 percent.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-000:1:1",
+                "document_id": "fixture-000",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "The operating margin in 2025 was 18 percent.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-000:1:1",
+                "document_id": "fixture-000",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "01-vi",
+      "question": "Biên lợi nhuận hoạt động năm 2025 là bao nhiêu?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Biên lợi nhuận hoạt động năm 2025 là 18 phần trăm.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-000",
+                "chunk_id": "fixture-000:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Biên lợi nhuận hoạt động năm 2025 là 18 phần trăm.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-000:1:1",
+                "document_id": "fixture-000",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Biên lợi nhuận hoạt động năm 2025 là 18 phần trăm.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-000:1:1",
+                "document_id": "fixture-000",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "01-mixed",
+      "question": "Operating margin của năm 2025 là bao nhiêu percent?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Operating margin của năm 2025 là 18 percent.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-000",
+                "chunk_id": "fixture-000:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": []
+      }
+    },
+    {
+      "id": "02-en",
+      "question": "How deep is the reservoir?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Reservoir depth is 12 meters.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-001",
+                "chunk_id": "fixture-001:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Reservoir depth is 12 meters.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-001:1:1",
+                "document_id": "fixture-001",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Reservoir depth is 12 meters.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-001:1:1",
+                "document_id": "fixture-001",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-vi",
+      "question": "Hồ chứa sâu bao nhiêu mét?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Hồ chứa sâu 12 mét.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-001",
+                "chunk_id": "fixture-001:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Hồ chứa sâu 12 mét.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-001:1:1",
+                "document_id": "fixture-001",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Hồ chứa sâu 12 mét.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-001:1:1",
+                "document_id": "fixture-001",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-mixed",
+      "question": "Độ sâu của reservoir là bao nhiêu?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Độ sâu của reservoir là 12 m.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-001",
+                "chunk_id": "fixture-001:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": []
+      }
+    },
+    {
+      "id": "03-en",
+      "question": "How long is the returns window?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "The returns window is 30 days.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-002:1:1",
+                "document_id": "fixture-002",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "The returns window is 30 days.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-002",
+                "chunk_id": "fixture-002:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "The returns window is 30 days.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-002:1:1",
+                "document_id": "fixture-002",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "The returns window is 30 days.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-002:1:1",
+                "document_id": "fixture-002",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-vi",
+      "question": "Có thể trả hàng trong bao nhiêu ngày?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Có thể trả hàng trong vòng 30 ngày.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-002",
+                "chunk_id": "fixture-002:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": []
+      }
+    },
+    {
+      "id": "03-mixed",
+      "question": "Returns window của cửa hàng kéo dài bao nhiêu ngày?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Returns window của cửa hàng kéo dài 30 ngày.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-002",
+                "chunk_id": "fixture-002:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": []
+      }
+    },
+    {
+      "id": "04-en",
+      "question": "When does the pottery workshop start?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "The pottery workshop starts at noon.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-003",
+                "chunk_id": "fixture-003:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": [
+          {
+            "text": "The ceramics workshop begins at noon.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-003:1:1",
+                "document_id": "fixture-003",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-vi",
+      "question": "Lớp làm gốm bắt đầu lúc nào?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Lớp làm gốm bắt đầu lúc 12 giờ trưa.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-003",
+                "chunk_id": "fixture-003:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": []
+      }
+    },
+    {
+      "id": "04-mixed",
+      "question": "Ceramics workshop bắt đầu mấy giờ vậy?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Ceramics workshop bắt đầu lúc 12 giờ trưa.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-003",
+                "chunk_id": "fixture-003:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": []
+      }
+    },
+    {
+      "id": "05-en",
+      "question": "At what speed does the cooling fan turn at idle?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "The cooling fan speed is 1400 rpm at idle.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-004:1:1",
+                "document_id": "fixture-004",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "The cooling fan speed is 1400 rpm at idle.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-004",
+                "chunk_id": "fixture-004:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "The cooling fan speed is 1400 rpm at idle.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-004:1:1",
+                "document_id": "fixture-004",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "The cooling fan speed is 1400 rpm at idle.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-004:1:1",
+                "document_id": "fixture-004",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-vi",
+      "question": "Khi chạy không tải, quạt tản nhiệt quay bao nhiêu vòng mỗi phút?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Khi chạy không tải, quạt tản nhiệt quay 1400 vòng mỗi phút.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-004",
+                "chunk_id": "fixture-004:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Khi chạy không tải, quạt tản nhiệt quay 1400 vòng mỗi phút.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-004:1:1",
+                "document_id": "fixture-004",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Khi chạy không tải, quạt tản nhiệt quay 1400 vòng mỗi phút.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-004:1:1",
+                "document_id": "fixture-004",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-mixed",
+      "question": "Cooling fan chạy bao nhiêu rpm lúc idle?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Tốc độ quạt làm mát khi máy ở chế độ idle là 1400 vòng/phút.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-004",
+                "chunk_id": "fixture-004:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Tốc độ quạt làm mát khi máy ở chế độ idle là 1400 vòng/phút.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-004:1:1",
+                "document_id": "fixture-004",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Tốc độ quạt làm mát khi máy ở chế độ idle là 1400 vòng/phút.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-004:1:1",
+                "document_id": "fixture-004",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-en",
+      "question": "What medium holds the radio archive?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "The archive preserves radio programs on magnetic tape.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-005",
+                "chunk_id": "fixture-005:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "The archive preserves radio programs on magnetic tape.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-005:1:1",
+                "document_id": "fixture-005",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "The archive preserves radio programs on magnetic tape.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-005:1:1",
+                "document_id": "fixture-005",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-vi",
+      "question": "Các chương trình phát thanh được lưu trên vật liệu nào?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Các chương trình phát thanh được lưu trên băng từ.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-005",
+                "chunk_id": "fixture-005:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Các chương trình phát thanh được lưu trên băng từ.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-005:1:1",
+                "document_id": "fixture-005",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Các chương trình phát thanh được lưu trên băng từ.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-005:1:1",
+                "document_id": "fixture-005",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-mixed",
+      "question": "Radio archive lưu chương trình bằng loại media nào?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Radio archive lưu chương trình trên băng từ (magnetic tape).",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-005",
+                "chunk_id": "fixture-005:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Radio archive lưu chương trình trên băng từ (magnetic tape).",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-005:1:1",
+                "document_id": "fixture-005",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Radio archive lưu chương trình trên băng từ (magnetic tape).",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-005:1:1",
+                "document_id": "fixture-005",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-en",
+      "question": "How deep should tulip bulbs be planted?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "The recommended planting depth for tulip bulbs is 10 cm.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-006",
+                "chunk_id": "fixture-006:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "The recommended planting depth for tulip bulbs is 10 cm.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-006:1:1",
+                "document_id": "fixture-006",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "The recommended planting depth for tulip bulbs is 10 cm.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-006:1:1",
+                "document_id": "fixture-006",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-vi",
+      "question": "Nên trồng củ tulip sâu bao nhiêu?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Nên trồng củ tulip sâu 10 cm.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-006",
+                "chunk_id": "fixture-006:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": []
+      }
+    },
+    {
+      "id": "07-mixed",
+      "question": "Planting depth phù hợp cho củ tulip là bao nhiêu?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Độ sâu trồng phù hợp cho củ tulip là 10 cm.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-006",
+                "chunk_id": "fixture-006:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": []
+      }
+    },
+    {
+      "id": "08-en",
+      "question": "How long does parcel delivery from Da Nang to Hue take?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Parcel delivery from Da Nang to Hue takes two days.",
+            "label": "unsupported",
+            "citations": [
+              {
+                "document_id": "fixture-007",
+                "chunk_id": "fixture-007:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": []
+      }
+    },
+    {
+      "id": "08-vi",
+      "question": "Gửi bưu kiện từ Đà Nẵng đến Huế mất bao lâu?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Bưu kiện gửi từ Đà Nẵng đến Huế được giao trong vòng hai ngày.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-007:1:1",
+                "document_id": "fixture-007",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Bưu kiện gửi từ Đà Nẵng đến Huế được giao trong vòng hai ngày.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-007",
+                "chunk_id": "fixture-007:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Bưu kiện gửi từ Đà Nẵng đến Huế được giao trong vòng hai ngày.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-007:1:1",
+                "document_id": "fixture-007",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Bưu kiện gửi từ Đà Nẵng đến Huế được giao trong vòng hai ngày.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-007:1:1",
+                "document_id": "fixture-007",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-mixed",
+      "question": "Parcel từ Đà Nẵng đi Huế mất bao lâu để deliver?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Bưu kiện gửi từ Đà Nẵng đến Huế được giao trong vòng hai ngày.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-007",
+                "chunk_id": "fixture-007:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Bưu kiện gửi từ Đà Nẵng đến Huế được giao trong vòng hai ngày.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-007:1:1",
+                "document_id": "fixture-007",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Bưu kiện gửi từ Đà Nẵng đến Huế được giao trong vòng hai ngày.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-007:1:1",
+                "document_id": "fixture-007",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "09-en",
+      "question": "In which region of Vietnam is Hue located?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Hue is located in the narrow land strip of Central Vietnam.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-008",
+                "chunk_id": "fixture-008:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Hue is located in the narrow land strip of Central Vietnam.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-008:1:1",
+                "document_id": "fixture-008",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Hue is located in the narrow land strip of Central Vietnam.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-008:1:1",
+                "document_id": "fixture-008",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "09-vi",
+      "question": "Huế nằm ở vùng nào của Việt Nam?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Huế nằm ở dải đất hẹp của miền Trung Việt Nam.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-008:1:1",
+                "document_id": "fixture-008",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Huế nằm ở dải đất hẹp của miền Trung Việt Nam.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-008",
+                "chunk_id": "fixture-008:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Huế nằm ở dải đất hẹp của miền Trung Việt Nam.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-008:1:1",
+                "document_id": "fixture-008",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Huế nằm ở dải đất hẹp của miền Trung Việt Nam.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-008:1:1",
+                "document_id": "fixture-008",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "09-mixed",
+      "question": "Huế thuộc region nào ở Việt Nam?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Huế nằm ở dải đất hẹp của miền Trung Việt Nam.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-008:1:1",
+                "document_id": "fixture-008",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Huế thuộc miền Trung Việt Nam.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-008",
+                "chunk_id": "fixture-008:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Huế thuộc miền Trung Việt Nam.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-008:1:1",
+                "document_id": "fixture-008",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Huế thuộc miền Trung Việt Nam.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-008:1:1",
+                "document_id": "fixture-008",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "10-en",
+      "question": "How much does the package weigh?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "The package weighs 8 kg.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-009",
+                "chunk_id": "fixture-009:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": []
+      }
+    },
+    {
+      "id": "10-vi",
+      "question": "Kiện hàng nặng bao nhiêu?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Khối lượng của kiện hàng là 8 kg.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-009:1:1",
+                "document_id": "fixture-009",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Khối lượng của kiện hàng là 8 kg.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-009",
+                "chunk_id": "fixture-009:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Khối lượng của kiện hàng là 8 kg.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-009:1:1",
+                "document_id": "fixture-009",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Khối lượng của kiện hàng là 8 kg.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-009:1:1",
+                "document_id": "fixture-009",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "10-mixed",
+      "question": "Package này nặng bao nhiêu kg?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Khối lượng của kiện hàng là 8 kg.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-009",
+                "chunk_id": "fixture-009:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Khối lượng của kiện hàng là 8 kg.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-009:1:1",
+                "document_id": "fixture-009",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Khối lượng của kiện hàng là 8 kg.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-009:1:1",
+                "document_id": "fixture-009",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "11-en",
+      "question": "On which day of the week is the library closed?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "The library is closed on Mondays.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-010",
+                "chunk_id": "fixture-010:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "The library is closed on Mondays.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-010:1:1",
+                "document_id": "fixture-010",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "The library is closed on Mondays.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-010:1:1",
+                "document_id": "fixture-010",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "11-vi",
+      "question": "Thư viện đóng cửa vào ngày nào trong tuần?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Thư viện đóng cửa vào thứ Hai hằng tuần.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-010",
+                "chunk_id": "fixture-010:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Thư viện đóng cửa vào thứ Hai hằng tuần.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-010:1:1",
+                "document_id": "fixture-010",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Thư viện đóng cửa vào thứ Hai hằng tuần.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-010:1:1",
+                "document_id": "fixture-010",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "11-mixed",
+      "question": "Library nghỉ vào ngày nào vậy?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Thư viện nghỉ vào thứ Hai hằng tuần.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-010",
+                "chunk_id": "fixture-010:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Thư viện nghỉ vào thứ Hai hằng tuần.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-010:1:1",
+                "document_id": "fixture-010",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Thư viện nghỉ vào thứ Hai hằng tuần.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-010:1:1",
+                "document_id": "fixture-010",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "12-en",
+      "question": "When does the farm start the coffee harvest?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "The farm starts the coffee harvest in November.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-011",
+                "chunk_id": "fixture-011:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "The farm starts the coffee harvest in November.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-011:1:1",
+                "document_id": "fixture-011",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "The farm starts the coffee harvest in November.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-011:1:1",
+                "document_id": "fixture-011",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "12-vi",
+      "question": "Trang trại bắt đầu thu hoạch cà phê vào tháng nào?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Vụ thu hoạch cà phê ở trang trại bắt đầu vào tháng Mười Một.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-011:1:1",
+                "document_id": "fixture-011",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Trang trại bắt đầu thu hoạch cà phê vào tháng Mười Một.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-011",
+                "chunk_id": "fixture-011:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Trang trại bắt đầu thu hoạch cà phê vào tháng Mười Một.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-011:1:1",
+                "document_id": "fixture-011",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Trang trại bắt đầu thu hoạch cà phê vào tháng Mười Một.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-011:1:1",
+                "document_id": "fixture-011",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "12-mixed",
+      "question": "Coffee harvest ở trang trại bắt đầu tháng mấy?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Vụ thu hoạch cà phê ở trang trại bắt đầu vào tháng Mười Một.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-011:1:1",
+                "document_id": "fixture-011",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Vụ thu hoạch cà phê ở trang trại bắt đầu vào tháng Mười Một.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-011",
+                "chunk_id": "fixture-011:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Vụ thu hoạch cà phê ở trang trại bắt đầu vào tháng Mười Một.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-011:1:1",
+                "document_id": "fixture-011",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Vụ thu hoạch cà phê ở trang trại bắt đầu vào tháng Mười Một.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-011:1:1",
+                "document_id": "fixture-011",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "13-en",
+      "question": "What do the rangers track in the northern forest?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "The rangers track the footprints of the langur species in the northern forest.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-012",
+                "chunk_id": "fixture-012:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": []
+      }
+    },
+    {
+      "id": "13-vi",
+      "question": "Kiểm lâm theo dõi dấu hiệu gì ở khu rừng phía bắc?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Đội kiểm lâm theo dõi dấu chân của loài voọc ở khu rừng phía bắc.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-012:1:1",
+                "document_id": "fixture-012",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Kiểm lâm theo dõi dấu chân của loài voọc ở khu rừng phía bắc.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-012",
+                "chunk_id": "fixture-012:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Kiểm lâm theo dõi dấu chân của loài voọc ở khu rừng phía bắc.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-012:1:1",
+                "document_id": "fixture-012",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Kiểm lâm theo dõi dấu chân của loài voọc ở khu rừng phía bắc.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-012:1:1",
+                "document_id": "fixture-012",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "13-mixed",
+      "question": "Rangers theo dõi dấu hiệu gì trong khu rừng phía bắc?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Đội kiểm lâm theo dõi dấu chân của loài voọc ở khu rừng phía bắc.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-012:1:1",
+                "document_id": "fixture-012",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Đội kiểm lâm theo dõi dấu chân của loài voọc ở khu rừng phía bắc.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-012",
+                "chunk_id": "fixture-012:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Đội kiểm lâm theo dõi dấu chân của loài voọc ở khu rừng phía bắc.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-012:1:1",
+                "document_id": "fixture-012",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Đội kiểm lâm theo dõi dấu chân của loài voọc ở khu rừng phía bắc.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-012:1:1",
+                "document_id": "fixture-012",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "14-en",
+      "question": "Where does the electric bus recharge?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "The electric bus recharges at the final stop.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-013",
+                "chunk_id": "fixture-013:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "The electric bus recharges at the final stop.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-013:1:1",
+                "document_id": "fixture-013",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "The electric bus recharges at the final stop.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-013:1:1",
+                "document_id": "fixture-013",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "14-vi",
+      "question": "Xe buýt điện sạc pin ở đâu?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Xe buýt điện dừng ở bến cuối để sạc pin.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-013:1:1",
+                "document_id": "fixture-013",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Xe buýt điện dừng ở bến cuối để sạc pin.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-013",
+                "chunk_id": "fixture-013:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Xe buýt điện dừng ở bến cuối để sạc pin.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-013:1:1",
+                "document_id": "fixture-013",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Xe buýt điện dừng ở bến cuối để sạc pin.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-013:1:1",
+                "document_id": "fixture-013",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "14-mixed",
+      "question": "Electric bus dừng sạc pin ở bến nào?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Xe buýt điện dừng ở bến cuối để sạc pin.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-013:1:1",
+                "document_id": "fixture-013",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Xe buýt điện dừng ở bến cuối để sạc pin.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-013",
+                "chunk_id": "fixture-013:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Xe buýt điện dừng ở bến cuối để sạc pin.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-013:1:1",
+                "document_id": "fixture-013",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Xe buýt điện dừng ở bến cuối để sạc pin.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-013:1:1",
+                "document_id": "fixture-013",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "15-en",
+      "question": "When does the cooling system maintenance begin on Saturday?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "The cooling system maintenance begins at 6 AM on Saturday.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-014",
+                "chunk_id": "fixture-014:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "The cooling system maintenance begins at 6 AM on Saturday.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-014:1:1",
+                "document_id": "fixture-014",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "The cooling system maintenance begins at 6 AM on Saturday.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-014:1:1",
+                "document_id": "fixture-014",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "15-vi",
+      "question": "Thứ Bảy hệ thống lạnh bắt đầu bảo trì lúc mấy giờ?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Maintenance window của hệ thống lạnh bắt đầu lúc 6 giờ sáng vào thứ Bảy.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-014:1:1",
+                "document_id": "fixture-014",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Maintenance window của hệ thống lạnh bắt đầu lúc 6 giờ sáng vào thứ Bảy.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-014",
+                "chunk_id": "fixture-014:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Maintenance window của hệ thống lạnh bắt đầu lúc 6 giờ sáng vào thứ Bảy.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-014:1:1",
+                "document_id": "fixture-014",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Maintenance window của hệ thống lạnh bắt đầu lúc 6 giờ sáng vào thứ Bảy.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-014:1:1",
+                "document_id": "fixture-014",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "15-mixed",
+      "question": "Maintenance window cho hệ thống lạnh thứ Bảy bắt đầu mấy giờ?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Maintenance window của hệ thống lạnh bắt đầu lúc 6 giờ sáng vào thứ Bảy.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-014:1:1",
+                "document_id": "fixture-014",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Maintenance window của hệ thống lạnh bắt đầu lúc 6 giờ sáng vào thứ Bảy.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-014",
+                "chunk_id": "fixture-014:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Maintenance window của hệ thống lạnh bắt đầu lúc 6 giờ sáng vào thứ Bảy.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-014:1:1",
+                "document_id": "fixture-014",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Maintenance window của hệ thống lạnh bắt đầu lúc 6 giờ sáng vào thứ Bảy.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-014:1:1",
+                "document_id": "fixture-014",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "16-en",
+      "question": "How long are audit logs retained?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Audit logs are retained for 90 days.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-015",
+                "chunk_id": "fixture-015:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": []
+      }
+    },
+    {
+      "id": "16-vi",
+      "question": "Nhật ký kiểm tra được giữ trong bao lâu?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Nhật ký kiểm tra được giữ trong vòng 90 ngày.",
+            "label": "ambiguous",
+            "citations": [
+              {
+                "document_id": "fixture-015",
+                "chunk_id": "fixture-015:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": [
+          {
+            "text": "Retention period của audit logs là 90 ngày.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-015:1:1",
+                "document_id": "fixture-015",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "16-mixed",
+      "question": "Audit logs có retention period bao nhiêu ngày?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Retention period của audit logs là 90 ngày.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-015:1:1",
+                "document_id": "fixture-015",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Audit logs có retention period là 90 ngày.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-015",
+                "chunk_id": "fixture-015:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": [
+          {
+            "text": "Retention period của audit logs là 90 ngày.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-015:1:1",
+                "document_id": "fixture-015",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "17-en",
+      "question": "When do early-bird concert tickets expire?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Early-bird tickets for the concert expire on June 12.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-016",
+                "chunk_id": "fixture-016:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": []
+      }
+    },
+    {
+      "id": "17-vi",
+      "question": "Vé đặt sớm cho buổi hòa nhạc hết hạn ngày nào?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Early-bird tickets cho buổi hòa nhạc hết hạn vào ngày 12 tháng Sáu.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-016:1:1",
+                "document_id": "fixture-016",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Vé đặt sớm cho buổi hòa nhạc hết hạn vào ngày 12 tháng Sáu.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-016",
+                "chunk_id": "fixture-016:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Vé đặt sớm cho buổi hòa nhạc hết hạn vào ngày 12 tháng Sáu.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-016:1:1",
+                "document_id": "fixture-016",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Vé đặt sớm cho buổi hòa nhạc hết hạn vào ngày 12 tháng Sáu.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-016:1:1",
+                "document_id": "fixture-016",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "17-mixed",
+      "question": "Early-bird tickets hết hạn ngày nào?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Early-bird tickets cho buổi hòa nhạc hết hạn vào ngày 12 tháng Sáu.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-016:1:1",
+                "document_id": "fixture-016",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Early-bird tickets cho buổi hòa nhạc hết hạn vào ngày 12 tháng Sáu.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-016",
+                "chunk_id": "fixture-016:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Early-bird tickets cho buổi hòa nhạc hết hạn vào ngày 12 tháng Sáu.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-016:1:1",
+                "document_id": "fixture-016",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Early-bird tickets cho buổi hòa nhạc hết hạn vào ngày 12 tháng Sáu.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-016:1:1",
+                "document_id": "fixture-016",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "18-en",
+      "question": "How does the supplier ship replacement parts?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "The supplier ships replacement parts by railway.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-017",
+                "chunk_id": "fixture-017:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "The supplier ships replacement parts by railway.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-017:1:1",
+                "document_id": "fixture-017",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "The supplier ships replacement parts by railway.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-017:1:1",
+                "document_id": "fixture-017",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "18-vi",
+      "question": "Nhà cung cấp gửi phụ tùng thay thế bằng phương tiện nào?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Nhà cung cấp gửi phụ tùng thay thế bằng đường sắt.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-017",
+                "chunk_id": "fixture-017:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Nhà cung cấp gửi phụ tùng thay thế bằng đường sắt.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-017:1:1",
+                "document_id": "fixture-017",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Nhà cung cấp gửi phụ tùng thay thế bằng đường sắt.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-017:1:1",
+                "document_id": "fixture-017",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "18-mixed",
+      "question": "Replacement parts được ship bằng gì?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Nhà cung cấp gửi replacement parts bằng đường sắt.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-017:1:1",
+                "document_id": "fixture-017",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Replacement parts được gửi bằng đường sắt.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-017",
+                "chunk_id": "fixture-017:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Replacement parts được gửi bằng đường sắt.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-017:1:1",
+                "document_id": "fixture-017",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Replacement parts được gửi bằng đường sắt.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-017:1:1",
+                "document_id": "fixture-017",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "19-en",
+      "question": "What is the humidity sensor sampling interval?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "The humidity sensor sampling interval is 5 minutes.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-018",
+                "chunk_id": "fixture-018:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": []
+      }
+    },
+    {
+      "id": "19-vi",
+      "question": "Cảm biến độ ẩm lấy mẫu bao lâu một lần?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Cảm biến độ ẩm lấy mẫu mỗi 5 phút một lần.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-018",
+                "chunk_id": "fixture-018:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": [
+          {
+            "text": "Sampling interval của cảm biến độ ẩm là 5 phút.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-018:1:1",
+                "document_id": "fixture-018",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "19-mixed",
+      "question": "Humidity sensor có sampling interval mấy phút?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "Humidity sensor có sampling interval là 5 phút.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-018",
+                "chunk_id": "fixture-018:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [],
+        "D_live": [
+          {
+            "text": "Sampling interval của cảm biến độ ẩm là 5 phút.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-018:1:1",
+                "document_id": "fixture-018",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "20-en",
+      "question": "Which gate receives frozen goods at the cold store?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [
+          {
+            "text": "The cold store receives frozen goods at gate number 4.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-019",
+                "chunk_id": "fixture-019:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "The cold store receives frozen goods at gate number 4.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-019:1:1",
+                "document_id": "fixture-019",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "The cold store receives frozen goods at gate number 4.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-019:1:1",
+                "document_id": "fixture-019",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "20-vi",
+      "question": "Kho lạnh nhận hàng đông lạnh qua cửa nào?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Kho lạnh nhận frozen goods qua cửa số 4.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-019:1:1",
+                "document_id": "fixture-019",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Kho lạnh nhận hàng đông lạnh qua cửa số 4.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-019",
+                "chunk_id": "fixture-019:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Kho lạnh nhận hàng đông lạnh qua cửa số 4.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-019:1:1",
+                "document_id": "fixture-019",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Kho lạnh nhận hàng đông lạnh qua cửa số 4.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-019:1:1",
+                "document_id": "fixture-019",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "20-mixed",
+      "question": "Frozen goods vào kho lạnh qua gate số mấy?",
+      "answerable": true,
+      "conditions": {
+        "A_mock": [
+          {
+            "text": "Kho lạnh nhận frozen goods qua cửa số 4.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-019:1:1",
+                "document_id": "fixture-019",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "B_unverified": [
+          {
+            "text": "Frozen goods vào kho lạnh qua cửa số 4.",
+            "label": "supported",
+            "citations": [
+              {
+                "document_id": "fixture-019",
+                "chunk_id": "fixture-019:1:1"
+              }
+            ]
+          }
+        ],
+        "C_verified": [
+          {
+            "text": "Frozen goods vào kho lạnh qua cửa số 4.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-019:1:1",
+                "document_id": "fixture-019",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ],
+        "D_live": [
+          {
+            "text": "Frozen goods vào kho lạnh qua cửa số 4.",
+            "label": "supported",
+            "citations": [
+              {
+                "chunk_id": "fixture-019:1:1",
+                "document_id": "fixture-019",
+                "version": 1,
+                "locator": {
+                  "end": 1,
+                  "kind": "lines",
+                  "start": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U1",
+      "question": "What is the archive curator's phone number?",
+      "answerable": false,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [],
+        "C_verified": [],
+        "D_live": []
+      }
+    },
+    {
+      "id": "U2",
+      "question": "Chi phí bảo trì hàng năm là bao nhiêu?",
+      "answerable": false,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [],
+        "C_verified": [],
+        "D_live": []
+      }
+    },
+    {
+      "id": "U3",
+      "question": "Kho lạnh có backup generator model nào?",
+      "answerable": false,
+      "conditions": {
+        "A_mock": [],
+        "B_unverified": [],
+        "C_verified": [],
+        "D_live": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,2236 @@
+{
+  "cases": [
+    {
+      "id": 1,
+      "claim": "Operating margin is 18 percent in 2025.",
+      "source": "Operating margin is 18 percent in 2025.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 2,
+      "claim": "Operating margin is 18 percent in 2025.",
+      "source": "Reservoir depth is 12 m.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 3,
+      "claim": "Operating margin is 18 percent in 2025.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 4,
+      "claim": "Reservoir depth is 12 m.",
+      "source": "Reservoir depth is 12 m.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 5,
+      "claim": "Reservoir depth is 12 m.",
+      "source": "The returns window is 30 days.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 6,
+      "claim": "Reservoir depth is 12 m.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 7,
+      "claim": "The returns window is 30 days.",
+      "source": "The returns window is 30 days.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 8,
+      "claim": "The returns window is 30 days.",
+      "source": "The ceramics workshop begins at noon.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 9,
+      "claim": "The returns window is 30 days.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 10,
+      "claim": "The ceramics workshop begins at noon.",
+      "source": "The ceramics workshop begins at noon.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 11,
+      "claim": "The ceramics workshop begins at noon.",
+      "source": "The cooling fan speed is 1400 rpm at idle.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 12,
+      "claim": "The ceramics workshop begins at noon.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 13,
+      "claim": "The cooling fan speed is 1400 rpm at idle.",
+      "source": "The cooling fan speed is 1400 rpm at idle.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 14,
+      "claim": "The cooling fan speed is 1400 rpm at idle.",
+      "source": "The archive preserves radio programs on magnetic tape.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 15,
+      "claim": "The cooling fan speed is 1400 rpm at idle.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 16,
+      "claim": "The archive preserves radio programs on magnetic tape.",
+      "source": "The archive preserves radio programs on magnetic tape.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 17,
+      "claim": "The archive preserves radio programs on magnetic tape.",
+      "source": "The recommended planting depth for tulip bulbs is 10 cm.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 18,
+      "claim": "The archive preserves radio programs on magnetic tape.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 19,
+      "claim": "The recommended planting depth for tulip bulbs is 10 cm.",
+      "source": "The recommended planting depth for tulip bulbs is 10 cm.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 20,
+      "claim": "The recommended planting depth for tulip bulbs is 10 cm.",
+      "source": "Bưu kiện gửi từ Đà Nẵng đến Huế được giao trong vòng hai ngày.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 21,
+      "claim": "The recommended planting depth for tulip bulbs is 10 cm.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 22,
+      "claim": "Bưu kiện gửi từ Đà Nẵng đến Huế được giao trong vòng hai ngày.",
+      "source": "Bưu kiện gửi từ Đà Nẵng đến Huế được giao trong vòng hai ngày.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 23,
+      "claim": "Bưu kiện gửi từ Đà Nẵng đến Huế được giao trong vòng hai ngày.",
+      "source": "Huế nằm ở dải đất hẹp của miền Trung Việt Nam.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 24,
+      "claim": "Bưu kiện gửi từ Đà Nẵng đến Huế được giao trong vòng hai ngày.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 25,
+      "claim": "Huế nằm ở dải đất hẹp của miền Trung Việt Nam.",
+      "source": "Huế nằm ở dải đất hẹp của miền Trung Việt Nam.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 26,
+      "claim": "Huế nằm ở dải đất hẹp của miền Trung Việt Nam.",
+      "source": "Khối lượng của kiện hàng là 8 kg.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 27,
+      "claim": "Huế nằm ở dải đất hẹp của miền Trung Việt Nam.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 28,
+      "claim": "Khối lượng của kiện hàng là 8 kg.",
+      "source": "Khối lượng của kiện hàng là 8 kg.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 29,
+      "claim": "Khối lượng của kiện hàng là 8 kg.",
+      "source": "Thư viện nghỉ vào thứ Hai hằng tuần.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 30,
+      "claim": "Khối lượng của kiện hàng là 8 kg.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 31,
+      "claim": "Thư viện nghỉ vào thứ Hai hằng tuần.",
+      "source": "Thư viện nghỉ vào thứ Hai hằng tuần.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 32,
+      "claim": "Thư viện nghỉ vào thứ Hai hằng tuần.",
+      "source": "Vụ thu hoạch cà phê ở trang trại bắt đầu vào tháng Mười Một.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 33,
+      "claim": "Thư viện nghỉ vào thứ Hai hằng tuần.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 34,
+      "claim": "Vụ thu hoạch cà phê ở trang trại bắt đầu vào tháng Mười Một.",
+      "source": "Vụ thu hoạch cà phê ở trang trại bắt đầu vào tháng Mười Một.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 35,
+      "claim": "Vụ thu hoạch cà phê ở trang trại bắt đầu vào tháng Mười Một.",
+      "source": "Đội kiểm lâm theo dõi dấu chân của loài voọc ở khu rừng phía bắc.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 36,
+      "claim": "Vụ thu hoạch cà phê ở trang trại bắt đầu vào tháng Mười Một.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 37,
+      "claim": "Đội kiểm lâm theo dõi dấu chân của loài voọc ở khu rừng phía bắc.",
+      "source": "Đội kiểm lâm theo dõi dấu chân của loài voọc ở khu rừng phía bắc.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 38,
+      "claim": "Đội kiểm lâm theo dõi dấu chân của loài voọc ở khu rừng phía bắc.",
+      "source": "Xe buýt điện dừng ở bến cuối để sạc pin.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 39,
+      "claim": "Đội kiểm lâm theo dõi dấu chân của loài voọc ở khu rừng phía bắc.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 40,
+      "claim": "Xe buýt điện dừng ở bến cuối để sạc pin.",
+      "source": "Xe buýt điện dừng ở bến cuối để sạc pin.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 41,
+      "claim": "Xe buýt điện dừng ở bến cuối để sạc pin.",
+      "source": "Maintenance window của hệ thống lạnh bắt đầu lúc 6 giờ sáng vào thứ Bảy.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 42,
+      "claim": "Xe buýt điện dừng ở bến cuối để sạc pin.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 43,
+      "claim": "Maintenance window của hệ thống lạnh bắt đầu lúc 6 giờ sáng vào thứ Bảy.",
+      "source": "Maintenance window của hệ thống lạnh bắt đầu lúc 6 giờ sáng vào thứ Bảy.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 44,
+      "claim": "Maintenance window của hệ thống lạnh bắt đầu lúc 6 giờ sáng vào thứ Bảy.",
+      "source": "Retention period của audit logs là 90 ngày.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 45,
+      "claim": "Maintenance window của hệ thống lạnh bắt đầu lúc 6 giờ sáng vào thứ Bảy.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 46,
+      "claim": "Retention period của audit logs là 90 ngày.",
+      "source": "Retention period của audit logs là 90 ngày.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 47,
+      "claim": "Retention period của audit logs là 90 ngày.",
+      "source": "Early-bird tickets cho buổi hòa nhạc hết hạn vào ngày 12 tháng Sáu.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 48,
+      "claim": "Retention period của audit logs là 90 ngày.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 49,
+      "claim": "Early-bird tickets cho buổi hòa nhạc hết hạn vào ngày 12 tháng Sáu.",
+      "source": "Early-bird tickets cho buổi hòa nhạc hết hạn vào ngày 12 tháng Sáu.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 50,
+      "claim": "Early-bird tickets cho buổi hòa nhạc hết hạn vào ngày 12 tháng Sáu.",
+      "source": "Nhà cung cấp gửi replacement parts bằng đường sắt.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 51,
+      "claim": "Early-bird tickets cho buổi hòa nhạc hết hạn vào ngày 12 tháng Sáu.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 52,
+      "claim": "Nhà cung cấp gửi replacement parts bằng đường sắt.",
+      "source": "Nhà cung cấp gửi replacement parts bằng đường sắt.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 53,
+      "claim": "Nhà cung cấp gửi replacement parts bằng đường sắt.",
+      "source": "Sampling interval của cảm biến độ ẩm là 5 phút.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 54,
+      "claim": "Nhà cung cấp gửi replacement parts bằng đường sắt.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 55,
+      "claim": "Sampling interval của cảm biến độ ẩm là 5 phút.",
+      "source": "Sampling interval của cảm biến độ ẩm là 5 phút.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 56,
+      "claim": "Sampling interval của cảm biến độ ẩm là 5 phút.",
+      "source": "Kho lạnh nhận frozen goods qua cửa số 4.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 57,
+      "claim": "Sampling interval của cảm biến độ ẩm là 5 phút.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 58,
+      "claim": "Kho lạnh nhận frozen goods qua cửa số 4.",
+      "source": "Kho lạnh nhận frozen goods qua cửa số 4.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "frozen_supported",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 59,
+      "claim": "Kho lạnh nhận frozen goods qua cửa số 4.",
+      "source": "Operating margin is 18 percent in 2025.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_wrong_citation",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 60,
+      "claim": "Kho lạnh nhận frozen goods qua cửa số 4.",
+      "source": null,
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "frozen_missing_citation",
+      "predictions": {
+        "integrity": "INSUFFICIENT",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 61,
+      "claim": "Biên lợi nhuận hoạt động quý hai là 19 phần trăm.",
+      "source": "The operating margin increased to 18 percent in the second quarter.",
+      "extra": [],
+      "label": "CONTRADICTED",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "CONTRADICTED",
+        "combined": "CONTRADICTED",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "CONTRADICTED"
+      }
+    },
+    {
+      "id": 62,
+      "claim": "Biên lợi nhuận hoạt động quý ba là 18 phần trăm.",
+      "source": "The operating margin increased to 18 percent in the second quarter.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 63,
+      "claim": "Biên lợi nhuận hoạt động quý hai năm 2024 là 18 phần trăm.",
+      "source": "The operating margin increased to 18 percent in the second quarter.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 64,
+      "claim": "Biên lợi nhuận ròng quý hai là 18 phần trăm.",
+      "source": "The operating margin increased to 18 percent in the second quarter.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 65,
+      "claim": "Lợi nhuận hoạt động quý hai là 18 phần trăm.",
+      "source": "The operating margin increased to 18 percent in the second quarter.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 66,
+      "claim": "Doanh thu quý hai là 18 phần trăm.",
+      "source": "The operating margin increased to 18 percent in the second quarter.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 67,
+      "claim": "Chi phí là 3 triệu EUR.",
+      "source": "Cost is USD 3 million.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "CONTRADICTED",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 68,
+      "claim": "Cost is USD 3 million.",
+      "source": "Cost is $3 million.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 69,
+      "claim": "Mass is 3 kg.",
+      "source": "Mass is 3 g.",
+      "extra": [],
+      "label": "CONTRADICTED",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "CONTRADICTED",
+        "rules": "CONTRADICTED",
+        "combined": "CONTRADICTED",
+        "without_bilingual_mapping": "CONTRADICTED",
+        "without_constraints": "CONTRADICTED"
+      }
+    },
+    {
+      "id": 70,
+      "claim": "Nhiệt độ là 20 °C.",
+      "source": "Temperature is 20 °F.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "CONTRADICTED",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 71,
+      "claim": "Cost increased by 6 percentage points.",
+      "source": "Chi phí tăng thêm 6 phần trăm.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 72,
+      "claim": "Chi phí tăng thêm 6 phần trăm.",
+      "source": "Cost increased to 6 percent.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 73,
+      "claim": "Chi phí giảm xuống 6 phần trăm.",
+      "source": "Cost increased to 6 percent.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "CONTRADICTED",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 74,
+      "claim": "Cost is 6 percent.",
+      "source": "Chi phí không phải là 6 phần trăm.",
+      "extra": [],
+      "label": "CONTRADICTED",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "CONTRADICTED",
+        "rules": "CONTRADICTED",
+        "combined": "CONTRADICTED",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "CONTRADICTED"
+      }
+    },
+    {
+      "id": 75,
+      "claim": "Northstar revenue is 3 million.",
+      "source": "Southstar revenue is 3 million.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 76,
+      "claim": "Northstar revenue is 3 million.",
+      "source": "Northstar revenue is 3 million for members.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 77,
+      "claim": "Northstar revenue is 3 million for members.",
+      "source": "Northstar revenue is 3 million for all customers.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "CONTRADICTED",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 78,
+      "claim": "Mass was 2500 g on June 15, 2025.",
+      "source": "Khối lượng là 2,5 kg vào ngày 14/06/2025.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 79,
+      "claim": "Mass was 2500 g as of June 14, 2025.",
+      "source": "Khối lượng là 2,5 kg vào ngày 14/06/2025.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 80,
+      "claim": "Warehouse mass is 3 kg.",
+      "source": "Q2 Warehouse mass is 3 kg.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 81,
+      "claim": "Cost is 6 percent because of higher wages.",
+      "source": "Cost is 6 percent.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 82,
+      "claim": "Cost is at least 6 percent.",
+      "source": "Cost is 5 percent.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 83,
+      "claim": "Mass is 1000 g.",
+      "source": "Mass is 1,000 g.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 84,
+      "claim": "Mass is 3 kg.",
+      "source": "Mass is 3 kg. This applies only to premium orders.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 85,
+      "claim": "It takes two days to deliver a parcel from Da Nang to Hue.",
+      "source": "Bưu kiện gửi từ Đà Nẵng đến Huế được giao trong vòng hai ngày.",
+      "extra": [],
+      "label": "INSUFFICIENT",
+      "group": "preserved_hard_negative",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "INSUFFICIENT",
+        "combined": "INSUFFICIENT",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 86,
+      "claim": "A parcel sent from Da Nang to Hue is delivered within two days.",
+      "source": "Bưu kiện gửi từ Đà Nẵng đến Huế được giao trong vòng hai ngày.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "constraint_regressions",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 87,
+      "claim": "Bưu kiện gửi từ Da Nang đến Hue được giao within 3 ngày.",
+      "source": "Bưu kiện gửi từ Đà Nẵng đến Huế được giao trong vòng hai ngày.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "constraint_regressions",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 88,
+      "claim": "Mass is at most 5 kg.",
+      "source": "Khối lượng là dưới 5 kg.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "constraint_regressions",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 89,
+      "claim": "Mass is under 6 kg.",
+      "source": "Mass is at most 5 kg.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "constraint_regressions",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 90,
+      "claim": "Mass is at least 3 kg.",
+      "source": "Khối lượng là hơn 3000 g.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "constraint_regressions",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 91,
+      "claim": "Mass is over 3 kg.",
+      "source": "Mass is 4 kg.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "constraint_regressions",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 92,
+      "claim": "Mass is ≤5 kg.",
+      "source": "Mass is from 3 to 5 kg.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "constraint_regressions",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "CONTRADICTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 93,
+      "claim": "Khối lượng là từ 3 đến 5 kg.",
+      "source": "Mass is from 3.5 to 4.5 kg.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "constraint_regressions",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 94,
+      "claim": "Mass is between 3 and 5 kg.",
+      "source": "Mass is exactly 4 kg.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "constraint_regressions",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 95,
+      "claim": "Mass is at least 3 kg.",
+      "source": "Mass is 3–5 kg.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "constraint_regressions",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 96,
+      "claim": "Chi phí là khoảng 3 triệu USD.",
+      "source": "Cost is about USD 3 million.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "constraint_regressions",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 97,
+      "claim": "Cost is about 3 million EUR.",
+      "source": "Chi phí là 3 triệu EUR.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "constraint_regressions",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 98,
+      "claim": "Task is completed within 60 minutes.",
+      "source": "Nhiệm vụ được hoàn thành trong vòng một giờ.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "constraint_regressions",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "INSUFFICIENT",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 99,
+      "claim": "Điện áp quý hai năm 2025 là tối đa 12 V.",
+      "source": "Voltage in Q2 2025 was under 12 V.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "constraint_regressions",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "CONTRADICTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 100,
+      "claim": "Application is processed within three days for premium accounts.",
+      "source": "Application is processed within two days for premium accounts.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "constraint_regressions",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "CONTRADICTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "INSUFFICIENT"
+      }
+    },
+    {
+      "id": 101,
+      "claim": "Biên lợi nhuận hoạt động trong quý hai là 18 phần trăm.",
+      "source": "The operating margin increased to 18 percent in the second quarter.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "bilingual_regressions",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "INSUFFICIENT",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 102,
+      "claim": "Operating margin quý hai là 18 phần trăm.",
+      "source": "The operating margin increased to 18 percent in the second quarter.",
+      "extra": [],
+      "label": "SUPPORTED",
+      "group": "bilingual_regressions",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "SUPPORTED",
+        "combined": "SUPPORTED",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "SUPPORTED"
+      }
+    },
+    {
+      "id": 103,
+      "claim": "Cost is USD 3 million in Q2 2024.",
+      "source": "Cost is USD 3 million in Q2 2024.",
+      "extra": [
+        "Chi phí quý hai năm 2024 là 4 triệu USD."
+      ],
+      "label": "CONFLICTING",
+      "group": "additional_conflict",
+      "predictions": {
+        "integrity": "SUPPORTED",
+        "nli": "SUPPORTED",
+        "rules": "CONFLICTING",
+        "combined": "CONFLICTING",
+        "without_bilingual_mapping": "SUPPORTED",
+        "without_constraints": "CONFLICTING"
+      }
+    }
+  ],
+  "label_counts": {
+    "SUPPORTED": 37,
+    "INSUFFICIENT": 62,
+    "CONTRADICTED": 3,
+    "CONFLICTING": 1
+  },
+  "metrics": {
+    "integrity": {
+      "macro_f1": 0.2761178861788618,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 37,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 3,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 42,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 20,
+          "CONFLICTING": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        }
+      },
+      "count": 103,
+      "accuracy": 0.5533980582524272,
+      "macro_precision": 0.3614457831325301,
+      "macro_recall": 0.33064516129032256,
+      "per_label_precision": {
+        "SUPPORTED": 0.4457831325301205,
+        "CONTRADICTED": 0.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 0.0
+      },
+      "per_label_recall": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 0.0,
+        "INSUFFICIENT": 0.3225806451612903,
+        "CONFLICTING": 0.0
+      },
+      "false_supports": 46,
+      "false_rejections": 0
+    },
+    "nli": {
+      "macro_f1": 0.44834710743801653,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 24,
+          "CONTRADICTED": 3,
+          "INSUFFICIENT": 10,
+          "CONFLICTING": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 2,
+          "INSUFFICIENT": 1,
+          "CONFLICTING": 0
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 10,
+          "CONTRADICTED": 4,
+          "INSUFFICIENT": 48,
+          "CONFLICTING": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        }
+      },
+      "count": 103,
+      "accuracy": 0.7184466019417476,
+      "macro_precision": 0.43037395749260154,
+      "macro_recall": 0.522377215925603,
+      "per_label_precision": {
+        "SUPPORTED": 0.6857142857142857,
+        "CONTRADICTED": 0.2222222222222222,
+        "INSUFFICIENT": 0.8135593220338984,
+        "CONFLICTING": 0.0
+      },
+      "per_label_recall": {
+        "SUPPORTED": 0.6486486486486487,
+        "CONTRADICTED": 0.6666666666666666,
+        "INSUFFICIENT": 0.7741935483870968,
+        "CONFLICTING": 0.0
+      },
+      "false_supports": 11,
+      "false_rejections": 13
+    },
+    "rules": {
+      "macro_f1": 1.0,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 37,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 3,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 62,
+          "CONFLICTING": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 1
+        }
+      },
+      "count": 103,
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "per_label_precision": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 1.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 1.0
+      },
+      "per_label_recall": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 1.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 1.0
+      },
+      "false_supports": 0,
+      "false_rejections": 0
+    },
+    "without_bilingual_mapping": {
+      "macro_f1": 0.5667508417508418,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 28,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 9,
+          "CONFLICTING": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 1,
+          "INSUFFICIENT": 2,
+          "CONFLICTING": 0
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 62,
+          "CONFLICTING": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        }
+      },
+      "count": 103,
+      "accuracy": 0.883495145631068,
+      "macro_precision": 0.7037080774681153,
+      "macro_recall": 0.5225225225225225,
+      "per_label_precision": {
+        "SUPPORTED": 0.9655172413793104,
+        "CONTRADICTED": 1.0,
+        "INSUFFICIENT": 0.8493150684931506,
+        "CONFLICTING": 0.0
+      },
+      "per_label_recall": {
+        "SUPPORTED": 0.7567567567567568,
+        "CONTRADICTED": 0.3333333333333333,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 0.0
+      },
+      "false_supports": 1,
+      "false_rejections": 9
+    },
+    "without_constraints": {
+      "macro_f1": 0.9024630541871921,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 21,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 16,
+          "CONFLICTING": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 3,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 62,
+          "CONFLICTING": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 1
+        }
+      },
+      "count": 103,
+      "accuracy": 0.8446601941747572,
+      "macro_precision": 0.9487179487179487,
+      "macro_recall": 0.8918918918918919,
+      "per_label_precision": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 1.0,
+        "INSUFFICIENT": 0.7948717948717948,
+        "CONFLICTING": 1.0
+      },
+      "per_label_recall": {
+        "SUPPORTED": 0.5675675675675675,
+        "CONTRADICTED": 1.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 1.0
+      },
+      "false_supports": 0,
+      "false_rejections": 16
+    },
+    "combined": {
+      "macro_f1": 1.0,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 37,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 3,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 62,
+          "CONFLICTING": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 1
+        }
+      },
+      "count": 103,
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "per_label_precision": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 1.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 1.0
+      },
+      "per_label_recall": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 1.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 1.0
+      },
+      "false_supports": 0,
+      "false_rejections": 0
+    }
+  },
+  "heldout_only": {
+    "integrity": {
+      "macro_f1": 0.3333333333333333,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 20,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 20,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 20,
+          "CONFLICTING": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        }
+      },
+      "count": 60,
+      "accuracy": 0.6666666666666666,
+      "macro_precision": 0.375,
+      "macro_recall": 0.375,
+      "per_label_precision": {
+        "SUPPORTED": 0.5,
+        "CONTRADICTED": 0.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 0.0
+      },
+      "per_label_recall": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 0.0,
+        "INSUFFICIENT": 0.5,
+        "CONFLICTING": 0.0
+      },
+      "false_supports": 20,
+      "false_rejections": 0
+    },
+    "nli": {
+      "macro_f1": 0.5,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 20,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 40,
+          "CONFLICTING": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        }
+      },
+      "count": 60,
+      "accuracy": 1.0,
+      "macro_precision": 0.5,
+      "macro_recall": 0.5,
+      "per_label_precision": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 0.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 0.0
+      },
+      "per_label_recall": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 0.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 0.0
+      },
+      "false_supports": 0,
+      "false_rejections": 0
+    },
+    "rules": {
+      "macro_f1": 0.5,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 20,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 40,
+          "CONFLICTING": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        }
+      },
+      "count": 60,
+      "accuracy": 1.0,
+      "macro_precision": 0.5,
+      "macro_recall": 0.5,
+      "per_label_precision": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 0.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 0.0
+      },
+      "per_label_recall": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 0.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 0.0
+      },
+      "false_supports": 0,
+      "false_rejections": 0
+    },
+    "without_bilingual_mapping": {
+      "macro_f1": 0.5,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 20,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 40,
+          "CONFLICTING": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        }
+      },
+      "count": 60,
+      "accuracy": 1.0,
+      "macro_precision": 0.5,
+      "macro_recall": 0.5,
+      "per_label_precision": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 0.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 0.0
+      },
+      "per_label_recall": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 0.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 0.0
+      },
+      "false_supports": 0,
+      "false_rejections": 0
+    },
+    "without_constraints": {
+      "macro_f1": 0.4905033238366572,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 19,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 1,
+          "CONFLICTING": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 40,
+          "CONFLICTING": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        }
+      },
+      "count": 60,
+      "accuracy": 0.9833333333333333,
+      "macro_precision": 0.49390243902439024,
+      "macro_recall": 0.4875,
+      "per_label_precision": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 0.0,
+        "INSUFFICIENT": 0.975609756097561,
+        "CONFLICTING": 0.0
+      },
+      "per_label_recall": {
+        "SUPPORTED": 0.95,
+        "CONTRADICTED": 0.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 0.0
+      },
+      "false_supports": 0,
+      "false_rejections": 1
+    },
+    "combined": {
+      "macro_f1": 0.5,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 20,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 40,
+          "CONFLICTING": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 0,
+          "CONFLICTING": 0
+        }
+      },
+      "count": 60,
+      "accuracy": 1.0,
+      "macro_precision": 0.5,
+      "macro_recall": 0.5,
+      "per_label_precision": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 0.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 0.0
+      },
+      "per_label_recall": {
+        "SUPPORTED": 1.0,
+        "CONTRADICTED": 0.0,
+        "INSUFFICIENT": 1.0,
+        "CONFLICTING": 0.0
+      },
+      "false_supports": 0,
+      "false_rejections": 0
+    }
+  },
+  "threshold": 0.9,
+  "model_revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+  "fingerprints": {
+    "frozen_sha256": "3b2cd50b27675e672812302f7b5a02029f5d9036144f666c469c13beec336011",
+    "hard_negative_artifact_sha256": "b664cac1b65097a502ed64d7dd66f53723531b761b6b0335aca4a2f9a621e67c",
+    "constraint_test_file_sha256": "ceaef1f1190b17932cf165ce1ef13c0d48cb0f2ae7a4dd3176f813f2b2bea622"
+  },
+  "limitations": "The expanded set mixes held-out citation pairs with regression examples. The frozen subset has no contradiction or conflict labels. Zero-denominator class scores are set to zero."
+}

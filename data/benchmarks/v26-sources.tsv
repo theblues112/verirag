@@ -1,0 +1,28 @@
+id	group	domain	language	version	pages	url
+vin-eng	vinuni	university	en	GDL-REG-002 V4.0	html	https://policy.vinuni.edu.vn/academic-affairs/english-language-requirements-for-undergraduate-admissions/
+vin-grad	vinuni	university	en	VUNI.78 2024-08-03	1-4	https://policy.vinuni.edu.vn/wp-content/uploads/2024/08/240803_VUNI.78_English-Language-Requirement-for-Graduation.pdf
+tdtu	tdtu	university	mixed	TDTU international curriculum web snapshot	html	https://fba.tdtu.edu.vn/dao-tao/chuong-trinh-lien-ket-dao-tao-quoc-te
+dntu	dntu	university	mixed	Kiểm kê công khai Ngôn ngữ Anh	1-3	https://dntu.edu.vn/storage/Block/BaCongKhai/01M5C26JBHDR2B2TB4JY81QF0N.pdf
+hdu	hdu	university	vi	2023 curriculum	2-5	https://media.hdu.edu.vn/Media/2005_knn.hdu.edu.vn/FolderFunc/202512/Documents/ctdt-dh-ngon-ngu-anh-2023-20250818110956-e-20251208085013-e.pdf
+vnm-vi	vinamilk	annual_report	vi	FY2024	15,47-49	https://www.vinamilk.com.vn/bao-cao-thuong-nien/bao-cao/2024/doc/vi/full-bao-cao.pdf
+vnm-en	vinamilk	annual_report	en	FY2024	15,47-49	https://www.vinamilk.com.vn/bao-cao-thuong-nien/bao-cao/2024/doc/en/vinamilk-ar-eng-full-layout-interactive.pdf
+ht1	hatien	annual_report	mixed	FY2024 disclosure of 2025-04-03	7-10,76	https://static2.vietstock.vn/vietstock/2025/4/3/20250403_20250403___ht1___bctn_2024.pdf
+dfvn	dfvn	annual_report	mixed	FY2024	5-8,19	https://static2.vietstock.vn/data/KHAC/2024/BCTN/VN/DFVN_Baocaothuongnien_2024.pdf
+fpt	fpt	annual_report	en	FPT FY2025 report, business performance analysis	html	https://bctn2025.fpt.com/business-performance-analysis/overall-evaluation/
+fpt-release	fpt	annual_report	vi	FPT FY2024 results announcement	html	https://fpt.com/vi/tin-tuc/2024-lan-dau-cong-bo-chien-luoc-ai-ban-xe-so-xanh-fpt-tang-truong-loi-nhuan-tren-20-phan-tram
+fpt-agm	fpt	annual_report	vi	FPT FY2024 comparative figures in 2025 AGM announcement	html	https://fpt.com/vi/tin-tuc/fpt-dat-muc-tieu-tang-truong-20-phan-tram-doanh-thu-va-21-phan-tram-lntt-nam-2025
+k-pods	k-pods	technical	en	upstream snapshot	html	https://kubernetes.io/docs/concepts/workloads/pods/
+k-svc	k-svc	technical	vi	upstream snapshot	html	https://kubernetes.io/vi/docs/concepts/services-networking/service/
+k-probe	k-probe	technical	en	upstream snapshot	html	https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
+python-csv	python	technical	en	Python 3.11	html	https://docs.python.org/3.11/library/csv.html
+pho-bert	pho	research	en	Findings EMNLP 2020	1-4	https://aclanthology.org/2020.findings-emnlp.92.pdf
+pho-mt	pho	research	en	EMNLP 2021	1-4	https://aclanthology.org/2021.emnlp-main.369.pdf
+vncore	vncore	research	en	NAACL 2018	1-4	https://aclanthology.org/N18-5012.pdf
+viso	viso	research	en	EMNLP 2023	1-4	https://aclanthology.org/2023.emnlp-main.315.pdf
+us-privacy	us-privacy	administrative	en	2023 United States Code edition	1-5	https://www.govinfo.gov/content/pkg/USCODE-2023-title5/pdf/USCODE-2023-title5-partI-chap5-subchapII-sec552a.pdf
+nist-ai	nist-ai	administrative	en	NIST AI 100-1 January 2023	4-8	https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf
+nist-csf	nist-csf	administrative	en	NIST CSWP 29 February 2024	4-9	https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf
+vn-749	vn-digital	administrative	vi	749/QĐ-TTg 2020-06-03	html	https://vanban.chinhphu.vn/?docid=200163&pageid=27160
+wiki-privacy	wikimedia	policy	vi	Wikimedia Privacy Policy localized snapshot	html	https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/vi
+wiki-terms	wikimedia	policy	en	Wikimedia Terms of Use snapshot	html	https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
+wiki-ucoc	wikimedia	policy	vi	Wikimedia Universal Code of Conduct localized snapshot	html	https://foundation.wikimedia.org/wiki/Policy:Universal_Code_of_Conduct/vi

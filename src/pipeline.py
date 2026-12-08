@@ -4,12 +4,13 @@ from dataclasses import asdict
 from time import perf_counter
 
 from src.generation import OpenAIProvider
+from src.generation.evidence_first import exact_difference, run as evidence_first
 from src.query import analyze
 from src.retrieval import elapsed
 from src.retrieval.ranking import Models, Unavailable, search
 from src.schemas import MODES, Claim, Draft
 from src.storage import CollectionStore
-from src.verification import INSTRUCTION, sentences, verify
+from src.verification import INSTRUCTION, decision, sentences, verify
 from src.verification.nli import MultilingualNLI
 
 NLI_MODEL = "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
@@ -99,8 +100,9 @@ class Pipeline:
             ids = [hit["chunk_id"] for hit in ranked["results"]]
         return self.check(request.claim, ids, chunks, chunks)
 
-    def check(self, text, ids, allowed, chunks):
-        verdict = verify(text, ids, allowed, chunks.values(), self.nli, self.threshold, self.nli_error is not None)
+    def check(self, text, ids, allowed, chunks, *, question=""):
+        verdict = verify(text, ids, allowed, chunks.values(), self.nli, self.threshold, self.nli_error is not None,
+                         question=question)
         return verdict | {"citations": self.citations(verdict["evidence_ids"], chunks),
                           "conflicts": self.citations(verdict["conflict_ids"], chunks),
                           "conflict_passages": [{"citation": citation, "excerpt": chunks[citation["chunk_id"]].raw_text[:800]}
@@ -110,10 +112,15 @@ class Pipeline:
                           "semantic_model": "ready" if self.nli is not None else
                           "unavailable" if self.nli_error else "disabled"}
 
-    def ask(self, request, *, correction=True, observe_draft=None, snapshot=None):
+    def ask(self, request, *, correction=True, observe_draft=None, snapshot=None, evidence_override=None):
         if self.provider is None:
             raise Unavailable(self.provider_error or "Generation provider unavailable")
         session = self.provider_session()
+        experimental = request.architecture == "evidence_first"
+        if experimental and not callable(getattr(session, "call", None)):
+            raise Unavailable("Evidence-first answering requires a structured provider")
+        if evidence_override is not None:
+            correction = False
         live = isinstance(self.provider, OpenAIProvider)
         if live and self.nli is None:
             raise Unavailable("Independent semantic verifier unavailable. Enable and load the multilingual NLI model.")
@@ -121,35 +128,50 @@ class Pipeline:
         if snapshot is None:
             snapshot = self.store.snapshot(request.collection_id, request.document_ids)
         chunks = self.evidence(request, snapshot)
+        if evidence_override is not None and (snapshot[2] is None or not set(evidence_override) <= chunks.keys()):
+            raise ValueError("Oracle evidence must reference current selected chunks")
         language = analyze(request.question).response_language(request.response_language)
         timings = dict(translation=0.0, retrieval=0.0, reranking=0.0, generation=0.0, verification=0.0, correction=0.0)
-        accepted, trace = {}, []
+        accepted, unresolved, blocked, trace = {}, {}, set(), []
         warnings = []
         queries = []
+        correction_plan = None
+        experiment = None
         tokenizer = getattr(self.models.encoder, "tokenizer", None)
-        for attempt in range(2 if correction else 1):
+        for attempt in range(2 if correction and not experimental else 1):
             attempt_start = perf_counter()
             if attempt and live and not session.remaining:
                 warnings.append("Correction skipped because the provider call budget was reached.")
                 break
-            mode = "hybrid" if attempt and request.mode == "hybrid_rerank" else request.mode
-            result = search(snapshot, self.models, request.question, mode, min(20, request.top_k * (attempt + 1)),
-                            request.document_ids, request.expansion, session)
-            times = result["timing_ms"]
-            queries.append({key: result[key] for key in ("original_query", "normalized_query", "variants", "warning")})
-            if result["warning"] and result["warning"] not in warnings:
-                warnings.append(result["warning"])
-            timings["translation"] += times["translation"]
-            timings["retrieval"] += max(0, times["total"] - times["reranking"] - times["translation"])
-            timings["reranking"] += times["reranking"]
+            if evidence_override is not None:
+                result = {"revision": snapshot[2]["revision"],
+                          "results": [{"chunk_id": cid} for cid in dict.fromkeys(evidence_override)]}
+            elif not attempt or correction_plan != "scoped_regeneration":
+                mode = "hybrid" if attempt and request.mode == "hybrid_rerank" else request.mode
+                depth = min(20, request.top_k * (attempt + 1))
+                result = search(snapshot, self.models, request.question, mode, depth,
+                                request.document_ids, request.expansion, session)
+                times = result["timing_ms"]
+                queries.append({key: result[key] for key in ("original_query", "normalized_query", "variants", "warning")})
+                if result["warning"] and result["warning"] not in warnings:
+                    warnings.append(result["warning"])
+                timings["translation"] += times["translation"]
+                timings["retrieval"] += max(0, times["total"] - times["reranking"] - times["translation"])
+                timings["reranking"] += times["reranking"]
             ids = [hit["chunk_id"] for hit in result["results"]]
             # Add adjacent sections of the same document after primary hits.
             ordered = list(chunks)
             context, allowed, seen = [], {}, set()
             budget = 3000
             neighbors = {cid: i for i, cid in enumerate(ordered)}
-            for cid in [*ids, *(ordered[j] for cid in ids for j in (neighbors[cid]-1, neighbors[cid]+1)
-                               if 0 <= j < len(ordered) and chunks[ordered[j]].document_id == chunks[cid].document_id)]:
+            adjacent = [] if evidence_override is not None else [
+                ordered[j] for cid in ids for j in (neighbors[cid]-1, neighbors[cid]+1)
+                if 0 <= j < len(ordered) and chunks[ordered[j]].document_id == chunks[cid].document_id]
+            limit = 8 if re.search(r"\b(?:and|và|còn|compare|so sánh)\b", request.question, re.I) else 5
+            packed_ids = ids[:limit] if experimental and evidence_override is None else ids
+            for cid in [*packed_ids, *adjacent]:
+                if experimental and evidence_override is None and len(context) >= limit:
+                    break
                 item = chunks[cid]
                 original = item.raw_text if live else item.text
                 packed = original + (item.section or "")
@@ -160,14 +182,28 @@ class Pipeline:
                     seen.add(item.text)
                     allowed[cid] = item
                     context.append({"chunk_id": cid, "text": original, "section": item.section})
-            if live and not context:
+            if (live or experimental) and not context:
                 incomplete, conflicting = True, False
                 break
             stage = perf_counter()
             rejected = [{"text": item["text"], "status": item["status"], "reason": item["reason"]}
                         for item in trace if item["status"] != "SUPPORTED"]
             try:
-                if live and attempt:
+                if experimental:
+                    def check_source(text, cited):
+                        return self.check(text, cited, allowed, chunks, question=request.question)
+
+                    def check_records(text, records):
+                        premises = {rid: allowed[record["source_id"]].model_copy(update={
+                            "chunk_id": rid, "text": record["assertion"], "raw_text": record["assertion"],
+                        }) for rid, record in records.items()}
+                        return verify(text, list(premises), premises, premises.values(), self.nli, self.threshold,
+                                      self.nli_error is not None, question=request.question)
+
+                    draft, experiment = evidence_first(session, request.question, language, context, allowed,
+                                                       check_source, check_records)
+                    experiment["packing"] = {"candidate_depth": len(ids), "packed_ids": list(allowed)}
+                elif live and attempt:
                     draft = session.generate(request.question, language, context, rejected=rejected)
                 else:
                     draft = session.generate(request.question, language, context)
@@ -182,20 +218,60 @@ class Pipeline:
             stage = perf_counter()
             incomplete = draft.missing or not draft.claims
             for claim in draft.claims:
-                item = self.check(claim.text, claim.evidence_ids, allowed, chunks) | {"text": claim.text, "claim_id": claim.id}
+                computed = experimental and experiment.get("computation") == "absolute_difference"
+                if computed:
+                    operands = {row["id"]: row for row in experiment["validated"]}
+                    sound = all(check_source(row["assertion"], [row["source_id"]])["status"] == "SUPPORTED"
+                                for row in operands.values())
+                    sound = sound and exact_difference(request.question, language, operands) == (
+                        claim.text, claim.evidence_ids)
+                    item = decision("SUPPORTED" if sound else "INSUFFICIENT", "deterministic_arithmetic",
+                                    "Rechecked both cited operands and recomputed the absolute difference",
+                                    claim.evidence_ids if sound else [])
+                    item["citations"] = self.citations(item["evidence_ids"], chunks)
+                    if sound:
+                        item["record_ids"] = list(operands)
+                else:
+                    item = self.check(claim.text, claim.evidence_ids, allowed, chunks, question=request.question)
+                item |= {"text": claim.text, "claim_id": claim.id}
+                if experimental and not computed and item["status"] == "SUPPORTED":
+                    binding = next(entry for entry in experiment["bindings"] if entry["claim_id"] == claim.id)
+                    retained = {row["id"]: row for row in experiment["validated"]
+                                if row["id"] in binding["record_ids"] and row["source_id"] in item["evidence_ids"]}
+                    proof = check_records(claim.text, retained)
+                    if proof["status"] != "SUPPORTED" or set(proof["evidence_ids"]) != retained.keys():
+                        item = decision("INSUFFICIENT", "record_consistency", "Final citations lost supporting records") | {
+                            "text": claim.text, "claim_id": claim.id, "citations": []}
+                    else:
+                        item["record_ids"] = list(retained)
                 trace.append(item)
                 if item["status"] == "SUPPORTED":
                     accepted[claim.text] = item
                 else:
                     incomplete = True
+                    if item["status"] in {"CONTRADICTED", "CONFLICTING"}:
+                        accepted.pop(claim.text, None)
+                    if item["status"] != "INSUFFICIENT" or item["method"] in {"integrity", "atomicity"}:
+                        blocked.add(claim.text)
+                    elif request.answering_mode == "assisted":
+                        unresolved[claim.text] = {
+                            "text": claim.text, "status": "UNRESOLVED", "reason": item["reason"],
+                            "review_sources": self.citations(claim.evidence_ids, allowed),
+                        }
             timings["verification"] += elapsed(stage)
             if observe_draft is not None:
                 observe_draft(attempt, draft, trace[:])
             if attempt:
                 timings["correction"] += elapsed(attempt_start)
-            conflicting = any(item["status"] == "CONFLICTING" for item in trace)
+            conflicting = any(item["status"] == "CONFLICTING" for item in trace) or (
+                experimental and any((item["source_verdict"] or {}).get("status") == "CONFLICTING"
+                                     for item in experiment["rejected"]))
             if not incomplete or conflicting:
                 break
+            if not attempt and live and correction and not experimental:
+                correction_plan = plan_correction(draft, trace)
+                if correction_plan == "abstain":
+                    break
         state = ("conflicting" if conflicting else "partial" if accepted and incomplete else
                  "supported" if accepted else "abstained")
         lines = [text + " " + " ".join(f"[{cid}]" for cid in item["evidence_ids"]) for text, item in accepted.items()]
@@ -211,10 +287,21 @@ class Pipeline:
         actual = next((item["model"] for item in reversed(calls["calls"]) if not item["error_code"]), None)
         return {"answer": "\n".join(lines), "status": state, "language": language, "claims": trace,
                 "verified_claims": list(accepted.values()), "warnings": warnings, "usage": calls,
+                "unresolved_claims": [item for text, item in unresolved.items() if text not in accepted and text not in blocked],
                 "citations": [citation for item in accepted.values() for citation in item["citations"]],
                 "timing_ms": timings | {"total": elapsed(started)},
                 "provider": self.provider.name, "model": actual or getattr(self.provider, "model", None),
-                "revision": result["revision"], "queries": queries}
+                "revision": result["revision"], "queries": queries, "correction_plan": correction_plan,
+                "evidence_experiment": experiment}
+
+
+def plan_correction(draft, trace):
+    if draft.abstention_reason == "out_of_scope":
+        return "abstain"
+    if not trace or draft.missing or any(item["method"] in {"entity_scope", "structured", "no_match"}
+                                        for item in trace if item["status"] == "INSUFFICIENT"):
+        return "evidence_expansion"
+    return "scoped_regeneration"
 
 
 def usage(session, offset=0):

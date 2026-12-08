@@ -2,7 +2,7 @@ import json
 import os
 import re
 from collections import OrderedDict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from threading import Lock
@@ -10,7 +10,7 @@ from time import perf_counter, sleep
 from typing import Literal
 
 from openai import APIError, APITimeoutError, OpenAI
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, ValidationError
 
 from src.query import normalize
 from src.retrieval import elapsed
@@ -57,6 +57,27 @@ class Variants(BaseModel):
     model_config = ConfigDict(extra="forbid")
     en: str
     vi: str
+
+
+class StructuredOutputError(ValueError):
+    """A sanitized provider or binding failure without response text."""
+
+
+def validate_binding(wire, language, allowed):
+    if wire.language != language:
+        raise StructuredOutputError("language_mismatch")
+    if (wire.abstained != bool(wire.abstention_reason) or wire.abstained == bool(wire.claims)
+            or (wire.abstained and wire.is_partial)):
+        raise StructuredOutputError("inconsistent_abstention_fields")
+    if len({item.claim_id for item in wire.claims}) != len(wire.claims):
+        raise StructuredOutputError("duplicate_claim_identifiers")
+    for item in wire.claims:
+        if not item.claim_id.strip() or not item.text.strip():
+            raise StructuredOutputError("empty_claim")
+        if not item.evidence_ids or len(set(item.evidence_ids)) != len(item.evidence_ids):
+            raise StructuredOutputError("invalid_citation_list")
+        if not set(item.evidence_ids) <= allowed:
+            raise StructuredOutputError("unbound_citation")
 
 
 @dataclass(frozen=True)
@@ -162,9 +183,27 @@ class ProviderSession:
                                 getattr(prompt, "cached_tokens", None), getattr(completion, "reasoning_tokens", None),
                                 elapsed(start), getattr(response, "_request_id", None)))
         choice = next(iter(response.choices), None)
-        if choice is None or choice.finish_reason != "stop" or getattr(choice.message, "refusal", None):
-            raise ValueError("OpenAI returned no complete structured response")
-        return schema.model_validate_json(choice.message.content or "")
+        try:
+            if choice is None:
+                raise StructuredOutputError("missing_choice")
+            if getattr(choice.message, "refusal", None):
+                raise StructuredOutputError("provider_refusal")
+            if choice.finish_reason != "stop":
+                reason = choice.finish_reason if choice.finish_reason in {"length", "content_filter", "tool_calls"} else "other"
+                raise StructuredOutputError(f"finish_{reason}")
+            if not choice.message.content:
+                raise StructuredOutputError("empty_content")
+            return schema.model_validate_json(choice.message.content)
+        except ValidationError as error:
+            code = ",".join(sorted({item["type"] for item in error.errors(include_input=False)})[:6])
+            self.mark_output_error(f"schema_{code}")
+            raise StructuredOutputError(f"schema_{code}") from None
+        except StructuredOutputError as error:
+            self.mark_output_error(str(error))
+            raise
+
+    def mark_output_error(self, reason):
+        self.calls[-1] = replace(self.calls[-1], error_code=reason)
 
     def handle_failure(self, error, operation, start, attempt):
         status = getattr(error, "status_code", None)
@@ -199,27 +238,29 @@ class ProviderSession:
                     {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]
         allowed = {item["chunk_id"] for item in evidence}
         operation = "correction" if rejected is not None else "generation"
+        repair_reason = None
         while True:
             try:
                 wire = self.call(WireDraft, operation, messages)
-                if (wire.language != language or wire.abstained != bool(wire.abstention_reason)
-                        or wire.abstained == bool(wire.claims) or (wire.abstained and wire.is_partial)
-                        or len({item.claim_id for item in wire.claims}) != len(wire.claims)
-                        or any(not item.claim_id.strip() or not item.text.strip() or not item.evidence_ids
-                               or len(set(item.evidence_ids)) != len(item.evidence_ids)
-                               or not set(item.evidence_ids) <= allowed for item in wire.claims)):
-                    raise ValueError("Invalid or unbound draft")
+                validate_binding(wire, language, allowed)
                 draft = Draft(language=wire.language, missing=wire.abstained or wire.is_partial,
                               claims=[{"id": item.claim_id, "text": item.text, "evidence_ids": item.evidence_ids}
                                       for item in wire.claims], abstention_reason=wire.abstention_reason)
                 draft._model_version = self.calls[-1].model
                 return draft
-            except ValueError:
+            except ValueError as error:
+                reason = str(error) if isinstance(error, StructuredOutputError) else "invalid_draft_fields"
+                self.mark_output_error(reason)
                 if self.repaired or not self.remaining:
-                    raise Unavailable("OpenAI returned invalid structured output") from None
+                    raise Unavailable(f"OpenAI returned invalid structured output ({reason})") from None
                 self.repaired = True
+                repair_reason = reason
                 operation = "repair"
                 messages.append({"role": "user", "content": "Repair the output schema and cite only supplied evidence IDs."})
+            except (Unavailable, TimeoutError) as error:
+                if repair_reason is not None:
+                    raise type(error)(f"{error}. Initial structured-output failure ({repair_reason})") from None
+                raise
 
     def translate(self, question):
         if question in self.failed_translations:

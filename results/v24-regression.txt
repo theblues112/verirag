@@ -1,0 +1,18 @@
+........................................................................ [ 54%]
+............................................................             [100%]
+============================== warnings summary ===============================
+.cache\venv-v2-clean\Lib\site-packages\starlette\testclient.py:45
+  C:\Users\Admin\Documents\ChatGPT\verirag\.cache\venv-v2-clean\Lib\site-packages\starlette\testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+tests/test_v2.py::test_original_query_and_all_modes
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_v2.py::test_original_query_and_all_modes
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/test_v2.py::test_original_query_and_all_modes
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+132 passed, 4 warnings in 21.93s

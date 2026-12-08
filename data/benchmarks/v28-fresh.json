@@ -1,0 +1,41 @@
+{
+  "annotation": {"author": "One bilingual curator", "independent_review": false, "scope": "Fresh technical source groups with curated publisher excerpts"},
+  "sources": {
+    "cargo-dev": {"group":"cargo","url":"https://doc.rust-lang.org/cargo/reference/profiles.html#dev","text":"[profile.dev]\nopt-level = 0\ndebug = true\nincremental = true\ncodegen-units = 256"},
+    "cargo-release": {"group":"cargo","url":"https://doc.rust-lang.org/cargo/reference/profiles.html#release","text":"[profile.release]\nopt-level = 3\ndebug = false\nincremental = false\ncodegen-units = 16"},
+    "cargo-test": {"group":"cargo","url":"https://doc.rust-lang.org/cargo/reference/profiles.html#test","text":"The test profile is used when running tests with the cargo test command. The test profile inherits the settings from the dev profile."},
+    "cargo-bench": {"group":"cargo","url":"https://doc.rust-lang.org/cargo/reference/profiles.html#bench","text":"[profile.bench]\ninherits = \"release\""},
+    "sqlite-rowid": {"group":"sqlite","url":"https://www.sqlite.org/lang_vacuum.html#how_vacuum_works","text":"The VACUUM command may change the ROWIDs of entries in any tables that do not have an explicit INTEGER PRIMARY KEY."},
+    "sqlite-release": {"group":"sqlite","url":"https://www.sqlite.org/draft/releaselog/3_27_0.html","text":"SQLite Release 3.27.0 On 2019-02-07\nAdded the VACUUM INTO command."},
+    "sqlite-into": {"group":"sqlite","url":"https://system.data.sqlite.org/home/doc/4deb290d232e5850/Doc/Extra/Core/lang_vacuum.html","text":"The file named by the INTO clause must not previously exist, or else it must be an empty file"},
+    "go-loop": {"group":"go","url":"https://go.dev/doc/go1.22#language","text":"variables declared by a “for” loop were created once and updated by each iteration. In Go 1.22, each iteration of the loop creates new variables"},
+    "go-preview": {"group":"go","url":"https://go.dev/wiki/LoopvarExperiment","text":"The new semantics were also available in Go 1.21 in a preliminary implementation of the change, enabled by setting GOEXPERIMENT=loopvar when building your program."},
+    "go-rand": {"group":"go","url":"https://go.dev/blog/go1.22","text":"A new math/rand/v2 package provides a cleaner, more consistent API and uses higher-quality, faster pseudo-random generation algorithms."},
+    "git-prune": {"group":"git","url":"https://git-scm.com/docs/git-fetch#Documentation/git-fetch.txt---prune","text":"Before fetching, remove any remote-tracking references that no longer exist on the remote."},
+    "git-pull": {"group":"git","url":"https://git-scm.com/docs/git-pull","text":"Fetch from and integrate with another repository or a local branch"}
+  },
+  "questions": [
+    {"id":"01","question":"What optimization level does Cargo use by default in a development build?","gold":{"cargo-dev":["The dev profile sets opt-level to 0."]}},
+    {"id":"02","question":"Cargo release có bật incremental compilation mặc định không?","gold":{"cargo-release":["The release profile disables incremental compilation."]}},
+    {"id":"03","question":"Profile dev và release có bao nhiêu codegen units theo mặc định?","gold":{"cargo-dev":["Dev sets 256 codegen units."],"cargo-release":["Release sets 16 codegen units."]}},
+    {"id":"04","question":"Which Cargo profile inherits the settings of dev specifically for tests?","gold":{"cargo-test":["The test profile inherits dev settings."]}},
+    {"id":"05","question":"Profile bench trong Cargo kế thừa profile nào?","gold":{"cargo-bench":["The bench profile inherits release."]}},
+    {"id":"06","question":"Compare debug info defaults in Cargo dev and release.","gold":{"cargo-dev":["Debug is enabled in dev."],"cargo-release":["Debug is disabled in release."]}},
+    {"id":"07","question":"Vì sao cùng Cargo mà opt-level lại ghi 0 và 3? Nêu profile của mỗi setting.","category":"scope_difference","gold":{"cargo-dev":["opt-level 0 applies to dev."],"cargo-release":["opt-level 3 applies to release."]}},
+    {"id":"08","question":"Với SQLite VACUUM, trường hợp nào ROWID có thể thay đổi?","gold":{"sqlite-rowid":["ROWIDs may change in tables without an explicit INTEGER PRIMARY KEY."]}},
+    {"id":"09","question":"When was the SQLite release that introduced VACUUM INTO published?","gold":{"sqlite-release":["SQLite 3.27.0 was released on February 7, 2019."]}},
+    {"id":"10","question":"Can SQLite VACUUM INTO use a pre-existing nonempty output file?","gold":{"sqlite-into":["An existing output file must be empty, or the command fails."]}},
+    {"id":"11","question":"Cho mình version giới thiệu VACUUM INTO và constraint nếu file output đã tồn tại.","gold":{"sqlite-release":["SQLite 3.27.0 introduced VACUUM INTO."],"sqlite-into":["An existing output file must be empty."]}},
+    {"id":"12","question":"Which PostgreSQL release introduced SQLite's VACUUM INTO command?","category":"wrong_entity","gold":{}},
+    {"id":"13","question":"How were variables declared by a for loop treated before the Go loop semantics change?","gold":{"go-loop":["They were created once and updated each iteration."]}},
+    {"id":"14","question":"Muốn bật thử loop semantics mới khi build với Go 1.21 thì đặt biến gì?","gold":{"go-preview":["Set GOEXPERIMENT=loopvar in Go 1.21."]}},
+    {"id":"15","question":"Contrast the Go 1.21 preview and Go 1.22 language behavior for newly created loop variables.","category":"scope_difference","gold":{"go-preview":["Go 1.21 offered the semantics as a preview under GOEXPERIMENT=loopvar."],"go-loop":["Go 1.22 introduced newly created variables each iteration."]}},
+    {"id":"16","question":"Go 1.22 thêm package random mới với tên đầy đủ nào?","gold":{"go-rand":["The new package is math/rand/v2."]}},
+    {"id":"17","question":"What two advantages does the Go release announcement claim for math/rand/v2?","gold":{"go-rand":["It offers a cleaner and more consistent API.","It uses higher-quality, faster pseudo-random generation algorithms."]}},
+    {"id":"18","question":"What references does git fetch --prune remove?","gold":{"git-prune":["It removes local remote-tracking references whose corresponding refs no longer exist on the remote."]}},
+    {"id":"19","question":"Git pull chỉ tải về hay còn integrate changes với branch khác?","gold":{"git-pull":["Git pull both fetches and integrates changes."]}},
+    {"id":"20","question":"Compare the purpose of git pull with removal of stale remote-tracking references.","gold":{"git-pull":["Git pull fetches and integrates."],"git-prune":["Git fetch --prune removes stale remote-tracking references."]}},
+    {"id":"21","question":"Give the SQLite VACUUM INTO introduction version and the flag used to preview new Go loop behavior.","gold":{"sqlite-release":["SQLite introduced VACUUM INTO in 3.27.0."],"go-preview":["Go 1.21 used GOEXPERIMENT=loopvar."]}},
+    {"id":"22","question":"Benchmark Cargo release có nhanh hơn VACUUM INTO bao nhiêu phần trăm trên máy tác giả tài liệu?","category":"unanswerable","gold":{}}
+  ]
+}
